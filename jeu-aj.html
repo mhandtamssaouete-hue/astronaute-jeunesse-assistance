@@ -1,0 +1,2119 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<div id="aj-academy">
+<style>
+#aj-academy{
+  --navy:#050e20;--navy2:#0a1c3b;--panel:#0d2147;--panel2:#122c5c;
+  --cyan:#54d9f5;--cyan2:#8ceaff;--gold:#ffd66b;--orange:#ff9a3d;
+  --white:#f5f8ff;--muted:#b9cdec;--green:#3ddc97;--red:#ff6b7a;
+  --line:rgba(140,200,255,.22);--radius:20px;
+}
+#aj-academy, #aj-academy *{box-sizing:border-box}
+#aj-academy{
+  margin:0;color:var(--white);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(900px 520px at 85% -5%,rgba(49,86,167,.55),transparent 60%),
+    radial-gradient(760px 480px at 8% 12%,rgba(20,124,182,.35),transparent 60%),
+    radial-gradient(700px 600px at 50% 115%,rgba(255,154,61,.14),transparent 60%),
+    linear-gradient(180deg,#07152f 0%,#050e20 55%,#03081a 100%);
+  min-height:100vh;
+  padding:18px 14px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+#aj-academy .aj-sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none!important}
+#aj-academy .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:18px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#aj-academy button,#aj-academy input{font:inherit;touch-action:manipulation;pointer-events:auto}
+#aj-academy button{cursor:pointer;min-height:44px}
+#aj-academy button:focus-visible,#aj-academy input:focus-visible,#aj-academy a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#aj-academy h1,#aj-academy h2,#aj-academy h3,#aj-academy .display{font-family:"Baloo 2","Nunito",system-ui,sans-serif;line-height:1.12;margin:0;color:var(--white)}
+#aj-academy p{line-height:1.6;color:#d9e7ff}
+#aj-academy .muted{color:var(--muted);font-size:14px}
+#aj-academy .hidden{display:none!important}
+#aj-academy .shell{
+  position:relative;z-index:1;
+  background:linear-gradient(180deg,rgba(13,33,71,.88),rgba(7,21,47,.92));
+  border:1px solid var(--line);border-radius:26px;
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
+  padding:20px clamp(14px,3vw,30px) 26px;backdrop-filter:blur(6px);
+}
+#aj-academy .top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#aj-academy .brand{display:flex;align-items:center;gap:14px;min-width:0}
+#aj-academy .brand img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,214,107,.65);box-shadow:0 0 0 4px rgba(84,217,245,.15),0 10px 24px rgba(0,0,0,.55);flex:none}
+#aj-academy .brand .name{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(21px,3.4vw,29px);letter-spacing:.4px;text-transform:uppercase;line-height:1.05}
+#aj-academy .brand .name em{font-style:normal;color:var(--orange)}
+#aj-academy .brand .sub{color:var(--cyan2);font-weight:800;font-size:13px;letter-spacing:2.2px;text-transform:uppercase;margin-top:3px}
+#aj-academy .hud{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+#aj-academy .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:900;font-size:15px}
+#aj-academy .pill svg{width:19px;height:19px;flex:none}
+#aj-academy .pill.stars{color:var(--gold)}
+#aj-academy .pill.grade{color:var(--cyan2)}
+#aj-academy .sound-btn{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--white);border-radius:999px;padding:9px 15px;font-weight:900}
+#aj-academy .sound-btn svg{width:19px;height:19px}
+#aj-academy .sound-btn[aria-pressed="false"]{color:var(--muted)}
+#aj-academy .sound-btn[aria-pressed="false"] .waves{display:none}
+#aj-academy .progress-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 4px}
+#aj-academy .progress-row .label{font-weight:900;font-size:14px;color:var(--muted);white-space:nowrap}
+#aj-academy .progress-row .label b{color:var(--white)}
+#aj-academy .track{flex:1;min-width:160px;height:14px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid var(--line);overflow:hidden}
+#aj-academy .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#147cb6,var(--cyan) 55%,var(--gold));transition:width .7s cubic-bezier(.22,1,.36,1)}
+#aj-academy .progress-row .next{font-size:13px;color:var(--muted);font-weight:700}
+#aj-academy nav{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 6px}
+#aj-academy nav button{
+  display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(255,255,255,.06);color:#dceaff;padding:11px 17px;font-weight:900;font-size:15px;
+  transition:transform .15s,background .15s,border-color .15s;
+}
+#aj-academy nav button svg{width:20px;height:20px;flex:none}
+#aj-academy nav button:hover{transform:translateY(-2px);border-color:rgba(140,234,255,.55)}
+#aj-academy nav button.active{background:linear-gradient(120deg,#147cb6,#3156a7);border-color:var(--cyan);color:#fff;box-shadow:0 8px 22px rgba(20,124,182,.45)}
+
+#aj-academy nav button.locked{opacity:.48;filter:saturate(.45)}
+#aj-academy nav button.locked::after{content:'Verrouillé';font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,214,107,.55);border-radius:999px;padding:2px 7px}
+#aj-academy .lock-banner{display:none;margin:14px 0;padding:14px 16px;border:1px solid rgba(255,214,107,.65);border-radius:16px;background:rgba(255,154,61,.14);color:#fff;font-weight:800;text-align:center}
+#aj-academy .lock-banner.show{display:block}
+#aj-academy .create-row{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+#aj-academy .create-row input{flex:1;min-width:210px;padding:12px 14px;border-radius:13px;border:1px solid rgba(140,234,255,.45);background:rgba(5,14,32,.72);color:#fff;font:inherit}
+#aj-academy .page{display:none;animation:aj-fade .35s ease}
+#aj-academy .page.active{display:block}
+@keyframes aj-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#aj-academy .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.08);color:var(--white);padding:12px 20px;font-weight:900;font-size:15px;transition:transform .15s,box-shadow .15s}
+#aj-academy .btn:hover{transform:translateY(-2px)}
+#aj-academy .btn svg{width:19px;height:19px}
+#aj-academy .btn.primary{background:linear-gradient(120deg,#ff9a3d,#f2762e);border-color:#ffb066;color:#fff;box-shadow:0 10px 26px rgba(242,118,46,.4)}
+#aj-academy .btn.blue{background:linear-gradient(120deg,#147cb6,#3156a7);border-color:var(--cyan);color:#fff;box-shadow:0 10px 26px rgba(20,124,182,.4)}
+#aj-academy .btn.big{font-size:17px;padding:15px 26px;border-radius:16px}
+#aj-academy .hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:26px;padding:26px 2px 8px}
+#aj-academy .kicker{color:var(--cyan);font-weight:900;letter-spacing:2.6px;font-size:13px;text-transform:uppercase;margin:0 0 10px}
+#aj-academy .hero h1{font-size:clamp(32px,5.4vw,54px);font-weight:800}
+#aj-academy .hero h1 .hl{color:var(--gold)}
+#aj-academy .hero .lead{font-size:clamp(16px,2vw,19px);margin:14px 0 20px;max-width:34em}
+#aj-academy .profile{display:flex;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:12px}
+#aj-academy .profile input{flex:1;min-width:180px;background:#07152f;color:#fff;border:1px solid rgba(108,168,219,.7);border-radius:12px;padding:12px 14px;font-weight:700;font-size:16px}
+#aj-academy .profile input::placeholder{color:#7e97bd}
+#aj-academy #greeting{margin:12px 2px 18px;font-weight:800;color:var(--cyan2)}
+#aj-academy .hero-cta{display:flex;gap:11px;flex-wrap:wrap}
+#aj-academy .helmet-stage{position:relative;text-align:center;padding:2px 0}
+#aj-academy .helmet-stage .helmet-art{width:min(392px,90vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 26px 34px rgba(0,0,0,.55));animation:aj-helmet-float 5.5s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes aj-helmet-float{0%,100%{transform:translateY(0) rotate(-1.1deg)}50%{transform:translateY(-13px) rotate(1.1deg)}}
+#aj-academy .helmet-shine{animation:aj-helmet-shine 4.8s ease-in-out infinite}
+@keyframes aj-helmet-shine{0%,52%{transform:translateX(-52px);opacity:0}66%{opacity:.8}86%,100%{transform:translateX(58px);opacity:0}}
+#aj-academy .helmet-star{animation:aj-helmet-twinkle 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes aj-helmet-twinkle{50%{opacity:.25;transform:scale(.7)}}
+@keyframes aj-floaty{50%{transform:translateY(-11px)}}
+#aj-academy .helmet-stage figcaption{margin-top:8px;font-weight:900;color:var(--muted);font-size:14px;letter-spacing:1.6px;text-transform:uppercase}
+#aj-academy figure{margin:0}
+#aj-academy .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 6px}
+#aj-academy .stat{background:linear-gradient(160deg,rgba(23,54,95,.85),rgba(11,29,60,.9));border:1px solid var(--line);border-radius:17px;padding:16px;text-align:center}
+#aj-academy .stat .num{font-family:"Baloo 2",sans-serif;font-size:32px;font-weight:800;color:var(--gold);line-height:1}
+#aj-academy .stat .cap{color:var(--muted);font-weight:800;font-size:13px;margin-top:5px}
+#aj-academy .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+#aj-academy .tile{background:linear-gradient(155deg,rgba(23,54,95,.9),rgba(11,29,60,.95));border:1px solid var(--line);border-radius:var(--radius);padding:19px;position:relative;overflow:hidden}
+#aj-academy .tile h3{font-size:20px;margin:12px 0 6px}
+#aj-academy .tile p{margin:0;font-size:15px}
+#aj-academy .icon-disc{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(140deg,#147cb6,#3156a7);border:1px solid rgba(140,234,255,.5);box-shadow:0 10px 22px rgba(0,0,0,.35)}
+#aj-academy .icon-disc svg{width:30px;height:30px}
+#aj-academy .icon-disc.orange{background:linear-gradient(140deg,#ff9a3d,#d95f1e);border-color:#ffb066}
+#aj-academy .icon-disc.violet{background:linear-gradient(140deg,#7b5cd6,#4a3a9e);border-color:#b7a6ff}
+#aj-academy .panel{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:16px}
+#aj-academy .section-title{font-size:clamp(27px,4.4vw,40px);font-weight:800;margin-top:14px}
+#aj-academy .section-sub{margin:8px 0 4px;font-size:16.5px;max-width:46em}
+#aj-academy .grades{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+#aj-academy .grade-card{border:1px solid var(--line);border-radius:16px;padding:15px;text-align:center;background:rgba(255,255,255,.04);opacity:.55;transition:opacity .3s,border-color .3s,transform .3s}
+#aj-academy .grade-card svg{width:34px;height:34px;margin-bottom:6px}
+#aj-academy .grade-card .g-name{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:18px}
+#aj-academy .grade-card .g-req{color:var(--muted);font-size:13px;font-weight:700;margin-top:2px}
+#aj-academy .grade-card.earned{opacity:1;border-color:rgba(255,214,107,.65);background:linear-gradient(165deg,rgba(255,154,61,.16),rgba(255,255,255,.04))}
+#aj-academy .grade-card.current{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+#aj-academy .mission-card{display:flex;flex-direction:column}
+#aj-academy .mission-card .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#aj-academy .mission-num{font-weight:900;color:var(--muted);letter-spacing:1.8px;font-size:12px;text-transform:uppercase}
+#aj-academy .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:1px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+#aj-academy .badge svg{width:14px;height:14px}
+#aj-academy .badge.done{background:rgba(61,220,151,.16);border-color:rgba(61,220,151,.65);color:#8ff5c8}
+#aj-academy .mission-card p{flex:1}
+#aj-academy .skill{display:inline-block;margin:12px 0 14px;font-size:13px;font-weight:900;color:var(--cyan2);background:rgba(84,217,245,.12);border:1px solid rgba(84,217,245,.35);padding:5px 11px;border-radius:999px}
+#aj-academy .mission-card .btn{align-self:flex-start}
+#aj-academy .game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+#aj-academy .game-head h2{font-size:clamp(24px,4vw,34px)}
+#aj-academy #instructions{font-size:16.5px;margin:10px 0 14px;max-width:52em}
+#aj-academy #instructions b{color:var(--gold)}
+#aj-academy .hud-bar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:11px}
+#aj-academy .hud-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(7,21,47,.85);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:900;font-size:14.5px}
+#aj-academy .hud-chip svg{width:17px;height:17px}
+#aj-academy .hud-chip .val{color:var(--gold)}
+#aj-academy .meter{width:110px;height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+#aj-academy .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:99px;transition:width .2s}
+#aj-academy .meter.low i{background:linear-gradient(90deg,var(--red),var(--orange))}
+#aj-academy canvas#game{display:block;width:100%;aspect-ratio:800/430;background:linear-gradient(180deg,#07152d,#10294f 70%,#0a1c3b);border:1px solid rgba(140,200,255,.4);border-radius:18px;touch-action:none;box-shadow:inset 0 0 60px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.4)}
+#aj-academy .controls{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+#aj-academy .controls button{width:64px;height:56px;border-radius:15px;background:linear-gradient(160deg,#173d6b,#10294f);color:#fff;border:1px solid rgba(104,201,237,.6);display:grid;place-items:center;transition:transform .1s,background .1s}
+#aj-academy .controls button svg{width:26px;height:26px}
+#aj-academy .controls button:active,#aj-academy .controls button.pressed{background:#176c91;transform:scale(.94)}
+#aj-academy .controls button.action{width:auto;padding:0 22px;font-weight:900;font-size:15px;background:linear-gradient(140deg,#ff9a3d,#d95f1e);border-color:#ffb066}
+#aj-academy .extra-controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+#aj-academy .extra-controls button{border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--white);border-radius:12px;padding:10px 16px;font-weight:900}
+#aj-academy .extra-controls button.on{background:rgba(61,220,151,.2);border-color:var(--green);color:#8ff5c8}
+#aj-academy .result{margin-top:16px;padding:20px;border-radius:18px;background:linear-gradient(160deg,rgba(20,124,182,.25),rgba(10,40,71,.9));border:1px solid rgba(92,205,244,.6);animation:aj-fade .4s ease}
+#aj-academy .result h2{font-size:27px;display:flex;align-items:center;gap:11px}
+#aj-academy .result h2 svg{width:32px;height:32px;flex:none}
+#aj-academy .result .learn{background:rgba(255,214,107,.1);border:1px solid rgba(255,214,107,.4);border-radius:13px;padding:12px 15px;margin:13px 0}
+#aj-academy .result .learn b{color:var(--gold)}
+#aj-academy .result .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#aj-academy .confetti-star{position:fixed;z-index:5;pointer-events:none;animation:aj-burst 1.15s ease-out forwards}
+@keyframes aj-burst{to{transform:translate(var(--dx),var(--dy)) rotate(320deg) scale(.2);opacity:0}}
+#aj-academy .planet-card{text-align:left}
+#aj-academy .planet-art{height:128px;width:128px;display:block;margin:2px auto 8px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55));animation:aj-floaty 6s ease-in-out infinite}
+#aj-academy .planet-card h3{text-align:center;font-size:23px}
+#aj-academy .planet-card .order{text-align:center;color:var(--cyan2);font-weight:900;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;margin:3px 0 9px}
+#aj-academy .planet-card p{font-size:14.5px}
+#aj-academy .savais-tu{margin-top:13px;background:rgba(255,214,107,.09);border:1px solid rgba(255,214,107,.35);border-radius:13px;padding:11px 13px;font-size:14px;line-height:1.55;color:#ffe9b0}
+#aj-academy .savais-tu b{color:var(--gold);display:block;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:3px}
+#aj-academy .constellation{text-align:center}
+#aj-academy .constellation svg{width:100%;max-width:520px;height:auto;display:block;margin:8px auto}
+#aj-academy .constellation .cstar{cursor:pointer}
+#aj-academy .constellation .cstar circle.core{transition:fill .25s}
+#aj-academy .constellation .cstar.lit circle.core{fill:#ffe28a}
+#aj-academy .constellation .cstar.next circle.halo{stroke:var(--gold);stroke-width:2;fill:none;animation:aj-pulse 1.2s ease-in-out infinite}
+@keyframes aj-pulse{50%{opacity:.25}}
+#aj-academy .quiz-progress{display:flex;align-items:center;gap:13px;margin:16px 0 4px}
+#aj-academy .quiz-dots{display:flex;gap:6px;flex-wrap:wrap}
+#aj-academy .quiz-dots i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid var(--line)}
+#aj-academy .quiz-dots i.now{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+#aj-academy .quiz-dots i.good{background:var(--green)}
+#aj-academy .quiz-dots i.bad{background:var(--red)}
+#aj-academy #question{font-size:clamp(21px,3.4vw,28px);margin:14px 0 16px}
+#aj-academy .answer{display:flex;align-items:center;gap:13px;width:100%;text-align:left;margin:9px 0;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(155deg,rgba(23,54,95,.9),rgba(13,33,71,.95));color:var(--white);font-weight:800;font-size:16.5px;transition:transform .13s,border-color .13s}
+#aj-academy .answer:hover:not(:disabled){transform:translateX(5px);border-color:rgba(140,234,255,.65)}
+#aj-academy .answer .letter{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(84,217,245,.16);border:1px solid rgba(84,217,245,.45);color:var(--cyan2);font-family:"Baloo 2",sans-serif;font-size:18px}
+#aj-academy .answer.correct{border-color:var(--green);background:linear-gradient(155deg,rgba(61,220,151,.28),rgba(13,33,71,.95))}
+#aj-academy .answer.correct .letter{background:var(--green);color:#04301d;border-color:var(--green)}
+#aj-academy .answer.wrong{border-color:var(--red);background:linear-gradient(155deg,rgba(255,107,122,.25),rgba(13,33,71,.95))}
+#aj-academy .answer.wrong .letter{background:var(--red);color:#3d0a10;border-color:var(--red)}
+#aj-academy .answer:disabled{cursor:default;opacity:.92}
+#aj-academy .feedback{margin-top:15px;padding:16px 18px;border-radius:15px;border:1px solid rgba(92,205,244,.55);background:rgba(10,40,71,.85);line-height:1.6;animation:aj-fade .35s ease}
+#aj-academy .feedback b.head{display:block;font-family:"Baloo 2",sans-serif;font-size:19px;margin-bottom:4px}
+#aj-academy .feedback.good b.head{color:#8ff5c8}
+#aj-academy .feedback.bad b.head{color:#ffb3bc}
+#aj-academy .dress-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:start;margin-top:16px}
+#aj-academy .avatar-wrap{max-width:380px;margin:0 auto;width:100%}
+#aj-academy .avatar-wrap svg{width:100%;height:auto;display:block}
+#aj-academy .avatar-name{text-align:center;font-family:"Baloo 2",sans-serif;font-size:21px;font-weight:800;margin-top:6px}
+#aj-academy .avatar-name span{color:var(--gold)}
+#aj-academy .opt-group h3{font-size:18px;margin:18px 0 10px}
+#aj-academy .opt-group h3:first-child{margin-top:2px}
+#aj-academy .swatches{display:flex;gap:10px;flex-wrap:wrap}
+#aj-academy .swatch{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;color:var(--muted);font-weight:800;font-size:13px;padding:4px;min-width:56px}
+#aj-academy .swatch i{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.35);display:block;transition:transform .15s,border-color .15s}
+#aj-academy .swatch:hover i{transform:scale(1.1)}
+#aj-academy .swatch.selected{color:var(--white)}
+#aj-academy .swatch.selected i{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,214,107,.35),0 8px 18px rgba(0,0,0,.4)}
+#aj-academy .badge-opts{display:flex;gap:10px;flex-wrap:wrap}
+#aj-academy .badge-opt{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:15px;color:var(--muted);font-weight:800;font-size:13px;padding:12px 14px;min-width:78px}
+#aj-academy .badge-opt svg{width:36px;height:36px}
+#aj-academy .badge-opt.selected{color:var(--white);border-color:var(--gold);background:rgba(255,214,107,.12)}
+#aj-academy 
+/* ---------- Avatar compagnon ---------- */
+#aj-academy .buddy{position:fixed;right:14px;bottom:14px;z-index:60;width:104px;text-align:center;pointer-events:none;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
+#aj-academy .buddy.hidden-buddy{display:none}
+#aj-academy .buddy .buddy-svg{width:92px;margin:0 auto;animation:buddyFloat 3.2s ease-in-out infinite}
+#aj-academy .buddy .buddy-svg svg{width:100%;height:auto;display:block}
+#aj-academy .buddy .buddy-name{display:inline-block;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(7,21,47,.92);border:1px solid rgba(255,214,107,.65);color:var(--gold);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:900}
+#aj-academy .buddy .buddy-bubble{position:absolute;right:78px;bottom:88px;width:210px;background:#fff8e6;color:#17345e;border:3px solid var(--gold);border-radius:18px;padding:10px 12px;font-weight:800;font-size:14px;line-height:1.35;text-align:left;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .25s,transform .25s}
+#aj-academy .buddy .buddy-bubble::after{content:'';position:absolute;right:-13px;bottom:18px;border:7px solid transparent;border-left-color:var(--gold);border-right:0}
+#aj-academy .buddy.show-bubble .buddy-bubble{opacity:1;transform:none}
+#aj-academy .buddy.jump .buddy-svg{animation:buddyJump .62s ease-in-out 3}
+#aj-academy .buddy.encourage .buddy-svg{animation:buddySway .8s ease-in-out 2}
+@keyframes buddyFloat{50%{transform:translateY(-6px)}}
+@keyframes buddyJump{0%,100%{transform:translateY(0)}35%{transform:translateY(-26px) rotate(-3deg)}65%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes buddySway{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+#aj-academy .choice-opts{display:flex;gap:10px;flex-wrap:wrap}
+#aj-academy .choice-opt{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;color:var(--muted);font-weight:900;padding:10px 16px}
+#aj-academy .choice-opt.selected{color:#17345e;background:var(--gold);border-color:var(--gold)}
+@media(max-width:760px){#aj-academy .buddy{width:82px;right:8px;bottom:8px}#aj-academy .buddy .buddy-svg{width:72px}#aj-academy .buddy .buddy-bubble{right:62px;bottom:72px;width:178px;font-size:13px}}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+#aj-academy footer p{margin:0;font-size:14px;color:var(--muted);max-width:44em}
+#aj-academy footer .btn{font-size:14px;padding:10px 16px}
+#aj-academy .owner-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#aj-academy .owner-tools .btn.primary{font-size:15.5px;padding:13px 20px}
+#aj-academy .copy-status{font-weight:900;font-size:14.5px;color:#8ff5c8;max-width:26em}
+#aj-academy .copy-status.error{color:#ffb3bc}
+@media(max-width:760px){#aj-academy .hero{grid-template-columns:1fr;text-align:center;padding-top:18px}
+#aj-academy .hero .lead{margin-inline:auto}
+#aj-academy .profile,#aj-academy .hero-cta{justify-content:center}
+#aj-academy .stats{grid-template-columns:repeat(2,1fr)}
+#aj-academy .grades{grid-template-columns:repeat(2,1fr)}
+#aj-academy .dress-grid{grid-template-columns:1fr}
+#aj-academy .brand img{width:58px;height:58px}
+#aj-academy nav button{padding:10px 13px;font-size:14px;flex:1;justify-content:center}
+#aj-academy .controls button{width:58px;height:54px}
+#aj-academy{padding:10px 8px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#aj-academy .shell{border-radius:19px}
+}
+@media(prefers-reduced-motion:reduce){#aj-academy, #aj-academy *,#aj-academy *::before,#aj-academy *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+/* --- Adaptations embed Webador : couvrir le blanc de la section hôte ---
+   Le cadre blanc autour du jeu est le fond de la section Webador qui
+   contient le bloc Code HTML. Pour le faire disparaître depuis le code :
+   - le bloc s’étend sur toute la largeur de la fenêtre (100vw, recentré),
+     donc il couvre aussi les bandes blanches sur les côtés ;
+   - des marges verticales négatives prudentes (-40px) mangent l’espacement
+     haut/bas de la section sans toucher au menu au-dessus ;
+   - le script rend transparents les fonds blancs des conteneurs parents,
+     ce qui laisse voir le fond étoilé du site là où il resterait du blanc ;
+   - overflow-x:clip empêche tout défilement horizontal.
+   Si malgré tout une bande blanche subsiste (fond de section en dégradé ou
+   en image, que le code ne doit pas effacer), le réglage restant est dans
+   Webador : section du jeu > fond transparent ou bleu nuit #050e20,
+   espacements haut et bas de la section à 0. */
+#aj-academy{position:relative;left:50%;transform:translateX(-50%);z-index:1;overflow-x:clip;border-radius:0;min-height:0;margin:-40px 0 -28px;width:100vw;max-width:100vw;text-align:left;background-color:#050e20;padding:24px 12px 28px}
+#aj-academy .aj-sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none!important;opacity:.5}
+#aj-academy .wrap{position:relative;z-index:2}
+#aj-academy .shell{position:relative;z-index:2;background:linear-gradient(180deg,rgba(13,33,71,.96),rgba(7,21,47,.97))}
+#aj-academy h1,#aj-academy h2,#aj-academy h3,#aj-academy .display{color:#f5f8ff!important}
+#aj-academy .brand .name{color:#f5f8ff!important}
+#aj-academy figcaption{color:#b9cdec!important}
+#aj-academy img{max-width:100%}
+#aj-academy h1,#aj-academy h2,#aj-academy h3,#aj-academy p{text-transform:none}
+#aj-academy button{text-transform:none;letter-spacing:normal}
+@media(max-width:760px){#aj-academy{border-radius:0;margin:-24px 0 -18px;padding:14px 8px 20px}}
+</style>
+<canvas class="aj-sky" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="shell">
+
+  <header class="top">
+    <div class="brand">
+      <img src="data:image/jpeg;base64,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" alt="Logo du Programme Astronaute Jeunesse">
+      <div>
+        <div class="name">Astronaute <em>Jeunesse</em></div>
+        <div class="sub">Académie des astronautes</div>
+      </div>
+    </div>
+    <div class="hud">
+      <span class="pill stars" title="Étoiles gagnées">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffd66b" stroke="#ff9a3d" stroke-width="1.2" stroke-linejoin="round"></path></svg>
+        <span><span id="stars-count">0</span> étoiles</span>
+      </span>
+      <span class="pill grade" title="Ton grade d'astronaute">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z" fill="none" stroke="#8ceaff" stroke-width="1.8" stroke-linejoin="round"></path><path d="M12 7.2l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z" fill="#8ceaff"></path></svg>
+        <span id="grade-name">Cadet</span>
+      </span>
+      <button class="sound-btn" id="sound-toggle" aria-pressed="true" aria-label="Activer ou couper le son">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#8ceaff"></path><path class="waves" d="M16 9.2a4 4 0 010 5.6M18.4 6.8a7.4 7.4 0 010 10.4" fill="none" stroke="#8ceaff" stroke-width="1.9" stroke-linecap="round"></path></svg>
+        <span id="sound-label">Son : oui</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="progress-row" aria-label="Progression des missions">
+    <span class="label">Missions réussies : <b id="progress-count">0 / 8</b></span>
+    <div class="track"><div class="fill" id="progress-fill"></div></div>
+    <span class="next" id="progress-next"></span>
+  </div>
+
+  <nav aria-label="Sections du jeu">
+    <button class="active" data-page="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 4l8 7.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path></svg>Accueil
+    </button>
+    <button data-page="missions" class="">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3 2.2 4.6 6 4.6 10L12 17l-4.6-4.5c0-4 1.6-7.8 4.6-10z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path><circle cx="12" cy="9" r="2.1" fill="currentColor"></circle><path d="M7.6 13.5L4.5 17l3.4-.6M16.4 13.5l3.1 3.5-3.4-.6M10.2 18.6c.4 1.4 1 2.4 1.8 3.2.8-.8 1.4-1.8 1.8-3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>Missions
+    </button>
+    <button data-page="planets">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.4" fill="none" stroke="currentColor" stroke-width="1.9"></circle><ellipse cx="12" cy="12" rx="10" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.7" transform="rotate(-18 12 12)"></ellipse></svg>Planètes
+    </button>
+    <button data-page="quiz">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"></circle><path d="M9.6 9.4A2.6 2.6 0 1112 12.6v1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="12" cy="17.4" r="1.25" fill="currentColor"></circle></svg>Quiz
+    </button>
+    <button data-page="dress">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.9"></circle><path d="M6.8 9.6c1.4-1.7 3.2-2.5 5.2-2.5s3.8.8 5.2 2.5c.4 3.4-1.8 6-5.2 6s-5.6-2.6-5.2-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>Mon astronaute
+    </button>
+  </nav>
+  <p class="lock-banner" id="lock-banner" role="status">Crée d'abord ton astronaute pour débloquer les missions, les planètes et le quiz.</p>
+
+  <!-- ================= ACCUEIL ================= -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div>
+        <p class="kicker">Académie des astronautes · Bienvenue à bord</p>
+        <h1>Prêt à décoller vers <span class="hl">les étoiles</span> ?</h1>
+        <p class="lead">Pilote ta fusée, explore les huit planètes, répare la station spatiale et atterris sur Mars. Chaque mission réussie te rapproche du grade suprême : <b>Commandant</b>.</p>
+        <div class="profile">
+          <input id="nickname" maxlength="20" placeholder="Ton surnom d'astronaute (ex. Capitaine Nova)" aria-label="Ton surnom d'astronaute" autocomplete="off">
+          <button class="btn blue" id="save-name">Enregistrer</button>
+        </div>
+        <p id="greeting">Choisis ton surnom pour commencer ton aventure.</p>
+        <div class="hero-cta">
+          <button class="btn primary big" data-go="missions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3 2.2 4.6 6 4.6 10L12 17l-4.6-4.5c0-4 1.6-7.8 4.6-10z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path><circle cx="12" cy="9" r="2.1" fill="currentColor"></circle><path d="M10.2 18.6c.4 1.4 1 2.4 1.8 3.2.8-.8 1.4-1.8 1.8-3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path></svg>
+            Commencer ma mission
+          </button>
+          <button class="btn big" data-go="planets">Explorer les planètes</button>
+        </div>
+      </div>
+      <figure class="helmet-stage">
+        <svg class="helmet-art" viewBox="0 0 520 500" role="img" aria-label="Casque d'astronaute blanc à grande visière dorée réfléchissante, avec la Terre, les étoiles et le sol de la Lune reflétés dedans">
+          <defs>
+            <radialGradient id="helmet-glow" cx="50%" cy="46%" r="55%">
+              <stop offset="0%" stop-color="#54d9f5" stop-opacity=".34"></stop>
+              <stop offset="55%" stop-color="#3156a7" stop-opacity=".18"></stop>
+              <stop offset="100%" stop-color="#3156a7" stop-opacity="0"></stop>
+            </radialGradient>
+            <linearGradient id="helmet-shell" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"></stop>
+              <stop offset="42%" stop-color="#eef6ff"></stop>
+              <stop offset="78%" stop-color="#c9dff2"></stop>
+              <stop offset="100%" stop-color="#9fc2e2"></stop>
+            </linearGradient>
+            <linearGradient id="helmet-shell-side" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#dbeafa"></stop>
+              <stop offset="55%" stop-color="#f7fbff"></stop>
+              <stop offset="100%" stop-color="#a9c8e4"></stop>
+            </linearGradient>
+            <linearGradient id="helmet-visor" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff6c4"></stop>
+              <stop offset="26%" stop-color="#ffd66b"></stop>
+              <stop offset="52%" stop-color="#f5a623"></stop>
+              <stop offset="78%" stop-color="#c26a10"></stop>
+              <stop offset="100%" stop-color="#7c3f08"></stop>
+            </linearGradient>
+            <radialGradient id="helmet-visor-core" cx="34%" cy="26%" r="72%">
+              <stop offset="0%" stop-color="#fffbe8" stop-opacity=".95"></stop>
+              <stop offset="38%" stop-color="#ffe28a" stop-opacity=".45"></stop>
+              <stop offset="100%" stop-color="#7c3f08" stop-opacity="0"></stop>
+            </radialGradient>
+            <radialGradient id="helmet-earth" cx="36%" cy="30%" r="78%">
+              <stop offset="0%" stop-color="#bdeaff"></stop>
+              <stop offset="42%" stop-color="#3d9be9"></stop>
+              <stop offset="100%" stop-color="#144a7d"></stop>
+            </radialGradient>
+            <linearGradient id="helmet-neck" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e8f2fb"></stop>
+              <stop offset="50%" stop-color="#a9c8e4"></stop>
+              <stop offset="100%" stop-color="#6f97bd"></stop>
+            </linearGradient>
+            <linearGradient id="helmet-orange" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffb066"></stop>
+              <stop offset="100%" stop-color="#e05f14"></stop>
+            </linearGradient>
+            <clipPath id="helmet-visor-clip">
+              <path d="M128 196 C128 132 186 96 260 96 C334 96 392 132 392 196 C392 286 340 356 260 356 C180 356 128 286 128 196 Z"></path>
+            </clipPath>
+          </defs>
+
+          <ellipse cx="260" cy="242" rx="238" ry="222" fill="url(#helmet-glow)"></ellipse>
+          <g fill="#ffffff">
+            <path class="helmet-star" d="M62 92 l4.5 11 11 4.5 -11 4.5 -4.5 11 -4.5 -11 -11 -4.5 11 -4.5 Z"></path>
+            <path class="helmet-star" style="animation-delay:.7s" d="M456 76 l3.6 8.8 8.8 3.6 -8.8 3.6 -3.6 8.8 -3.6 -8.8 -8.8 -3.6 8.8 -3.6 Z" fill="#ffd66b"></path>
+            <path class="helmet-star" style="animation-delay:1.3s" d="M474 236 l3 7.4 7.4 3 -7.4 3 -3 7.4 -3 -7.4 -7.4 -3 7.4 -3 Z" fill="#8ceaff"></path>
+            <path class="helmet-star" style="animation-delay:1.9s" d="M44 262 l3 7.4 7.4 3 -7.4 3 -3 7.4 -3 -7.4 -7.4 -3 7.4 -3 Z"></path>
+            <circle class="helmet-star" style="animation-delay:.4s" cx="104" cy="42" r="3.2"></circle>
+            <circle class="helmet-star" style="animation-delay:1.1s" cx="420" cy="150" r="2.8" fill="#ffd66b"></circle>
+            <circle class="helmet-star" style="animation-delay:2.2s" cx="70" cy="372" r="2.6" fill="#8ceaff"></circle>
+            <circle class="helmet-star" style="animation-delay:1.6s" cx="458" cy="356" r="3"></circle>
+          </g>
+          <ellipse cx="260" cy="474" rx="152" ry="19" fill="#000000" opacity=".34"></ellipse>
+
+          <!-- buste / col de la combinaison -->
+          <path d="M150 438 Q260 412 370 438 L390 492 Q260 514 130 492 Z" fill="url(#helmet-shell)" stroke="#8fb8d8" stroke-width="3.5" stroke-linejoin="round"></path>
+          <path d="M214 432 L260 474 L306 432 L322 442 L260 494 L198 442 Z" fill="url(#helmet-orange)" opacity=".92"></path>
+          <rect x="232" y="452" width="56" height="34" rx="9" fill="#122c5c" stroke="#54d9f5" stroke-width="2.6"></rect>
+          <circle cx="247" cy="464" r="4.6" fill="#3ddc97"></circle>
+          <circle cx="262" cy="464" r="4.6" fill="#ffd66b"></circle>
+          <circle cx="276" cy="464" r="3.8" fill="#ff6b7a"></circle>
+          <rect x="243" y="475" width="34" height="5" rx="2.5" fill="#54d9f5"></rect>
+
+          <!-- modules latéraux -->
+          <g stroke="#8fb8d8" stroke-width="3.2">
+            <rect x="58" y="232" width="48" height="108" rx="21" fill="url(#helmet-shell-side)"></rect>
+            <rect x="414" y="232" width="48" height="108" rx="21" fill="url(#helmet-shell-side)"></rect>
+          </g>
+          <circle cx="82" cy="262" r="10" fill="#122c5c" stroke="#54d9f5" stroke-width="2.6"></circle>
+          <circle cx="82" cy="262" r="4" fill="#8ceaff"></circle>
+          <circle cx="438" cy="262" r="10" fill="#122c5c" stroke="#54d9f5" stroke-width="2.6"></circle>
+          <circle cx="438" cy="262" r="4" fill="#8ceaff"></circle>
+          <g stroke="#7e97bd" stroke-width="3.4" stroke-linecap="round">
+            <path d="M70 292 h24 M70 306 h24 M70 320 h24"></path>
+            <path d="M426 292 h24 M426 306 h24 M426 320 h24"></path>
+          </g>
+
+          <!-- coque du casque -->
+          <path d="M260 40 C148 40 76 128 76 240 C76 332 128 400 198 426 L322 426 C392 400 444 332 444 240 C444 128 372 40 260 40 Z" fill="url(#helmet-shell)" stroke="#8fb8d8" stroke-width="3.5" stroke-linejoin="round"></path>
+          <path d="M356 66 C414 108 444 168 444 240 C444 332 392 400 322 426 L292 426 C356 392 398 322 398 238 C398 162 382 106 356 66 Z" fill="#7fb0d8" opacity=".22"></path>
+          <path d="M112 176 C126 100 184 56 258 52" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".75"></path>
+          <path d="M104 214 C104 132 156 76 226 58" fill="none" stroke="#b9d6ef" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"></path>
+          <path d="M234 42 Q260 37 286 42 L291 84 Q260 75 229 84 Z" fill="url(#helmet-orange)"></path>
+          <rect x="356" y="86" width="46" height="30" rx="9" fill="#dbeafa" stroke="#8fb8d8" stroke-width="2.8" transform="rotate(14 379 101)"></rect>
+          <circle cx="386" cy="102" r="7.5" fill="#122c5c" stroke="#54d9f5" stroke-width="2.4"></circle>
+          <circle cx="389" cy="99" r="2.4" fill="#bdeaff"></circle>
+
+          <!-- anneau du cou -->
+          <rect x="180" y="400" width="160" height="40" rx="18" fill="url(#helmet-neck)" stroke="#6f97bd" stroke-width="3"></rect>
+          <rect x="180" y="416" width="160" height="9" fill="url(#helmet-orange)"></rect>
+          <g fill="#476b8f">
+            <circle cx="202" cy="411" r="3.4"></circle><circle cx="260" cy="411" r="3.4"></circle><circle cx="318" cy="411" r="3.4"></circle>
+          </g>
+
+          <!-- cadre puis visière dorée -->
+          <path d="M116 196 C116 122 182 82 260 82 C338 82 404 122 404 196 C404 296 344 372 260 372 C176 372 116 296 116 196 Z" fill="#f2f8ff" stroke="#8fb8d8" stroke-width="3.5" stroke-linejoin="round"></path>
+          <path d="M128 196 C128 132 186 96 260 96 C334 96 392 132 392 196 C392 286 340 356 260 356 C180 356 128 286 128 196 Z" fill="url(#helmet-visor)" stroke="#7c4a12" stroke-width="4" stroke-linejoin="round"></path>
+          <g clip-path="url(#helmet-visor-clip)">
+            <path d="M128 196 C128 132 186 96 260 96 C334 96 392 132 392 196 C392 286 340 356 260 356 C180 356 128 286 128 196 Z" fill="url(#helmet-visor-core)"></path>
+            <ellipse cx="260" cy="368" rx="150" ry="52" fill="#5c2e05" opacity=".42"></ellipse>
+            <!-- reflet de la Terre -->
+            <circle cx="326" cy="164" r="40" fill="#54d9f5" opacity=".28"></circle>
+            <circle cx="326" cy="164" r="33" fill="url(#helmet-earth)"></circle>
+            <path d="M306 146 q14 -12 26 -3 q-4 12 -18 13 q-12 1 -8 -10 Z M318 172 q16 -6 24 5 q-6 13 -20 11 q-11 -3 -4 -16 Z M300 168 q8 -3 11 4 q-3 8 -11 6 q-6 -4 0 -10 Z" fill="#3ddc97" opacity=".9"></path>
+            <path d="M300 140 q18 -10 36 -2 M306 190 q20 8 38 -2" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".8"></path>
+            <!-- étoiles reflétées -->
+            <g fill="#ffffff">
+              <path class="helmet-star" d="M178 140 l3.4 8.4 8.4 3.4 -8.4 3.4 -3.4 8.4 -3.4 -8.4 -8.4 -3.4 8.4 -3.4 Z"></path>
+              <path class="helmet-star" style="animation-delay:1s" d="M238 122 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 Z" fill="#fff6c4"></path>
+              <circle class="helmet-star" style="animation-delay:.5s" cx="206" cy="196" r="3"></circle>
+              <circle class="helmet-star" style="animation-delay:1.7s" cx="356" cy="232" r="2.7"></circle>
+              <circle class="helmet-star" style="animation-delay:2.1s" cx="162" cy="244" r="2.4"></circle>
+            </g>
+            <!-- sol lunaire en silhouette, drapeau et module -->
+            <path d="M112 338 Q176 302 238 326 Q302 350 354 330 Q384 319 408 330 L408 372 L112 372 Z" fill="#4a2a08" opacity=".58"></path>
+            <g fill="#2e1a04" opacity=".72">
+              <ellipse cx="196" cy="342" rx="17" ry="5"></ellipse>
+              <ellipse cx="318" cy="350" rx="22" ry="6"></ellipse>
+              <path d="M150 326 l10 -16 h22 l10 16 Z M158 326 l-8 12 M184 326 l8 12" stroke="#2e1a04" stroke-width="4" fill="#2e1a04" stroke-linecap="round"></path>
+            </g>
+            <path d="M282 332 V298" stroke="#fff6c4" stroke-width="3.4" stroke-linecap="round"></path>
+            <path d="M282 298 h30 l-7 9 7 9 h-30 Z" fill="url(#helmet-orange)"></path>
+            <!-- reflet balayant -->
+            <g class="helmet-shine" fill="#ffffff">
+              <polygon points="176,84 226,84 156,372 112,372" opacity=".30"></polygon>
+              <polygon points="242,84 262,84 192,372 174,372" opacity=".22"></polygon>
+            </g>
+            <path d="M152 168 C160 128 196 106 238 102" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".55"></path>
+          </g>
+          <g fill="#8fb8d8">
+            <circle cx="260" cy="89" r="4"></circle><circle cx="122" cy="210" r="4"></circle>
+            <circle cx="398" cy="210" r="4"></circle><circle cx="260" cy="365" r="4"></circle>
+          </g>
+
+          <!-- écusson de mission et détails de coque -->
+          <circle cx="130" cy="374" r="19" fill="#122c5c" stroke="#ffd66b" stroke-width="3"></circle>
+          <path d="M130 361 l4 8.2 9 1.3 -6.5 6.3 1.5 9 -8 -4.2 -8 4.2 1.5 -9 -6.5 -6.3 9 -1.3 Z" fill="#ffd66b"></path>
+          <g stroke="#ff9a3d" stroke-width="5" stroke-linecap="round">
+            <path d="M376 368 h30 M382 382 h24"></path>
+          </g>
+          <g stroke="#7e97bd" stroke-width="3.2" stroke-linecap="round">
+            <path d="M150 404 h34 M336 404 h34"></path>
+          </g>
+          <path d="M414 322 Q392 366 344 378" fill="none" stroke="#476b8f" stroke-width="6" stroke-linecap="round"></path>
+          <circle cx="340" cy="378" r="8" fill="#122c5c" stroke="#54d9f5" stroke-width="2.6"></circle>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="stats" aria-label="Le jeu en chiffres">
+      <div class="stat"><div class="num">8</div><div class="cap">missions spatiales</div></div>
+      <div class="stat"><div class="num">8</div><div class="cap">planètes à découvrir</div></div>
+      <div class="stat"><div class="num">10</div><div class="cap">questions de quiz</div></div>
+      <div class="stat"><div class="num">4</div><div class="cap">grades à conquérir</div></div>
+    </div>
+
+    <div class="grid">
+      <article class="tile">
+        <div class="icon-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3 2.2 4.6 6 4.6 10L12 17l-4.6-4.5c0-4 1.6-7.8 4.6-10z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="9" r="2.1" fill="#fff"></circle><path d="M7.6 13.5L4.5 17l3.4-.6M16.4 13.5l3.1 3.5-3.4-.6M10.2 18.6c.4 1.4 1 2.4 1.8 3.2.8-.8 1.4-1.8 1.8-3.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+        <h3>Relève 8 missions</h3>
+        <p>Amarrage à la station, rover lunaire, défense de la Terre, atterrissage sur Mars… Aucune mission ne se joue de la même façon.</p>
+      </article>
+      <article class="tile">
+        <div class="icon-disc orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#fff"></path></svg></div>
+        <h3>Gagne des étoiles</h3>
+        <p>Chaque mission réussie rapporte 3 étoiles. Le grand quiz peut t'en offrir jusqu'à 5 de plus si tu connais bien l'espace.</p>
+      </article>
+      <article class="tile">
+        <div class="icon-disc violet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="#fff" stroke-width="1.8"></circle><path d="M6.8 9.6c1.4-1.7 3.2-2.5 5.2-2.5s3.8.8 5.2 2.5c.4 3.4-1.8 6-5.2 6s-5.6-2.6-5.2-6z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"></path></svg></div>
+        <h3>Crée ton astronaute</h3>
+        <p>Choisis la couleur de ta combinaison, ton badge de mission et la planète derrière toi. Ton équipage, ton style.</p>
+      </article>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:24px">Ton parcours d'astronaute</h2>
+      <p class="muted" style="margin:6px 0 0">Plus tu réussis de missions, plus ton grade monte. Réussis les 8 pour devenir Commandant.</p>
+      <div class="grades" id="grades-row"></div>
+    </div>
+  </section>
+
+  <!-- ================= MISSIONS ================= -->
+  <section class="page" id="page-missions">
+    <div id="game-hub">
+      <h1 class="section-title">Centre des missions</h1>
+      <p class="section-sub">Choisis ton aventure, Capitaine. Chaque mission entraîne un talent différent : réflexes, précision, mémoire, patience… Réussis-les toutes pour devenir Commandant.</p>
+      <div class="grid" id="game-list"></div>
+    </div>
+
+    <div id="game-play" class="hidden">
+      <div class="game-head">
+        <div>
+          <p class="kicker" style="margin:0" id="game-kicker">Mission en cours</p>
+          <h2 id="game-title">Mission</h2>
+        </div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap">
+          <button class="btn" id="restart-game">Recommencer</button>
+          <button class="btn blue" id="back-hub">Toutes les missions</button>
+        </div>
+      </div>
+      <p id="instructions"></p>
+      <div class="hud-bar" id="hud-bar" aria-live="polite"></div>
+      <canvas id="game" width="800" height="430" role="img" aria-label="Zone de jeu de la mission"></canvas>
+      <div class="controls" aria-label="Commandes tactiles">
+        <button data-key="left" aria-label="Gauche"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <button data-key="up" aria-label="Haut"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <button data-key="down" aria-label="Bas"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <button data-key="right" aria-label="Droite"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <button data-key="action" class="action" id="action-btn">Action</button>
+      </div>
+      <p class="muted" style="text-align:center" id="game-hint">Clavier : flèches ou touches W A S D. Espace = action. Sur téléphone ou tablette, utilise les boutons ou touche l'écran de jeu.</p>
+      <div class="extra-controls" id="extra-controls"></div>
+      <div id="game-result" class="result hidden"></div>
+    </div>
+  </section>
+
+  <!-- ================= PLANÈTES ================= -->
+  <section class="page" id="page-planets">
+    <h1 class="section-title">Voyage dans le système solaire</h1>
+    <p class="section-sub">Huit planètes tournent autour du Soleil, chacune avec son caractère. Découvre-les dans l'ordre, de la plus proche à la plus lointaine, et retiens le secret de chacune.</p>
+    <div class="grid" id="planet-list"></div>
+
+    <div class="panel constellation">
+      <h2 style="font-size:25px">Défi des constellations : la Grande Ourse</h2>
+      <p style="max-width:38em;margin:8px auto">Dans le ciel de l'hémisphère nord, sept étoiles brillantes dessinent une forme célèbre, comme une grande casserole. <b style="color:var(--gold)">Touche les étoiles dans l'ordre</b>, en commençant par celle qui clignote en doré, pour tracer la constellation.</p>
+      <svg id="constellation-svg" viewBox="0 0 560 260" role="img" aria-label="Constellation de la Grande Ourse à relier"></svg>
+      <p class="muted" id="constellation-msg" aria-live="polite">À toi de jouer : touche la première étoile.</p>
+      <button class="btn" id="constellation-reset">Recommencer le tracé</button>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="page" id="page-quiz">
+    <h1 class="section-title">Le grand quiz spatial</h1>
+    <p class="section-sub">Dix questions pour prouver que tu connais l'espace comme un vrai astronaute. Chaque réponse t'explique le pourquoi du comment — et un beau score rapporte des étoiles bonus.</p>
+    <div class="panel">
+      <div class="quiz-progress">
+        <span class="pill" id="quiz-count">Question 1 / 10</span>
+        <div class="quiz-dots" id="quiz-dots" aria-hidden="true"></div>
+        <span class="pill stars">Score : <span id="quiz-score">0</span></span>
+      </div>
+      <h2 id="question"></h2>
+      <div id="answers"></div>
+      <div id="quiz-feedback" class="feedback hidden" aria-live="polite"></div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn primary hidden" id="next-question">Question suivante</button>
+        <button class="btn hidden" id="restart-quiz">Refaire le quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MON ASTRONAUTE ================= -->
+  <section class="page" id="page-dress">
+    <h1 class="section-title">Crée ton astronaute</h1>
+    <p class="section-sub">Chaque astronaute a son style. Choisis ta combinaison, ton casque, tes cheveux, tes gants, ton pantalon et tes bottes. Ton astronaute te suivra partout !</p>
+    <div class="dress-grid">
+      <div class="panel" style="margin-top:0">
+        <div class="avatar-wrap"><div id="avatar-stage"></div></div>
+        <p class="avatar-name" id="avatar-caption">Ton astronaute est prêt pour l’aventure.</p>
+      </div>
+
+      <div class="panel opt-group" style="margin-top:0">
+        <h3>Couleur de la combinaison</h3>
+        <div class="swatches" id="suit-options"></div>
+        <h3>Casque d'astronaute</h3>
+        <div class="choice-opts" id="helmet-toggle-options"></div>
+        <h3>Forme du casque</h3>
+        <div class="choice-opts" id="helmet-style-options"></div>
+        <h3>Couleur du casque</h3>
+        <div class="swatches" id="helmet-color-options"></div>
+        <h3>Cheveux</h3>
+        <div class="choice-opts" id="hair-style-options"></div>
+        <h3>Couleur des cheveux</h3>
+        <div class="swatches" id="hair-color-options"></div>
+        <h3>Couleur de peau</h3>
+        <div class="swatches" id="skin-options"></div>
+        <h3>Couleur des gants</h3>
+        <div class="swatches" id="gloves-options"></div>
+        <h3>Couleur du pantalon</h3>
+        <div class="swatches" id="pants-options"></div>
+        <h3>Bottes</h3>
+        <div class="choice-opts" id="boot-style-options"></div>
+        <h3>Couleur des bottes</h3>
+        <div class="swatches" id="boots-options"></div>
+
+        <h3>Badge de mission</h3>
+        <div class="badge-opts" id="badge-options"></div>
+        <h3>Décor de la photo officielle</h3>
+        <div class="badge-opts" id="decor-options"></div>
+        <h3>Ton surnom d'astronaute</h3>
+        <div class="create-row">
+          <input id="nickname-dress" maxlength="20" placeholder="Ton surnom d'astronaute (ex. Capitaine Nova)" aria-label="Ton surnom d'astronaute" autocomplete="off">
+        </div>
+        <button class="btn primary big" id="create-astronaut" type="button">Créer mon astronaute et débloquer les missions</button>
+        <p class="muted" id="avatar-message" style="margin-top:16px">Ton style est enregistré automatiquement sur cet appareil.</p>
+        <button class="btn primary" data-go="missions" style="margin-top:6px">Partir en mission avec ce style</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="buddy hidden-buddy" id="avatar-buddy" aria-live="polite">
+    <div class="buddy-bubble" id="buddy-bubble"></div>
+    <div class="buddy-svg" id="buddy-svg"></div>
+    <span class="buddy-name" id="buddy-name"></span>
+  </div>
+<footer>
+    <p><b style="color:var(--white)">Académie des astronautes</b> — par Astronaute Jeunesse, programme parascolaire d'astronomie pour le primaire. Rêve grand, vise les étoiles.</p>
+    
+  </footer>
+</div>
+</div>
+<script>
+(function(){
+"use strict";
+/* Démarrage robuste : certains éditeurs de site (ex. bloc Code HTML) peuvent
+   exécuter ce script avant que le HTML du jeu soit dans la page, ou le déplacer.
+   On attend donc que le DOM soit prêt, et on retrouve le bloc du jeu à partir
+   du script lui-même plutôt que par un id global (évite aussi les doublons
+   si un ancien bloc du jeu traîne encore sur la page). */
+var _ajScript=document.currentScript;
+var _ajStarted=false;
+function _ajRoot(){
+  return (_ajScript&&_ajScript.closest?_ajScript.closest('#aj-academy'):null)||document.getElementById('aj-academy');
+}
+function initGame(){
+if(_ajStarted)return;
+var root=_ajRoot();
+if(!root)return;
+_ajStarted=true;
+/* --- Intégration site hôte (ex. bloc Code HTML Webador) ---
+   Le blanc autour du jeu vient de la section du site qui contient le bloc,
+   pas du jeu. Quand le jeu est intégré dans une page hôte (le bloc racine
+   n'est pas le panneau .shell de la page autonome), on couvre ce blanc :
+   1) le fond bleu nuit s'étend sur toute la largeur de la fenêtre ;
+   2) les fonds blancs opaques des conteneurs parents immédiats deviennent
+      transparents, ce qui laisse voir le fond étoilé du site.
+   On ne touche ni aux espacements ni au contenu du site hôte. */
+function ajCoverHost(){
+  if(root.classList.contains('shell'))return;
+  var de=document.documentElement;
+  try{de.style.overflowX='clip';}catch(e){}
+  function fit(){
+    root.style.width=de.clientWidth+'px';
+    root.style.maxWidth=de.clientWidth+'px';
+    root.style.marginLeft='0px';
+    var r=root.getBoundingClientRect();
+    if(Math.abs(r.left)>0.5)root.style.marginLeft=(-r.left)+'px';
+  }
+  fit();
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',function(){setTimeout(fit,60)});
+  var el=root.parentElement,depth=0;
+  while(el&&el!==document.body&&el!==de&&depth<8){
+    try{
+      var cs=window.getComputedStyle(el);
+      var m=/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(cs.backgroundColor||'');
+      if(m&&cs.backgroundImage==='none'){
+        var rC=+m[1],gC=+m[2],bC=+m[3],aC=m[4]===undefined?1:parseFloat(m[4]);
+        if(aC>0.9&&rC>=238&&gC>=238&&bC>=238){
+          el.style.setProperty('background-color','transparent','important');
+        }
+      }
+    }catch(e){}
+    el=el.parentElement;depth++;
+  }
+}
+ajCoverHost();
+function $(s){return root.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(root.querySelectorAll(s))}
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= Fond : étoiles scintillantes et étoiles filantes ================= */
+var sky=root.querySelector('.aj-sky')||document.getElementById('sky');
+var sctx=sky?sky.getContext('2d'):null;
+var skyStars=[],shooters=[],skyW=0,skyH=0,nextShoot=0;
+function sizeSky(){
+  if(!sky||!sctx)return;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  skyW=window.innerWidth;skyH=window.innerHeight;
+  sky.width=skyW*dpr;sky.height=skyH*dpr;sctx.setTransform(dpr,0,0,dpr,0,0);
+  var n=Math.round(Math.min(260,skyW*skyH/6500));
+  skyStars=[];
+  for(var i=0;i<n;i++)skyStars.push({x:Math.random()*skyW,y:Math.random()*skyH,r:Math.random()*1.5+.4,p:Math.random()*Math.PI*2,s:.6+Math.random()*1.8,gold:Math.random()<.14});
+}
+sizeSky();window.addEventListener('resize',sizeSky);
+function spawnShooter(now){
+  var fromLeft=Math.random()<.5;
+  shooters.push({
+    x:fromLeft?Math.random()*skyW*.55:skyW*.45+Math.random()*skyW*.55,
+    y:Math.random()*skyH*.38,
+    vx:(fromLeft?1:-1)*(7+Math.random()*5),
+    vy:3.4+Math.random()*2.2,
+    life:1,decay:.011+Math.random()*.008,len:110+Math.random()*110
+  });
+  nextShoot=now+1600+Math.random()*3400;
+}
+function drawSky(now){
+  if(!sky||!sctx)return;
+  sctx.clearRect(0,0,skyW,skyH);
+  var t=now/1000,i,st,a;
+  for(i=0;i<skyStars.length;i++){st=skyStars[i];
+    a=reduced?.75:.42+.58*Math.abs(Math.sin(t*st.s+st.p));
+    sctx.beginPath();sctx.arc(st.x,st.y,st.r,0,Math.PI*2);
+    sctx.fillStyle=st.gold?'rgba(255,214,107,'+a+')':'rgba(220,238,255,'+a+')';sctx.fill();
+    if(st.r>1.55){sctx.strokeStyle='rgba(190,228,255,'+(a*.4)+')';sctx.lineWidth=1;
+      sctx.beginPath();sctx.moveTo(st.x-st.r*4,st.y);sctx.lineTo(st.x+st.r*4,st.y);
+      sctx.moveTo(st.x,st.y-st.r*4);sctx.lineTo(st.x,st.y+st.r*4);sctx.stroke();}
+  }
+  if(!reduced){
+    if(now>nextShoot&&shooters.length<3)spawnShooter(now);
+    for(i=shooters.length-1;i>=0;i--){var sh=shooters[i];
+      sh.x+=sh.vx;sh.y+=sh.vy;sh.life-=sh.decay;
+      if(sh.life<=0||sh.x<-220||sh.x>skyW+220||sh.y>skyH+120){shooters.splice(i,1);continue}
+      var mag=Math.hypot(sh.vx,sh.vy),tx=sh.x-sh.vx/mag*sh.len,ty=sh.y-sh.vy/mag*sh.len;
+      var grad=sctx.createLinearGradient(sh.x,sh.y,tx,ty);
+      grad.addColorStop(0,'rgba(255,255,255,'+(.95*sh.life)+')');
+      grad.addColorStop(.25,'rgba(140,234,255,'+(.65*sh.life)+')');
+      grad.addColorStop(1,'rgba(84,217,245,0)');
+      sctx.strokeStyle=grad;sctx.lineWidth=2.6;sctx.lineCap='round';
+      sctx.beginPath();sctx.moveTo(sh.x,sh.y);sctx.lineTo(tx,ty);sctx.stroke();
+      sctx.beginPath();sctx.arc(sh.x,sh.y,2.6,0,Math.PI*2);
+      sctx.fillStyle='rgba(255,255,255,'+sh.life+')';sctx.fill();
+      sctx.beginPath();sctx.arc(sh.x,sh.y,7,0,Math.PI*2);
+      sctx.fillStyle='rgba(140,234,255,'+(.18*sh.life)+')';sctx.fill();
+    }
+  }
+  requestAnimationFrame(drawSky);
+}
+if(sky)requestAnimationFrame(drawSky);
+
+/* ================= Profil et sauvegarde locale ================= */
+var KEY='astronaute_jeunesse_player_v2';
+var profile={name:'',created:false,stars:0,completed:[],quizBest:0,sound:true,suit:'#edf6ff',badge:'star',decor:'earth',gloves:'#ffd66b',pants:'#3156a7',boots:'#ff9a3d',bootStyle:'classic',helmet:true,helmetStyle:'bubble',helmetColor:'#f2c14e',hairStyle:'tuft',hairColor:'#5b3a24',skin:'#f2b98a'};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)profile[k]=saved[k];}catch(e){}
+if(profile.name&&profile.created===undefined)profile.created=true;if(profile.name&&!profile.created&&saved&&saved.created===undefined)profile.created=true;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(profile))}catch(e){}}
+
+var GRADES=[
+  {name:'Cadet',need:0,desc:'Début de l\u2019aventure'},
+  {name:'Pilote',need:2,desc:'2 missions réussies'},
+  {name:'Explorateur',need:5,desc:'5 missions réussies'},
+  {name:'Commandant',need:8,desc:'Les 8 missions réussies'}
+];
+function gradeIndex(){var n=profile.completed.length,g=0;GRADES.forEach(function(gr,i){if(n>=gr.need)g=i});return g}
+var medalSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3h7l-1.6 6h-3.8z" fill="#54d9f5"/><circle cx="12" cy="15.5" r="6" fill="#ffd66b" stroke="#c98f1d" stroke-width="1.6"/><path d="M12 11.6l1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4z" fill="#fff"/></svg>';
+function refreshProfile(){
+  $('#stars-count').textContent=profile.stars;
+  var gi=gradeIndex(),n=profile.completed.length;
+  $('#grade-name').textContent=GRADES[gi].name;
+  $('#progress-count').textContent=n+' / 8';
+  $('#progress-fill').style.width=(n/8*100)+'%';
+  $('#progress-next').textContent=n>=8?'Toutes les missions sont réussies. Bravo, Commandant !':
+    'Encore '+(GRADES[gi+1].need-n)+' mission'+(GRADES[gi+1].need-n>1?'s':'')+' pour devenir '+GRADES[gi+1].name+'.';
+  var inp=$('#nickname');if(document.activeElement!==inp)inp.value=profile.name;
+  $('#greeting').textContent=profile.name?
+    'Bienvenue à bord, Capitaine '+profile.name+' ! Grade actuel : '+GRADES[gi].name+'. Ta prochaine mission t\u2019attend.':
+    'Choisis ton surnom pour commencer ton aventure.';
+  $('#grades-row').innerHTML=GRADES.map(function(gr,i){
+    return '<div class="grade-card'+(n>=gr.need?' earned':'')+(i===gi?' current':'')+'">'+medalSVG+
+      '<div class="g-name">'+gr.name+'</div><div class="g-req">'+gr.desc+'</div></div>';
+  }).join('');
+  var tag=$('#name-tag');if(tag)tag.textContent=(profile.name||GRADES[gi].name).toUpperCase().slice(0,10);
+  var cap=$('#avatar-caption');
+  if(cap)cap.innerHTML=profile.name?'Capitaine <span>'+escapeHtml(profile.name)+'</span>, grade de '+GRADES[gi].name+'. Prêt au décollage !':'Ton astronaute est prêt pour l\u2019aventure.';
+  var dinp=$('#nickname-dress');if(dinp&&document.activeElement!==dinp)dinp.value=profile.name;
+  if(typeof updateLock==='function')updateLock();
+  if(typeof renderBuddy==='function')renderBuddy();
+  renderMissionCards();
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+$('#save-name').addEventListener('click',function(){
+  var n=$('#nickname').value.trim().slice(0,20);
+  if(!n){$('#greeting').textContent='Écris un surnom avant de l\u2019enregistrer, futur astronaute.';$('#nickname').focus();return}
+  profile.name=n;profile.created=true;save();refreshProfile();playSound('win');burst(innerWidth/2,180);
+});
+$('#nickname').addEventListener('keydown',function(e){if(e.key==='Enter')$('#save-name').click()});
+
+/* ================= Sons (WebAudio) ================= */
+var audioCtx=null;
+function ensureAudio(){
+  if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+  if(audioCtx&&audioCtx.state==='suspended'){var p=audioCtx.resume();if(p&&p.catch)p.catch(function(){});}
+}
+function tone(freq,delay,dur,type,vol){
+  if(!profile.sound||!audioCtx)return;
+  var t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.14,t+.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+.05);
+}
+function playSound(kind){
+  /* Un souci de son ne doit jamais empêcher un clic de fonctionner. */
+  try{
+  if(!profile.sound)return;ensureAudio();if(!audioCtx)return;
+  if(kind==='click')tone(660,0,.09,'triangle',.08);
+  else if(kind==='collect'){tone(880,0,.12,'sine',.13);tone(1318,.08,.16,'sine',.13)}
+  else if(kind==='good'){tone(659,0,.14,'triangle',.13);tone(988,.1,.2,'triangle',.13)}
+  else if(kind==='bad'){tone(220,0,.22,'sawtooth',.06);tone(165,.14,.3,'sawtooth',.06)}
+  else if(kind==='hit')tone(140,0,.2,'square',.07);
+  else if(kind==='shoot'){tone(1180,0,.1,'square',.045);tone(740,.05,.1,'square',.04)}
+  else if(kind==='jump')tone(420,0,.14,'sine',.1);
+  else if(kind==='win'){[523,659,784,1046].forEach(function(f,i){tone(f,i*.13,.26,'triangle',.14)});tone(1318,.55,.42,'sine',.13)}
+  else if(kind==='lose'){[392,330,262].forEach(function(f,i){tone(f,i*.17,.3,'triangle',.11)})}
+  }catch(e){}
+}
+function refreshSound(){
+  var b=$('#sound-toggle');b.setAttribute('aria-pressed',profile.sound?'true':'false');
+  $('#sound-label').textContent=profile.sound?'Son : oui':'Son : non';
+}
+$('#sound-toggle').addEventListener('click',function(){
+  profile.sound=!profile.sound;save();refreshSound();if(profile.sound)playSound('good');
+});
+refreshSound();
+
+/* étoiles de célébration */
+function burst(x,y){
+  if(reduced)return;
+  var colors=['#ffd66b','#54d9f5','#ff9a3d','#ffffff','#3ddc97'];
+  for(var i=0;i<26;i++){
+    var s=document.createElement('div');s.className='confetti-star';
+    var size=9+Math.random()*13,ang=Math.random()*Math.PI*2,dist=90+Math.random()*190;
+    s.style.left=x+'px';s.style.top=y+'px';
+    s.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+    s.style.setProperty('--dy',(Math.sin(ang)*dist+130)+'px');
+    s.innerHTML='<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="'+colors[i%colors.length]+'"/></svg>';
+    document.body.appendChild(s);
+    (function(el){setTimeout(function(){el.remove()},1250)})(s);
+  }
+}
+
+/* ================= Navigation ================= */
+var LOCKED_PAGES=['missions','planets','quiz'];
+function astronautCreated(){return !!(profile.created&&profile.name)}
+function updateLock(){
+  var locked=!astronautCreated();
+  $$('nav button').forEach(function(b){
+    var isLocked=locked&&LOCKED_PAGES.indexOf(b.dataset.page)>=0;
+    b.classList.toggle('locked',isLocked);
+    if(isLocked)b.setAttribute('aria-disabled','true');else b.removeAttribute('aria-disabled');
+  });
+  var banner=$('#lock-banner');if(banner)banner.classList.toggle('show',locked);
+  var createBtn=$('#create-astronaut');
+  if(createBtn)createBtn.textContent=locked?'Créer mon astronaute et débloquer les missions':'Mon astronaute est créé : les missions sont débloquées';
+}
+function goPage(name){
+  if(!astronautCreated()&&LOCKED_PAGES.indexOf(name)>=0){
+    name='dress';updateLock();
+    var msg=$('#avatar-message');if(msg)msg.textContent='Crée d\u2019abord ton astronaute pour débloquer les missions, les planètes et le quiz.';
+  }
+  $$('.page').forEach(function(p){p.classList.toggle('active',p.id==='page-'+name)});
+  $$('nav button').forEach(function(b){b.classList.toggle('active',b.dataset.page===name)});
+  if(name!=='missions')stopGame();
+  if(typeof updateBuddyVisibility==='function')updateBuddyVisibility(name);
+  window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+}
+var createAstronautBtn=$('#create-astronaut');
+if(createAstronautBtn)createAstronautBtn.addEventListener('click',function(){
+  var input=$('#nickname-dress'),n=(input?input.value:'').trim().slice(0,20);
+  if(!n){var msg=$('#avatar-message');if(msg)msg.textContent='Écris ton surnom, choisis ton style, puis crée ton astronaute.';if(input)input.focus();return}
+  profile.name=n;profile.created=true;save();refreshProfile();updateLock();playSound('win');burst(innerWidth/2,180);
+  var ok=$('#avatar-message');if(ok)ok.textContent='Bravo, Capitaine '+n+' ! Ton astronaute est créé et les missions sont débloquées.';
+  goPage('missions');
+  avatarReact('good','Bravo, Capitaine '+n+' ! On part en mission ensemble !');
+});
+var dressNickname=$('#nickname-dress');
+if(dressNickname)dressNickname.addEventListener('keydown',function(e){if(e.key==='Enter'&&createAstronautBtn)createAstronautBtn.click()});
+updateLock();
+if(!astronautCreated())goPage('dress');
+$$('nav button').forEach(function(b){b.addEventListener('click',function(){playSound('click');goPage(b.dataset.page)})});
+$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){playSound('click');goPage(b.dataset.go)})});
+
+/* ================= Planètes ================= */
+var PLANETS=[
+ {name:'Mercure',order:'1re planète · la plus proche du Soleil',color:'#b8b3ad',dark:'#5d5a56',
+  desc:'La plus petite planète et la plus proche du Soleil. Sa surface rocheuse est couverte de cratères, comme celle de la Lune.',
+  fact:'Une année sur Mercure ne dure que 88 jours, mais une seule journée y dure plus longtemps qu\u2019une année entière sur Terre !'},
+ {name:'Vénus',order:'2e planète · la plus chaude',color:'#eec27a',dark:'#9a6a2e',
+  desc:'Enveloppée d\u2019une épaisse couverture de nuages, Vénus brille très fort dans le ciel du matin et du soir.',
+  fact:'Vénus tourne à l\u2019envers par rapport aux autres planètes, et si lentement que son jour dure plus longtemps que son année.'},
+ {name:'Terre',order:'3e planète · notre maison',color:'#3d9be9',dark:'#144a7d',
+  desc:'Notre planète bleue : des océans, une atmosphère qui nous permet de respirer et, jusqu\u2019à preuve du contraire, la seule vie connue de l\u2019Univers.',
+  fact:'La Terre est la seule planète dont le nom ne vient pas d\u2019un dieu de la mythologie. Et 71 % de sa surface est couverte d\u2019eau.'},
+ {name:'Mars',order:'4e planète · la planète rouge',color:'#e07a4e',dark:'#7d3315',
+  desc:'Sa poussière riche en oxyde de fer lui donne sa couleur rouge. Des robots explorateurs y cherchent des traces d\u2019eau ancienne.',
+  fact:'Mars abrite le plus grand volcan du système solaire, Olympus Mons : presque trois fois la hauteur du mont Everest.'},
+ {name:'Jupiter',order:'5e planète · la géante',color:'#e0b183',dark:'#8a5a33',
+  desc:'La plus grande planète du système solaire. Sa Grande Tache rouge est une tempête immense qui fait rage depuis des siècles.',
+  fact:'Jupiter est si massive que plus de 1 300 planètes Terre pourraient tenir à l\u2019intérieur. Sa Grande Tache rouge est plus large que la Terre.'},
+ {name:'Saturne',order:'6e planète · la reine des anneaux',color:'#e3cd94',dark:'#97804d',
+  desc:'Une géante gazeuse entourée de magnifiques anneaux faits de milliards de morceaux de glace et de roche.',
+  fact:'Saturne est si légère pour sa taille qu\u2019elle flotterait dans une baignoire géante remplie d\u2019eau.'},
+ {name:'Uranus',order:'7e planète · la géante glacée',color:'#93dfe8',dark:'#2e7d8c',
+  desc:'Une géante glacée bleu-vert qui tourne presque couchée sur le côté, comme un tonneau qui roule autour du Soleil.',
+  fact:'Uranus est inclinée à 98 degrés : elle roule sur son orbite, et chacun de ses pôles connaît 21 ans de jour, puis 21 ans de nuit.'},
+ {name:'Neptune',order:'8e planète · la plus lointaine',color:'#5b7fe0',dark:'#1e3375',
+  desc:'La planète la plus éloignée du Soleil : froide, bleue et balayée par les vents les plus rapides du système solaire.',
+  fact:'Les vents de Neptune peuvent atteindre 2 000 km/h, les plus violents du système solaire. Neptune a été découverte par le calcul avant d\u2019être vue au télescope.'}
+];
+function planetSVG(p,i){
+  var id='pg'+i,extra='';
+  if(i===0)extra='<circle cx="42" cy="44" r="7" fill="#8f8a84"/><circle cx="66" cy="62" r="5" fill="#8f8a84"/><circle cx="58" cy="34" r="4" fill="#9d978f"/><circle cx="36" cy="66" r="4.5" fill="#9d978f"/>';
+  if(i===1)extra='<path d="M18 42 Q50 30 82 44 M16 58 Q50 46 84 60 M26 72 Q50 64 74 73" stroke="#fff3d6" stroke-width="6" fill="none" opacity=".65" stroke-linecap="round"/>';
+  if(i===2)extra='<path d="M24 34 Q44 24 50 40 L40 54 L24 50 Z M60 58 L80 52 L78 72 L58 76 Z M34 70 L46 66 L44 80 L32 78 Z" fill="#4cc38a"/><path d="M20 46 Q34 40 46 46 M56 30 Q70 26 80 34" stroke="#ffffff" stroke-width="4" fill="none" opacity=".8" stroke-linecap="round"/>';
+  if(i===3)extra='<path d="M22 40 Q50 28 78 42 M18 66 Q50 54 80 68" stroke="#f2a173" stroke-width="7" fill="none" opacity=".8" stroke-linecap="round"/><ellipse cx="50" cy="25" rx="13" ry="5" fill="#fff" opacity=".9"/>';
+  if(i===4)extra='<path d="M15 40 Q50 30 85 40 M13 54 Q50 45 87 54 M20 68 Q50 60 80 68" stroke="#f7e3c3" stroke-width="7" fill="none" opacity=".85"/><ellipse cx="63" cy="63" rx="11" ry="6.5" fill="#d95f43"/>';
+  if(i===6)extra='<path d="M20 48 Q50 40 80 48" stroke="#d8f6fa" stroke-width="6" fill="none" opacity=".7" stroke-linecap="round"/>';
+  if(i===7)extra='<path d="M18 44 Q50 34 82 46 M22 66 Q50 57 78 67" stroke="#a9c2ff" stroke-width="6" fill="none" opacity=".75" stroke-linecap="round"/><ellipse cx="60" cy="38" rx="9" ry="5" fill="#16295e" opacity=".8"/>';
+  var ringBack=i===5?'<ellipse cx="50" cy="52" rx="48" ry="15" fill="none" stroke="#cdb47e" stroke-width="7" transform="rotate(-16 50 52)" opacity=".55"/>':'';
+  var ringFront=i===5?'<path d="M6 64 Q50 84 94 40" fill="none" stroke="#e8d6a5" stroke-width="7" stroke-linecap="round" transform="rotate(-4 50 52)"/>':'';
+  return '<svg class="planet-art" viewBox="0 0 100 100" role="img" aria-label="Planète '+p.name+'" style="animation-delay:'+(i*.45)+'s">'+
+    '<defs><radialGradient id="'+id+'" cx="32%" cy="26%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/><stop offset="34%" stop-color="'+p.color+'"/><stop offset="100%" stop-color="'+p.dark+'"/></radialGradient>'+
+    '<clipPath id="pc'+i+'"><circle cx="50" cy="50" r="34"/></clipPath></defs>'+ringBack+
+    '<circle cx="50" cy="50" r="34" fill="url(#'+id+')"/>'+
+    '<g clip-path="url(#pc'+i+')">'+extra+'<ellipse cx="74" cy="50" rx="26" ry="36" fill="#03081a" opacity=".34"/></g>'+
+    ringFront+
+    '<path d="M27 29 Q40 18 55 23" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".65"/></svg>';
+}
+$('#planet-list').innerHTML=PLANETS.map(function(p,i){
+  return '<article class="tile planet-card">'+planetSVG(p,i)+'<h3>'+p.name+'</h3><div class="order">'+p.order+'</div><p>'+p.desc+'</p>'+
+    '<div class="savais-tu"><b>Le savais-tu ?</b>'+p.fact+'</div></article>';
+}).join('');
+
+/* constellation interactive */
+var CSTARS=[[70,60],[165,95],[255,62],[350,100],[420,175],[300,195],[165,95]];
+var cStep=0;
+function drawConstellation(){
+  var pts=CSTARS.slice(0,6),svg='';
+  for(var i=0;i<pts.length-1;i++){
+    var done=cStep>i+1;
+    svg+='<line x1="'+pts[i][0]+'" y1="'+pts[i][1]+'" x2="'+pts[i+1][0]+'" y2="'+pts[i+1][1]+'" stroke="'+(done?'#8ceaff':'rgba(140,200,255,.28)')+'" stroke-width="'+(done?3:2)+'" stroke-dasharray="'+(done?'0':'6 6')+'" stroke-linecap="round"/>';
+  }
+  if(cStep>=6)svg+='<line x1="300" y1="195" x2="165" y2="95" stroke="#8ceaff" stroke-width="3" stroke-linecap="round"/>';
+  pts.forEach(function(pt,i){
+    var cls='cstar'+(i<cStep?' lit':'')+(i===cStep?' next':'');
+    svg+='<g class="'+cls+'" data-cstar="'+i+'" role="button" aria-label="Étoile '+(i+1)+' de la Grande Ourse" tabindex="0">'+
+      '<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="26" fill="transparent"/>'+
+      '<circle class="halo" cx="'+pt[0]+'" cy="'+pt[1]+'" r="17" fill="none"/>'+
+      '<path d="M'+pt[0]+' '+(pt[1]-13)+' L'+(pt[0]+3.4)+' '+(pt[1]-3.4)+' L'+(pt[0]+13)+' '+pt[1]+' L'+(pt[0]+3.4)+' '+(pt[1]+3.4)+' L'+pt[0]+' '+(pt[1]+13)+' L'+(pt[0]-3.4)+' '+(pt[1]+3.4)+' L'+(pt[0]-13)+' '+pt[1]+' L'+(pt[0]-3.4)+' '+(pt[1]-3.4)+' Z" fill="'+(i<cStep?'#ffe28a':'#cfe6ff')+'"/>'+
+      '<circle class="core" cx="'+pt[0]+'" cy="'+pt[1]+'" r="4.6" fill="'+(i<cStep?'#fff3c4':'#ffffff')+'"/></g>';
+  });
+  $('#constellation-svg').innerHTML=svg;
+  $$('#constellation-svg .cstar').forEach(function(g){
+    function tap(){
+      var i=Number(g.dataset.cstar);
+      if(i===cStep){cStep++;playSound('collect');
+        $('#constellation-msg').textContent=cStep>=6?
+          'Bravo ! Tu as tracé la Grande Ourse. Les deux étoiles du bout de la casserole pointent vers l\u2019étoile Polaire, qui indique le nord.':
+          'Bien joué ! Encore '+(6-cStep)+' étoile'+(6-cStep>1?'s':'')+' à relier.';
+        if(cStep>=6)playSound('win');
+        drawConstellation();
+      }else if(i>cStep){playSound('bad');encourageAvatar();$('#constellation-msg').textContent='Pas celle-là tout de suite : suis l\u2019étoile dorée qui clignote.';}
+    }
+    g.addEventListener('click',tap);
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
+  });
+}
+$('#constellation-reset').addEventListener('click',function(){cStep=0;$('#constellation-msg').textContent='À toi de jouer : touche la première étoile.';drawConstellation();playSound('click')});
+drawConstellation();
+
+/* ================= Quiz (10 questions) ================= */
+var QUESTIONS=[
+ {q:'Quelle planète est notre maison ?',a:['Mars','La Terre','Vénus'],ok:1,
+  why:'La Terre est notre planète : c\u2019est la seule connue qui abrite la vie, avec ses océans et son atmosphère respirable.'},
+ {q:'Quelle planète est célèbre pour ses magnifiques anneaux ?',a:['Saturne','Mercure','Mars'],ok:0,
+  why:'Les anneaux de Saturne sont faits de milliards de morceaux de glace et de roche qui tournent autour de la planète.'},
+ {q:'Quelle est la plus grande planète du système solaire ?',a:['Neptune','Jupiter','La Terre'],ok:1,
+  why:'Jupiter est une géante : plus de 1 300 planètes Terre pourraient tenir à l\u2019intérieur !'},
+ {q:'Quelle planète surnomme-t-on la planète rouge ?',a:['Mars','Vénus','Uranus'],ok:0,
+  why:'Mars doit sa couleur à sa poussière riche en oxyde de fer… en quelque sorte, de la rouille !'},
+ {q:'Quelle étoile éclaire et réchauffe notre système solaire ?',a:['Sirius','La Lune','Le Soleil'],ok:2,
+  why:'Le Soleil est une étoile, comme celles que tu vois la nuit, mais beaucoup plus proche de nous. La Lune, elle, ne fait que refléter sa lumière.'},
+ {q:'Pourquoi les astronautes flottent-ils dans la station spatiale ?',a:['Parce qu\u2019il n\u2019y a plus de gravité dans l\u2019espace','Parce que la station et eux sont en chute libre permanente autour de la Terre','Parce que l\u2019air de la station les pousse vers le haut'],ok:1,
+  why:'La gravité de la Terre attire toujours la station : elle tombe sans arrêt autour de la planète, comme les astronautes à l\u2019intérieur. C\u2019est ce qu\u2019on appelle la microgravité, ou apesanteur.'},
+ {q:'À quoi sert le casque de l\u2019astronaute lors d\u2019une sortie dans l\u2019espace ?',a:['À lui fournir de l\u2019oxygène pour respirer','À le protéger du bruit des fusées','À lui permettre de voir dans le noir'],ok:0,
+  why:'Dans l\u2019espace, il n\u2019y a pas d\u2019air à respirer. La combinaison et le casque fournissent l\u2019oxygène, comme une petite bulle d\u2019atmosphère personnelle.'},
+ {q:'Combien de planètes tournent autour du Soleil ?',a:['6','8','10'],ok:1,
+  why:'Huit planètes : Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus et Neptune. Pluton est une planète naine.'},
+ {q:'Que produit la Lune dans le ciel de nuit ?',a:['Elle fabrique sa propre lumière','Elle reflète la lumière du Soleil','Elle brille grâce à l\u2019électricité'],ok:1,
+  why:'La Lune ne produit pas de lumière : elle agit comme un miroir qui renvoie la lumière du Soleil vers la Terre.'},
+ {q:'Quel est le nom de la galaxie dans laquelle se trouve notre système solaire ?',a:['Andromède','La Voie lactée','La galaxie du Tourbillon'],ok:1,
+  why:'Nous vivons dans la Voie lactée, une immense galaxie en spirale qui contient des centaines de milliards d\u2019étoiles.'}
+];
+var qi=0,quizScore=0,quizAnswered=false,quizResults=[];
+function renderQuizDots(){
+  $('#quiz-dots').innerHTML=QUESTIONS.map(function(_,i){
+    var cls=i<quizResults.length?(quizResults[i]?'good':'bad'):(i===qi?'now':'');
+    return '<i class="'+cls+'"></i>';
+  }).join('');
+}
+function showQuestion(){
+  var q=QUESTIONS[qi];quizAnswered=false;
+  $('#quiz-count').textContent='Question '+(qi+1)+' / '+QUESTIONS.length;
+  $('#quiz-score').textContent=quizScore;
+  $('#question').textContent=q.q;
+  $('#quiz-feedback').className='feedback hidden';
+  $('#next-question').classList.add('hidden');
+  $('#restart-quiz').classList.add('hidden');
+  $('#answers').innerHTML=q.a.map(function(ans,i){
+    return '<button class="answer" data-answer="'+i+'"><span class="letter">'+'ABC'[i]+'</span><span>'+ans+'</span></button>';
+  }).join('');
+  renderQuizDots();
+  $$('#answers .answer').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(quizAnswered)return;quizAnswered=true;
+      var chosen=Number(btn.dataset.answer),good=chosen===q.ok;
+      if(good)quizScore++;
+      quizResults[qi]=good;
+      $$('#answers .answer').forEach(function(b,i){
+        b.disabled=true;
+        if(i===q.ok)b.classList.add('correct');
+        else if(i===chosen)b.classList.add('wrong');
+      });
+      var fb=$('#quiz-feedback');
+      fb.className='feedback '+(good?'good':'bad');
+      var encouragement=good?'':encourageAvatar();
+      if(good)avatarReact('good','Bravo, bonne réponse ! Tu es un vrai astronaute !');
+      fb.innerHTML='<b class="head">'+(good?'Bravo, bonne réponse !':encouragement)+'</b>'+q.why;
+      $('#quiz-score').textContent=quizScore;
+      $('#next-question').textContent=qi<QUESTIONS.length-1?'Question suivante':'Voir mon résultat';
+      $('#next-question').classList.remove('hidden');
+      renderQuizDots();
+      playSound(good?'good':'bad');
+    });
+  });
+}
+$('#next-question').addEventListener('click',function(){
+  playSound('click');
+  if(qi<QUESTIONS.length-1){qi++;showQuestion();return}
+  /* résultat final */
+  var bonus=quizScore>=8?5:quizScore>=6?3:quizScore>=4?1:0;
+  var earned=0;
+  if(bonus>0&&quizScore>profile.quizBest){earned=bonus;profile.stars+=bonus}
+  if(quizScore>profile.quizBest)profile.quizBest=quizScore;
+  save();refreshProfile();
+  $('#quiz-count').textContent='Quiz terminé';
+  $('#question').textContent='Ton score : '+quizScore+' / '+QUESTIONS.length;
+  $('#answers').innerHTML='';
+  var msg=quizScore>=9?'Exceptionnel ! Tu connais l\u2019espace comme un vrai Commandant.':
+    quizScore>=7?'Excellent travail, explorateur ! Encore un petit effort pour la perfection.':
+    quizScore>=5?'Beau travail ! Relis les explications et retente ta chance pour améliorer ton score.':
+    'Bon début, Cadet ! Visite la section Planètes, puis reviens relever le défi.';
+  var fb=$('#quiz-feedback');fb.className='feedback good';
+  fb.innerHTML='<b class="head">'+msg+'</b>'+
+    (earned>0?'Tu gagnes <b>'+earned+' étoiles bonus</b> pour ce nouveau record personnel !':
+      bonus>0?'Ton record personnel est de '+profile.quizBest+' / '+QUESTIONS.length+'. Bats-le pour gagner de nouvelles étoiles bonus.':
+      'Atteins 4 bonnes réponses pour gagner ta première étoile bonus, 6 pour en gagner 3 et 8 pour en gagner 5.');
+  $('#next-question').classList.add('hidden');
+  $('#restart-quiz').classList.remove('hidden');
+  renderQuizDots();
+  if(quizScore>=6){playSound('win');burst(innerWidth/2,240)}else playSound('good');
+  if(quizScore>=6)avatarReact('good','Quiz terminé, bravo Capitaine !');else encourageAvatar();
+});
+$('#restart-quiz').addEventListener('click',function(){
+  qi=0;quizScore=0;quizResults=[];showQuestion();playSound('click');
+});
+showQuestion();
+
+/* ================= Mon astronaute ================= */
+var SUITS=[
+ {name:'Blanche',color:'#edf6ff'},{name:'Rouge',color:'#e85d5d'},{name:'Bleue',color:'#46a8dc'},
+ {name:'Verte',color:'#55b98b'},{name:'Violette',color:'#9d83dc'},{name:'Orange',color:'#ff9a3d'},
+ {name:'Rose',color:'#f28bb4'},{name:'Dorée',color:'#f2c14e'}
+];
+var BADGES={
+ star:{name:'Étoile',svg:'<path d="M0 -15 L4.4 -5.4 L15 -4.6 L6.8 2.2 L9.4 12.6 L0 7 L-9.4 12.6 L-6.8 2.2 L-15 -4.6 L-4.4 -5.4 Z" fill="#ffffff"/>'},
+ moon:{name:'Lune',svg:'<path d="M6 -15 A16 16 0 1 0 14 12 A12.5 12.5 0 0 1 6 -15 Z" fill="#ffffff"/>'},
+ mars:{name:'Mars',svg:'<circle r="12" fill="#e45d43"/><path d="M-8 -3 Q0 -11 8 -3 M-6 6 Q2 0 9 6" stroke="#ffd0a0" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+ earth:{name:'Terre',svg:'<circle r="13" fill="#268de0"/><path d="M-9 -3 L-3 -10 L3 -6 L1 0 L8 3 L3 10 L-4 7 L-8 2 Z" fill="#50c17b"/>'},
+ rocket:{name:'Fusée',svg:'<path d="M0 -15 C5 -10 7 -4 7 3 L0 8 L-7 3 C-7 -4 -5 -10 0 -15 Z" fill="#ffffff"/><circle cy="-4" r="3" fill="#3156a7"/><path d="M-4 10 Q0 15 4 10 L2.5 16 Q0 18 -2.5 16 Z" fill="#ff9a3d"/>'}
+};
+var DECORS={
+ earth:{name:'La Terre',bg:'#2b5ea8',svg:'<circle cx="196" cy="66" r="27" fill="#268de0"/><path d="M180 52 Q194 44 200 56 L190 66 L178 62 Z M202 74 L218 70 L214 86 L200 84 Z" fill="#50c17b"/><path d="M176 66 Q190 60 204 66" stroke="#fff" stroke-width="3.4" fill="none" opacity=".85" stroke-linecap="round"/>'},
+ moon:{name:'La Lune',bg:'#274a7d',svg:'<circle cx="198" cy="64" r="25" fill="#e8e4da"/><circle cx="188" cy="56" r="5.5" fill="#c9c3b4"/><circle cx="206" cy="72" r="4" fill="#c9c3b4"/><circle cx="210" cy="52" r="3" fill="#d5cfbf"/>'},
+ mars:{name:'Mars',bg:'#5c2d4d',svg:'<circle cx="198" cy="66" r="26" fill="#d96746"/><path d="M176 58 Q198 48 220 60 M178 78 Q198 69 218 79" stroke="#f2a173" stroke-width="5" fill="none" opacity=".85" stroke-linecap="round"/><ellipse cx="198" cy="45" rx="9" ry="3.6" fill="#fff" opacity=".9"/>'},
+ saturn:{name:'Saturne',bg:'#1d3a6e',svg:'<ellipse cx="198" cy="68" rx="42" ry="12" fill="none" stroke="#e8d6a5" stroke-width="6" transform="rotate(-14 198 68)" opacity=".75"/><circle cx="198" cy="66" r="22" fill="#e3cd94"/><path d="M180 60 Q198 53 216 60 M182 74 Q198 68 214 74" stroke="#f7e9c8" stroke-width="4.6" fill="none" opacity=".9"/>'}
+};
+function badgeIcon(key,size){
+  return '<svg width="'+(size||36)+'" height="'+(size||36)+'" viewBox="-24 -24 48 48" aria-hidden="true"><circle r="22" fill="#ffd66b" stroke="#ffffff" stroke-width="3.4"/>'+BADGES[key].svg+'</svg>';
+}
+function decorIcon(key){
+  var d=DECORS[key];
+  return '<svg width="44" height="44" viewBox="150 18 96 96" aria-hidden="true"><circle cx="198" cy="66" r="46" fill="'+d.bg+'"/>'+d.svg+'</svg>';
+}
+
+var COLOR_CHOICES=[
+ {name:'Blanc',color:'#edf6ff'},{name:'Rouge',color:'#e85d5d'},{name:'Bleu',color:'#46a8dc'},
+ {name:'Vert',color:'#55b98b'},{name:'Violet',color:'#9d83dc'},{name:'Orange',color:'#ff9a3d'},
+ {name:'Rose',color:'#f28bb4'},{name:'Doré',color:'#f2c14e'},{name:'Turquoise',color:'#35c4b5'},
+ {name:'Marine',color:'#3156a7'}
+];
+var HAIR_COLORS=[
+ {name:'Brun',color:'#5b3a24'},{name:'Noir',color:'#24202b'},{name:'Blond',color:'#f2c14e'},
+ {name:'Roux',color:'#c65a2e'},{name:'Rose',color:'#f28bb4'},{name:'Bleu',color:'#46a8dc'},
+ {name:'Violet',color:'#9d83dc'},{name:'Vert',color:'#55b98b'}
+];
+var SKIN_TONES=[
+ {name:'Claire',color:'#ffd9b8'},{name:'Dorée',color:'#f2b98a'},{name:'Mate',color:'#c98a5e'},
+ {name:'Brune',color:'#9c6642'},{name:'Foncée',color:'#6f452b'}
+];
+function hairSVG(style,color){
+  if(style==='curly')return '<g fill="'+color+'"><circle cx="92" cy="76" r="17"/><circle cx="112" cy="63" r="19"/><circle cx="136" cy="60" r="20"/><circle cx="159" cy="68" r="18"/><circle cx="172" cy="86" r="15"/><circle cx="88" cy="94" r="13"/></g>';
+  if(style==='long')return '<path d="M82 128 Q74 58 130 54 Q186 58 178 128 L184 168 Q168 176 164 150 L162 96 Q130 74 98 96 L96 150 Q92 176 76 168 Z" fill="'+color+'"/>';
+  if(style==='spiky')return '<path d="M84 94 L94 58 L108 82 L120 48 L134 78 L150 50 L158 82 L176 62 L176 98 Q130 72 84 94 Z" fill="'+color+'"/>';
+  if(style==='bun')return '<circle cx="130" cy="48" r="17" fill="'+color+'"/><path d="M84 98 Q88 56 130 54 Q172 56 176 98 Q150 76 130 78 Q106 76 84 98 Z" fill="'+color+'"/>';
+  return '<path d="M84 96 Q92 54 132 54 Q174 56 176 96 Q158 72 132 76 Q104 72 84 96 Z" fill="'+color+'"/><path d="M124 58 Q138 38 156 46 Q142 56 136 68 Z" fill="'+color+'"/>';
+}
+function bootsSVG(style,color){
+  var dark='rgba(0,0,0,.22)';
+  if(style==='moon')return '<g fill="'+color+'" stroke="'+dark+'" stroke-width="3"><path d="M82 288 h48 v18 q0 8 -10 8 h-44 q-8 0 -6 -10 z"/><path d="M132 288 h48 l6 16 q2 10 -8 10 h-44 q-8 0 -8 -10 z"/></g><path d="M84 300 h42 M140 300 h42" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/>';
+  if(style==='rocket')return '<g fill="'+color+'" stroke="'+dark+'" stroke-width="3"><path d="M88 286 h40 v24 h-48 z"/><path d="M134 286 h40 l8 24 h-48 z"/></g><path d="M88 292 l-14 14 M174 292 l14 14" stroke="#ff6b7a" stroke-width="8" stroke-linecap="round"/><path d="M98 312 q8 8 16 0 M146 312 q8 8 16 0" stroke="#ffd66b" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  if(style==='star')return '<g fill="'+color+'" stroke="'+dark+'" stroke-width="3"><path d="M88 286 h40 v24 h-48 z"/><path d="M134 286 h40 l8 24 h-48 z"/></g><path d="M106 292 l2.4 5 5.6.7 -4 3.8 1 5.5 -5 -2.8 -5 2.8 1 -5.5 -4 -3.8 5.6 -.7 z M156 292 l2.4 5 5.6.7 -4 3.8 1 5.5 -5 -2.8 -5 2.8 1 -5.5 -4 -3.8 5.6 -.7 z" fill="#fff"/>';
+  return '<g fill="'+color+'" stroke="'+dark+'" stroke-width="3"><path d="M88 286 h40 v24 h-48 z"/><path d="M134 286 h40 l8 24 h-48 z"/></g><path d="M84 302 h42 M138 302 h42" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>';
+}
+function helmetSVG(style,color){
+  if(style==='classic')return '<rect x="58" y="34" width="144" height="142" rx="52" fill="rgba(140,234,255,.14)" stroke="'+color+'" stroke-width="10"/><rect x="58" y="150" width="144" height="26" rx="13" fill="'+color+'"/><circle cx="76" cy="163" r="6" fill="#fff"/><circle cx="184" cy="163" r="6" fill="#fff"/><path d="M84 62 Q104 48 128 50" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>';
+  if(style==='star')return '<circle cx="130" cy="106" r="76" fill="rgba(140,234,255,.13)" stroke="'+color+'" stroke-width="8"/><path d="M130 8 l5 12 13 1.4 -9.6 8.8 2.7 12.8 -11.1 -6.6 -11.1 6.6 2.7 -12.8 -9.6 -8.8 13 -1.4 z" fill="#ffd66b" stroke="#c98f1d" stroke-width="2.5"/><circle cx="54" cy="118" r="15" fill="'+color+'"/><circle cx="206" cy="118" r="15" fill="'+color+'"/><path d="M82 66 Q100 50 126 50" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>';
+  if(style==='rocket')return '<circle cx="130" cy="106" r="76" fill="rgba(140,234,255,.13)" stroke="'+color+'" stroke-width="8"/><path d="M58 92 L30 142 L64 132 Z M202 92 L230 142 L196 132 Z" fill="#ff6b7a" stroke="rgba(0,0,0,.2)" stroke-width="3" stroke-linejoin="round"/><path d="M130 30 V14" stroke="'+color+'" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="12" r="8" fill="#ffd66b"/><path d="M82 66 Q100 50 126 50" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>';
+  return '<circle cx="130" cy="106" r="76" fill="rgba(140,234,255,.13)" stroke="'+color+'" stroke-width="8"/><circle cx="56" cy="122" r="12" fill="'+color+'"/><circle cx="204" cy="122" r="12" fill="'+color+'"/><path d="M82 64 Q102 48 128 50" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>';
+}
+function avatarSVG(big){
+  var p=profile,decor=DECORS[p.decor]||DECORS.earth,badge=BADGES[p.badge]||BADGES.star;
+  var uid=big?'big':'mini';
+  return '<svg viewBox="0 0 260 320" role="img" aria-label="Ton astronaute personnalisé">'
+  +'<defs><radialGradient id="avatar-bg-'+uid+'" cx="38%" cy="30%"><stop offset="0%" stop-color="'+decor.bg+'"/><stop offset="100%" stop-color="#0d2147"/></radialGradient></defs>'
+  +'<circle cx="130" cy="150" r="122" fill="url(#avatar-bg-'+uid+')"/>'
+  +'<g fill="#fff"><circle cx="42" cy="72" r="2.6"/><circle cx="220" cy="56" r="3"/><circle cx="232" cy="156" r="2.3"/><circle cx="30" cy="178" r="2.1"/><circle cx="196" cy="238" r="2.4"/></g>'
+  +(big?decor.svg:'')
+  +'<rect x="48" y="158" width="24" height="76" rx="11" fill="#b9cdec" stroke="#7e97bd" stroke-width="3"/>'
+  +'<rect x="188" y="158" width="24" height="76" rx="11" fill="#b9cdec" stroke="#7e97bd" stroke-width="3"/>'
+  /* jambes / pantalon */
+  +'<path d="M94 248 h34 v44 h-38 z M132 248 h34 l4 44 h-38 z" fill="'+p.pants+'" stroke="rgba(0,0,0,.22)" stroke-width="3" stroke-linejoin="round"/>'
+  +bootsSVG(p.bootStyle,p.boots)
+  /* bras */
+  +'<path d="M78 192 Q38 198 40 240 Q42 262 62 260 L88 252 L94 212 Z" fill="'+p.suit+'" stroke="rgba(0,0,0,.2)" stroke-width="3.5" stroke-linejoin="round"/>'
+  +'<path d="M182 192 Q222 198 220 240 Q218 262 198 260 L172 252 L166 212 Z" fill="'+p.suit+'" stroke="rgba(0,0,0,.2)" stroke-width="3.5" stroke-linejoin="round"/>'
+  /* gants */
+  +'<g fill="'+p.gloves+'" stroke="rgba(0,0,0,.22)" stroke-width="3"><circle cx="54" cy="258" r="16"/><circle cx="206" cy="258" r="16"/></g>'
+  +'<path d="M46 250 q6 6 12 2 M198 252 q6 4 12 -2" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>'
+  /* torse */
+  +'<path d="M76 184 Q130 160 184 184 L194 262 Q130 282 66 262 Z" fill="'+p.suit+'" stroke="rgba(0,0,0,.2)" stroke-width="4" stroke-linejoin="round"/>'
+  +'<path d="M76 184 Q130 160 184 184 L187 208 Q130 186 73 208 Z" fill="#fff" opacity=".32"/>'
+  +'<rect x="104" y="224" width="52" height="38" rx="10" fill="#122c5c" stroke="#54d9f5" stroke-width="3"/>'
+  +'<circle cx="118" cy="237" r="5" fill="#3ddc97"/><circle cx="134" cy="237" r="5" fill="#ffd66b"/><circle cx="148" cy="237" r="4" fill="#ff6b7a"/>'
+  +'<rect x="113" y="249" width="34" height="6" rx="3" fill="#54d9f5"/>'
+  +'<rect x="140" y="194" width="46" height="17" rx="5" fill="#07152f" stroke="#ffd66b" stroke-width="1.6"/>'
+  +'<text x="163" y="206.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffd66b" font-family="Nunito, sans-serif">'+escapeHtml((p.name||'CADET').toUpperCase().slice(0,10))+'</text>'
+  +'<g transform="translate(94 204)"><circle r="20" fill="#ffd66b" stroke="#fff" stroke-width="3.4"/>'+badge.svg+'</g>'
+  /* tête dessin animé */
+  +'<circle cx="84" cy="112" r="12" fill="'+p.skin+'"/><circle cx="176" cy="112" r="12" fill="'+p.skin+'"/>'
+  +'<ellipse cx="130" cy="108" rx="49" ry="54" fill="'+p.skin+'"/>'
+  +hairSVG(p.hairStyle,p.hairColor)
+  +'<path d="M98 104 Q108 98 118 103 M142 103 Q152 98 162 104" stroke="#5b3a24" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  +'<ellipse cx="108" cy="116" rx="10" ry="13" fill="#fff"/><ellipse cx="152" cy="116" rx="10" ry="13" fill="#fff"/>'
+  +'<circle cx="109" cy="118" r="6" fill="#26324a"/><circle cx="153" cy="118" r="6" fill="#26324a"/>'
+  +'<circle cx="111.5" cy="114.5" r="2.2" fill="#fff"/><circle cx="155.5" cy="114.5" r="2.2" fill="#fff"/>'
+  +'<path d="M130 124 Q126 134 132 137" stroke="#c98a5e" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+  +'<circle cx="94" cy="138" r="9" fill="#ff9a9a" opacity=".55"/><circle cx="166" cy="138" r="9" fill="#ff9a9a" opacity=".55"/>'
+  +'<path d="M110 146 Q130 164 150 146 Q130 154 110 146 Z" fill="#fff" stroke="#a85b4a" stroke-width="3" stroke-linejoin="round"/>'
+  +(p.helmet?helmetSVG(p.helmetStyle,p.helmetColor):'')
+  +'</svg>';
+}
+var ENCOURAGEMENTS=[
+ 'C\u2019est pas grave, tente encore une fois. On a le droit \u00e0 l\u2019erreur !',
+ 'L\u00e2che pas, tu peux recommencer et r\u00e9ussir !',
+ 'Bel effort ! Chaque astronaute apprend en essayant.',
+ 'Presque ! Respire, regarde bien, et r\u00e9essaie.'
+];
+var encourageIndex=0,buddyTimer=null;
+function renderBuddy(){
+  var buddy=$('#avatar-buddy');if(!buddy)return;
+  $('#buddy-svg').innerHTML=avatarSVG(false);
+  $('#buddy-name').textContent=profile.name?'Capitaine '+profile.name:'';
+}
+function updateBuddyVisibility(page){
+  var buddy=$('#avatar-buddy');if(!buddy)return;
+  var show=astronautCreated()&&['missions','planets','quiz'].indexOf(page)>=0;
+  buddy.classList.toggle('hidden-buddy',!show);
+  if(show)renderBuddy();
+}
+function avatarReact(kind,message){
+  var buddy=$('#avatar-buddy');if(!buddy||!astronautCreated())return;
+  renderBuddy();
+  buddy.classList.remove('hidden-buddy','jump','encourage','show-bubble');
+  void buddy.offsetWidth;
+  buddy.classList.add(kind==='good'?'jump':'encourage','show-bubble');
+  $('#buddy-bubble').textContent=message;
+  clearTimeout(buddyTimer);
+  buddyTimer=setTimeout(function(){buddy.classList.remove('show-bubble','jump','encourage')},4600);
+}
+function encourageAvatar(){
+  var msg=ENCOURAGEMENTS[encourageIndex%ENCOURAGEMENTS.length];encourageIndex++;
+  avatarReact('encourage',msg);return msg;
+}
+
+function swatchButtons(list,key,label){
+  return list.map(function(c){
+    return '<button class="swatch" data-opt="'+key+'" data-val="'+c.color+'" aria-label="'+label+' '+c.name+'"><i style="background:'+c.color+'"></i>'+c.name+'</button>';
+  }).join('');
+}
+function choiceButtons(list,key){
+  return list.map(function(c){
+    return '<button class="choice-opt" data-opt="'+key+'" data-val="'+c.value+'">'+c.name+'</button>';
+  }).join('');
+}
+function applyAvatar(){
+  var stage=$('#avatar-stage');if(stage)stage.innerHTML=avatarSVG(true);
+  renderBuddy();
+  $$('#suit-options .swatch').forEach(function(b){b.classList.toggle('selected',b.dataset.suit===profile.suit)});
+  $$('#badge-options .badge-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.badge===profile.badge)});
+  $$('#decor-options .badge-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.decor===profile.decor)});
+  $$('[data-opt]').forEach(function(b){
+    var val=profile[b.dataset.opt];
+    b.classList.toggle('selected',String(val)===b.dataset.val);
+  });
+}
+$('#suit-options').innerHTML=SUITS.map(function(s){
+  return '<button class="swatch" data-suit="'+s.color+'" aria-label="Combinaison '+s.name+'"><i style="background:'+s.color+'"></i>'+s.name+'</button>';
+}).join('');
+$('#badge-options').innerHTML=Object.keys(BADGES).map(function(k){
+  return '<button class="badge-opt" data-badge="'+k+'">'+badgeIcon(k)+BADGES[k].name+'</button>';
+}).join('');
+$('#decor-options').innerHTML=Object.keys(DECORS).map(function(k){
+  return '<button class="badge-opt" data-decor="'+k+'">'+decorIcon(k)+DECORS[k].name+'</button>';
+}).join('');
+$$('#suit-options .swatch').forEach(function(b){b.addEventListener('click',function(){
+  profile.suit=b.dataset.suit;save();applyAvatar();playSound('click');
+  $('#avatar-message').textContent='Nouvelle combinaison enregistrée. Elle te va à merveille, Capitaine !';
+})});
+$$('#badge-options .badge-opt').forEach(function(b){b.addEventListener('click',function(){
+  profile.badge=b.dataset.badge;save();applyAvatar();playSound('collect');
+  $('#avatar-message').textContent='Badge « '+BADGES[profile.badge].name+' » épinglé sur ta combinaison.';
+})});
+$$('#decor-options .badge-opt').forEach(function(b){b.addEventListener('click',function(){
+  profile.decor=b.dataset.decor;save();applyAvatar();playSound('click');
+  $('#avatar-message').textContent='Photo officielle prise devant '+DECORS[profile.decor].name+'. Souris, astronaute !';
+})});
+
+$('#helmet-toggle-options').innerHTML=choiceButtons([{name:'Oui, je mets mon casque',value:'true'},{name:'Non, sans casque',value:'false'}],'helmet');
+$('#helmet-style-options').innerHTML=choiceButtons([{name:'Bulle',value:'bubble'},{name:'Classique',value:'classic'},{name:'Étoile',value:'star'},{name:'Fusée',value:'rocket'}],'helmetStyle');
+$('#helmet-color-options').innerHTML=swatchButtons(COLOR_CHOICES,'helmetColor','Casque');
+$('#hair-style-options').innerHTML=choiceButtons([{name:'Mèche',value:'tuft'},{name:'Bouclé',value:'curly'},{name:'Long',value:'long'},{name:'Hérissé',value:'spiky'},{name:'Chignon',value:'bun'}],'hairStyle');
+$('#hair-color-options').innerHTML=swatchButtons(HAIR_COLORS,'hairColor','Cheveux');
+$('#skin-options').innerHTML=swatchButtons(SKIN_TONES,'skin','Peau');
+$('#gloves-options').innerHTML=swatchButtons(COLOR_CHOICES,'gloves','Gants');
+$('#pants-options').innerHTML=swatchButtons(COLOR_CHOICES,'pants','Pantalon');
+$('#boot-style-options').innerHTML=choiceButtons([{name:'Classiques',value:'classic'},{name:'Lunaires',value:'moon'},{name:'Fusée',value:'rocket'},{name:'Étoile',value:'star'}],'bootStyle');
+$('#boots-options').innerHTML=swatchButtons(COLOR_CHOICES,'boots','Bottes');
+$$('[data-opt]').forEach(function(b){b.addEventListener('click',function(){
+  var key=b.dataset.opt;
+  profile[key]=(key==='helmet')?(b.dataset.val==='true'):b.dataset.val;
+  save();applyAvatar();playSound('click');
+  var messages={helmet:profile.helmet?'Casque mis ! Prêt à respirer dans l\u2019espace.':'Casque enlevé ! On voit tes beaux cheveux.',
+    helmetStyle:'Nouvelle forme de casque enregistrée.',helmetColor:'Nouvelle couleur de casque enregistrée.',
+    hairStyle:'Nouvelle coiffure enregistrée.',hairColor:'Nouvelle couleur de cheveux enregistrée.',
+    skin:'Ton astronaute te ressemble de plus en plus !',gloves:'Nouveaux gants enregistrés.',
+    pants:'Nouveau pantalon enregistré.',bootStyle:'Nouvelles bottes enregistrées.',boots:'Nouvelle couleur de bottes enregistrée.'};
+  $('#avatar-message').textContent=messages[key]||'Style enregistré.';
+})});
+applyAvatar();
+
+/* ================= Missions ================= */
+var ICONS={
+ pilot:'<path d="M12 2.5c3 2.2 4.6 6 4.6 10L12 17l-4.6-4.5c0-4 1.6-7.8 4.6-10z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.1" fill="#fff"/><path d="M7.6 13.5L4.5 17l3.4-.6M16.4 13.5l3.1 3.5-3.4-.6M10.2 18.6c.4 1.4 1 2.4 1.8 3.2.8-.8 1.4-1.8 1.8-3.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+ dock:'<circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 2.8v5M12 16.2v5M2.8 12h5M16.2 12h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><rect x="3.4" y="5" width="5.4" height="3.4" rx="1" fill="#54d9f5"/><rect x="15.2" y="15.6" width="5.4" height="3.4" rx="1" fill="#54d9f5"/>',
+ rover:'<circle cx="12" cy="8.4" r="4.6" fill="#e8e4da"/><circle cx="10.4" cy="7" r="1.1" fill="#c9c3b4"/><circle cx="13.8" cy="9.6" r="0.9" fill="#c9c3b4"/><path d="M4 19.5h16M6.5 19.5l2-3.4h7l2 3.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="19.8" r="1.7" fill="#ffd66b"/><circle cx="16" cy="19.8" r="1.7" fill="#ffd66b"/>',
+ astronaut:'<circle cx="12" cy="12" r="8.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M6.8 9.6c1.4-1.7 3.2-2.5 5.2-2.5s3.8.8 5.2 2.5c.4 3.4-1.8 6-5.2 6s-5.6-2.6-5.2-6z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><circle cx="19.6" cy="4.6" r="1.5" fill="#ffd66b"/>',
+ repair:'<path d="M13.2 2.8L5 13.4h5.4L9.6 21.2l8.2-10.6h-5.4z" fill="#ffd66b" stroke="#c98f1d" stroke-width="1.2" stroke-linejoin="round"/>',
+ earth:'<circle cx="12" cy="12" r="8.8" fill="#268de0"/><path d="M5.6 9.4L9 6l3.4 1.8L11.6 11l4 1.8-2.8 4-4.2-1.8-2-2.6z" fill="#50c17b"/><path d="M4.6 14.4Q8.6 12.6 12.4 14.2" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
+ mars:'<circle cx="12" cy="12" r="8.8" fill="#d96746"/><path d="M4.4 9.6Q12 6.6 19.6 10M5 16.4Q12 13.8 19 16.6" stroke="#f2a173" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="12" cy="4.6" rx="3.6" ry="1.5" fill="#fff"/>',
+ portal:'<circle cx="12" cy="12" r="9" fill="none" stroke="#b7a6ff" stroke-width="2"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#54d9f5" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="#ffd66b"/>'
+};
+var GAMES=[
+ {id:'pilot',title:'Pilote d\u2019astéroïdes',skill:'Réflexes et précision',disc:'',
+  desc:'Traverse une pluie d\u2019astéroïdes et récupère les étoiles dorées sans abîmer ton vaisseau.',
+  how:'Déplace ton vaisseau dans toutes les directions. Récupère <b>8 étoiles dorées</b> et évite les astéroïdes : tu as 3 vies.',
+  action:'Boost',
+  learn:'Les vrais astéroïdes sont des rochers qui tournent autour du Soleil, surtout entre Mars et Jupiter. Les sondes spatiales les traversent en calculant leur trajectoire très précisément.'},
+ {id:'dock',title:'Amarrage spatial',skill:'Patience et douceur',disc:'violet',
+  desc:'Approche la station spatiale au ralenti et connecte ton vaisseau au port d\u2019amarrage.',
+  how:'Guide ton vaisseau jusqu\u2019au <b>cercle doré</b> sous la station et reste dedans quelques secondes, sans foncer. La jauge te montre la connexion.',
+  action:'Stabiliser',
+  learn:'Dans la vraie vie, un amarrage à la Station spatiale internationale se fait à quelques centimètres par seconde. Les astronautes de la station flottent parce qu\u2019ils sont en chute libre permanente autour de la Terre : c\u2019est la microgravité.'},
+ {id:'rover',title:'Rover lunaire',skill:'Sauts et exploration',disc:'orange',
+  desc:'Conduis ton robot explorateur sur la Lune, saute par-dessus les cratères et rapporte des échantillons.',
+  how:'Avance avec les flèches gauche et droite, <b>saute avec la flèche du haut ou Action</b>. Ramasse <b>5 échantillons</b> de roche lunaire et évite de tomber dans les cratères.',
+  action:'Sauter',
+  learn:'La Lune n\u2019a presque pas d\u2019atmosphère : les empreintes des astronautes d\u2019Apollo y sont encore intactes, plus de 50 ans après. Sa gravité est 6 fois plus faible que celle de la Terre.'},
+ {id:'astronaut',title:'Astronaute en détresse',skill:'Orientation et gestion de l\u2019oxygène',disc:'',
+  desc:'Ton astronaute dérive dans l\u2019espace. Retrouve le vaisseau avant que l\u2019oxygène ne s\u2019épuise.',
+  how:'Déplace ton astronaute dans toutes les directions. Ramasse les <b>bonbonnes d\u2019oxygène</b> pour respirer plus longtemps, évite les débris et rejoins ton vaisseau.',
+  action:'Propulsion',
+  learn:'La combinaison d\u2019un astronaute est un mini-vaisseau : elle fournit l\u2019oxygène pour respirer, régule la température et protège des rayons du Soleil.'},
+ {id:'repair',title:'Réparation de station',skill:'Mémoire et logique',disc:'orange',
+  desc:'Une panne a éteint la station. Réactive les circuits dans le bon ordre pour rétablir le courant.',
+  how:'Regarde l\u2019ordre affiché en haut de l\u2019écran, puis <b>clique les interrupteurs dans cet ordre</b> (ou utilise les boutons sous l\u2019écran, ou les touches 1 à 6).',
+  action:'Valider',
+  learn:'La Station spatiale internationale produit son électricité grâce à d\u2019immenses panneaux solaires, grands comme un terrain de football, qui transforment la lumière du Soleil en courant.'},
+ {id:'earth',title:'Défense de la Terre',skill:'Visée et rapidité',disc:'violet',
+  desc:'Des météorites foncent vers la Terre. Intercepte-les avec ton canon laser avant qu\u2019elles ne traversent le bouclier.',
+  how:'Déplace ton défenseur à gauche et à droite. <b>Tire avec Action, Espace ou la flèche du haut.</b> Détruis <b>8 météorites</b> avant qu\u2019elles n\u2019atteignent la Terre.',
+  action:'Tirer',
+  learn:'Chaque jour, des tonnes de poussière spatiale brûlent dans notre atmosphère : ce sont les étoiles filantes. L\u2019atmosphère est notre vrai bouclier protecteur.'},
+ {id:'mars',title:'Atterrissage sur Mars',skill:'Contrôle et sang-froid',disc:'orange',
+  desc:'Pose ton module en douceur sur la plateforme martienne. Trop vite, et c\u2019est le crash.',
+  how:'La gravité de Mars t\u2019attire vers le sol. <b>Maintiens la flèche du haut ou Action pour freiner</b> avec tes moteurs, et dirige-toi vers la plateforme dorée. Atterris avec une vitesse <b>dans le vert</b>. Tu as 3 tentatives.',
+  action:'Freiner',
+  learn:'Atterrir sur Mars est si difficile qu\u2019on surnomme ces minutes les « 7 minutes de terreur ». L\u2019atmosphère martienne est trop fine pour freiner un vaisseau comme sur Terre.'},
+ {id:'portal',title:'Portail galactique',skill:'Anticipation',disc:'violet',
+  desc:'Traverse les portails lumineux qui défilent dans la galaxie tout en évitant les astéroïdes.',
+  how:'Déplace ton vaisseau et <b>traverse le centre de 5 portails violets</b> quand ils passent à ta hauteur. Évite les astéroïdes : tu as 3 vies.',
+  action:'Boost',
+  learn:'Les portails de science-fiction n\u2019existent pas… pour l\u2019instant ! Mais les astronomes rêvent de voyager vers d\u2019autres étoiles : la plus proche est à plus de 4 années-lumière.'}
+];
+var checkSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function renderMissionCards(){
+  var list=$('#game-list');if(!list)return;
+  list.innerHTML=GAMES.map(function(g,i){
+    var done=profile.completed.indexOf(g.id)>=0;
+    return '<article class="tile mission-card">'+
+      '<div class="top-row"><div class="icon-disc '+g.disc+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[g.id]+'</svg></div>'+
+      '<span class="badge'+(done?' done':'')+'">'+(done?checkSVG+'RÉUSSIE':'À DÉCOUVRIR')+'</span></div>'+
+      '<div class="mission-num" style="margin-top:13px">Mission '+String(i+1).padStart(2,'0')+'</div>'+
+      '<h3>'+g.title+'</h3><p>'+g.desc+'</p>'+
+      '<span class="skill">'+g.skill+'</span>'+
+      '<button class="btn '+(done?'':'primary')+'" data-play="'+g.id+'">'+(done?'Rejouer la mission':'Lancer la mission')+'</button></article>';
+  }).join('');
+  $$('#game-list [data-play]').forEach(function(b){
+    b.addEventListener('click',function(){playSound('click');startGame(b.dataset.play)});
+  });
+}
+
+/* ---------- moteur de jeu canvas ---------- */
+var canvas=$('#game'),ctx=canvas.getContext('2d');
+var W=800,H=430;
+var current=null,state=null,raf=0,lastTs=0,keys={};
+function rand(a,b){return a+Math.random()*(b-a)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function dist(x1,y1,x2,y2){return Math.hypot(x1-x2,y1-y2)}
+
+function drawBackdrop(t,ground){
+  ctx.clearRect(0,0,W,H);
+  var grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'#060f26');grad.addColorStop(.65,'#0d2147');grad.addColorStop(1,'#10294f');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  for(var i=0;i<90;i++){
+    var x=(i*137.5)%W,y=(i*83.7+t*(ground?0:.25))%H;
+    var a=.35+.65*Math.abs(Math.sin(t*.05+i));
+    ctx.beginPath();ctx.arc(x,y,i%9===0?2:1.2,0,Math.PI*2);
+    ctx.fillStyle='rgba(220,238,255,'+(a*.85)+')';ctx.fill();
+  }
+}
+function drawStarShape(x,y,r,color,rot){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);ctx.beginPath();
+  for(var i=0;i<10;i++){var ang=-Math.PI/2+i*Math.PI/5,rad=i%2?r*.48:r;
+    var px=Math.cos(ang)*rad,py=Math.sin(ang)*rad;
+    if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+  ctx.closePath();ctx.fillStyle=color||'#ffd66b';ctx.fill();
+  ctx.strokeStyle='#c98f1d';ctx.lineWidth=1.6;ctx.stroke();ctx.restore();
+}
+function drawShip(x,y,scale,tilt,flame){
+  ctx.save();ctx.translate(x,y);ctx.rotate(tilt||0);ctx.scale(scale||1,scale||1);
+  if(flame){var fl=16+Math.random()*14;
+    var fg=ctx.createLinearGradient(0,20,0,20+fl+14);
+    fg.addColorStop(0,'rgba(255,240,190,.95)');fg.addColorStop(.45,'rgba(255,154,61,.9)');fg.addColorStop(1,'rgba(242,118,46,0)');
+    ctx.fillStyle=fg;ctx.beginPath();ctx.moveTo(-8,20);ctx.quadraticCurveTo(0,20+fl+16,8,20);ctx.closePath();ctx.fill();}
+  ctx.fillStyle='#d95f1e';
+  ctx.beginPath();ctx.moveTo(-13,6);ctx.quadraticCurveTo(-26,18,-27,28);ctx.lineTo(-12,24);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(13,6);ctx.quadraticCurveTo(26,18,27,28);ctx.lineTo(12,24);ctx.closePath();ctx.fill();
+  var bg=ctx.createLinearGradient(-15,0,15,0);
+  bg.addColorStop(0,'#b9cdec');bg.addColorStop(.4,'#ffffff');bg.addColorStop(1,'#8fb8d8');
+  ctx.fillStyle=bg;ctx.beginPath();
+  ctx.moveTo(0,-30);ctx.quadraticCurveTo(16,-12,15,12);ctx.quadraticCurveTo(14,24,8,26);
+  ctx.lineTo(-8,26);ctx.quadraticCurveTo(-14,24,-15,12);ctx.quadraticCurveTo(-16,-12,0,-30);
+  ctx.closePath();ctx.fill();ctx.strokeStyle='#5b84ad';ctx.lineWidth=2;ctx.stroke();
+  ctx.beginPath();ctx.arc(0,-6,8.5,0,Math.PI*2);ctx.fillStyle='#123a63';ctx.fill();
+  ctx.strokeStyle='#54d9f5';ctx.lineWidth=2.6;ctx.stroke();
+  ctx.beginPath();ctx.arc(-3,-9,2.6,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,.9)';ctx.fill();
+  ctx.fillStyle='#ff9a3d';ctx.fillRect(-15,14,30,6);
+  ctx.restore();
+}
+function drawAsteroid(x,y,r,rot,seed){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);
+  ctx.beginPath();
+  var pts=9;
+  for(var i=0;i<pts;i++){var ang=i/pts*Math.PI*2;
+    var rad=r*(0.78+0.3*Math.abs(Math.sin(seed*3.7+i*2.3)));
+    var px=Math.cos(ang)*rad,py=Math.sin(ang)*rad;
+    if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+  ctx.closePath();
+  var g=ctx.createRadialGradient(-r*.35,-r*.35,r*.2,0,0,r*1.25);
+  g.addColorStop(0,'#a89a8c');g.addColorStop(.6,'#776a5c');g.addColorStop(1,'#4a4038');
+  ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#33291f';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='rgba(0,0,0,.28)';
+  ctx.beginPath();ctx.arc(-r*.3,-r*.15,r*.22,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(r*.32,r*.3,r*.17,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(r*.15,-r*.42,r*.13,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+}
+function drawMeteor(x,y,r){
+  var g=ctx.createLinearGradient(x,y-r*3.4,x,y);
+  g.addColorStop(0,'rgba(255,154,61,0)');g.addColorStop(1,'rgba(255,154,61,.75)');
+  ctx.fillStyle=g;ctx.beginPath();
+  ctx.moveTo(x-r*.75,y);ctx.lineTo(x,y-r*3.6);ctx.lineTo(x+r*.75,y);ctx.closePath();ctx.fill();
+  drawAsteroid(x,y,r,y*.01,x);
+  ctx.beginPath();ctx.arc(x,y,r*.55,0,Math.PI*2);ctx.fillStyle='rgba(255,190,90,.55)';ctx.fill();
+}
+function drawEarthBall(x,y,r){
+  ctx.save();
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+  var g=ctx.createRadialGradient(x-r*.4,y-r*.4,r*.15,x,y,r*1.2);
+  g.addColorStop(0,'#7cc4ff');g.addColorStop(.55,'#268de0');g.addColorStop(1,'#0d3a68');
+  ctx.fillStyle=g;ctx.fill();ctx.clip();
+  ctx.fillStyle='#50c17b';
+  ctx.beginPath();ctx.ellipse(x-r*.38,y-r*.3,r*.42,r*.3,-.5,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(x+r*.42,y+r*.32,r*.4,r*.3,.4,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(x+r*.1,y-r*.62,r*.3,r*.18,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=r*.09;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x-r*.7,y+r*.05);ctx.quadraticCurveTo(x-r*.2,y-r*.12,x+r*.3,y+r*.02);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x-r*.2,y+r*.62);ctx.quadraticCurveTo(x+r*.3,y+r*.48,x+r*.72,y+r*.6);ctx.stroke();
+  ctx.restore();
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.strokeStyle='rgba(140,234,255,.8)';ctx.lineWidth=2;ctx.stroke();
+}
+function drawStation(x,y){
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle='#1c4d8f';ctx.strokeStyle='#54d9f5';ctx.lineWidth=2;
+  [-1,1].forEach(function(s){
+    ctx.fillRect(s>0?52:-172,-16,120,32);ctx.strokeRect(s>0?52:-172,-16,120,32);
+    ctx.strokeStyle='rgba(140,234,255,.5)';ctx.lineWidth=1.4;
+    for(var i=1;i<4;i++){ctx.beginPath();ctx.moveTo((s>0?52:-172)+i*30,-16);ctx.lineTo((s>0?52:-172)+i*30,16);ctx.stroke();}
+    ctx.strokeStyle='#54d9f5';ctx.lineWidth=2;
+  });
+  ctx.fillStyle='#dfeaf6';ctx.fillRect(-52,-7,104,14);ctx.strokeStyle='#8fb8d8';ctx.strokeRect(-52,-7,104,14);
+  var g=ctx.createLinearGradient(-30,0,30,0);g.addColorStop(0,'#b9cdec');g.addColorStop(.5,'#ffffff');g.addColorStop(1,'#8fb8d8');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,34,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#5b84ad';ctx.lineWidth=2.4;ctx.stroke();
+  ctx.beginPath();ctx.arc(0,-4,17,0,Math.PI*2);ctx.fillStyle='#123a63';ctx.fill();
+  ctx.strokeStyle='#54d9f5';ctx.lineWidth=3;ctx.stroke();
+  drawStarShape(0,-4,9,'#ffd66b',0);
+  ctx.fillStyle='#ff9a3d';ctx.fillRect(-34,20,68,7);
+  var blink=Math.sin(Date.now()/280)>0;
+  ctx.beginPath();ctx.arc(-46,0,4.4,0,Math.PI*2);ctx.fillStyle=blink?'#ff6b7a':'#7d2430';ctx.fill();
+  ctx.beginPath();ctx.arc(46,0,4.4,0,Math.PI*2);ctx.fillStyle=blink?'#7d2430':'#ff6b7a';ctx.fill();
+  ctx.restore();
+}
+function drawAstronaut(x,y,tilt){
+  ctx.save();ctx.translate(x,y);ctx.rotate(tilt||0);
+  ctx.strokeStyle='#dfeaf6';ctx.lineWidth=10;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-12,4);ctx.lineTo(-26,18);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(12,4);ctx.lineTo(26,-8);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-7,26);ctx.lineTo(-14,44);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(7,26);ctx.lineTo(16,42);ctx.stroke();
+  ctx.fillStyle='#edf6ff';ctx.strokeStyle='#8fb8d8';ctx.lineWidth=2.4;
+  ctx.beginPath();ctx.ellipse(0,12,17,20,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#122c5c';ctx.fillRect(-9,6,18,14);
+  ctx.fillStyle='#3ddc97';ctx.beginPath();ctx.arc(-4,11,2.4,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ffd66b';ctx.beginPath();ctx.arc(4,11,2.4,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(0,-16,19,0,Math.PI*2);ctx.fillStyle='#f7fbff';ctx.fill();
+  ctx.strokeStyle='#8fb8d8';ctx.stroke();
+  ctx.beginPath();ctx.ellipse(0,-15,13.5,11.5,0,0,Math.PI*2);ctx.fillStyle='#123a63';ctx.fill();
+  ctx.strokeStyle='#8ceaff';ctx.lineWidth=2.2;ctx.stroke();
+  ctx.fillStyle='#6de7ff';
+  ctx.beginPath();ctx.ellipse(-5,-16,2.4,3.6,0,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(5,-16,2.4,3.6,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-11,5.4,.25*Math.PI,.75*Math.PI);ctx.stroke();
+  ctx.restore();
+}
+function drawOxygenTank(x,y,t){
+  var bob=Math.sin(t*.08+x)*4;
+  ctx.save();ctx.translate(x,y+bob);
+  ctx.beginPath();ctx.arc(0,0,26,0,Math.PI*2);ctx.fillStyle='rgba(84,217,245,.16)';ctx.fill();
+  ctx.strokeStyle='rgba(140,234,255,.65)';ctx.lineWidth=1.8;ctx.stroke();
+  var g=ctx.createLinearGradient(-10,0,10,0);g.addColorStop(0,'#2e9db8');g.addColorStop(.5,'#8ceaff');g.addColorStop(1,'#1c7d99');
+  ctx.fillStyle=g;ctx.strokeStyle='#0d4a5e';ctx.lineWidth=2;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(-10,-16,20,34,9);else ctx.rect(-10,-16,20,34);
+  ctx.fill();ctx.stroke();
+  ctx.fillStyle='#ffd66b';ctx.fillRect(-4,-23,8,8);
+  ctx.fillStyle='#083344';ctx.font='900 13px Nunito, sans-serif';ctx.textAlign='center';
+  ctx.fillText('O2',0,6);
+  ctx.restore();
+}
+function hudChip(label,value){
+  return '<span class="hud-chip">'+label+' <span class="val">'+value+'</span></span>';
+}
+function setHUD(html){$('#hud-bar').innerHTML=html}
+
+function showHub(){
+  stopGame();
+  $('#game-play').classList.add('hidden');
+  $('#game-hub').classList.remove('hidden');
+  renderMissionCards();
+}
+function stopGame(){if(raf)cancelAnimationFrame(raf);raf=0;keys={};$$('.controls button').forEach(function(b){b.classList.remove('pressed')})}
+$('#back-hub').addEventListener('click',function(){playSound('click');showHub()});
+$('#restart-game').addEventListener('click',function(){if(current){playSound('click');startGame(current.id)}});
+
+function startGame(id){
+  current=null;
+  GAMES.forEach(function(g){if(g.id===id)current=g});
+  if(!current)return;
+  $('#game-hub').classList.add('hidden');
+  $('#game-play').classList.remove('hidden');
+  var idx=GAMES.indexOf(current);
+  $('#game-kicker').textContent='Mission '+String(idx+1).padStart(2,'0')+' sur 8 · '+current.skill;
+  $('#game-title').textContent=current.title;
+  $('#instructions').innerHTML=current.how;
+  $('#action-btn').textContent=current.action;
+  $('#game-result').className='result hidden';
+  $('#extra-controls').innerHTML='';
+  state={id:id,t:0,x:400,y:330,vx:0,vy:0,score:0,lives:3,done:false,invuln:0,objects:[],spawn:0,oxygen:100,fuel:100,hold:0,tilt:0};
+  var s=state;
+  if(id==='pilot'){s.y=340}
+  if(id==='dock'){s.x=400;s.y=370}
+  if(id==='rover'){s.x=170;s.y=338;s.groundY=338}
+  if(id==='astronaut'){s.x=110;s.y=360;s.tanks=[{x:300,y:250,taken:false},{x:520,y:330,taken:false},{x:640,y:170,taken:false}];
+    s.debris=[{x:400,y:150,r:22,vx:.7,vy:.4},{x:240,y:90,r:17,vx:-.5,vy:.6},{x:610,y:290,r:19,vx:-.6,vy:-.45}];
+    s.ship={x:705,y:78};}
+  if(id==='repair'){
+    s.circuits=['Panneaux solaires','Batteries','Antenne radio','Lumières','Oxygène','Moteurs'];
+    s.colors=['#ffd66b','#3ddc97','#54d9f5','#f2c14e','#8ceaff','#ff9a3d'];
+    s.order=[0,1,2,3,4,5].sort(function(){return Math.random()-.5});
+    s.step=0;s.on=[false,false,false,false,false,false];s.flash=-1;s.flashT=0;
+    $('#extra-controls').innerHTML=s.circuits.map(function(c,i){
+      return '<button data-circuit="'+i+'">'+(i+1)+'. '+c+'</button>';
+    }).join('');
+    $$('#extra-controls [data-circuit]').forEach(function(b){
+      b.addEventListener('click',function(){pressCircuit(Number(b.dataset.circuit))});
+    });
+  }
+  if(id==='earth'){s.y=352;s.bullets=[];s.cool=0}
+  if(id==='mars'){s.x=rand(240,560);s.y=58;s.vx=rand(-.7,.7);s.vy=.4;s.attempts=3;s.msg=''}
+  if(id==='portal'){s.y=330}
+  keys={};lastTs=0;
+  updateHUD();
+  if(raf)cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(loop);
+  $('#game-play').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+}
+function updateHUD(){
+  if(!state)return;var s=state;
+  if(s.id==='pilot')setHUD(hudChip('Étoiles récupérées',s.score+' / 8')+hudChip('Vies',s.lives));
+  else if(s.id==='dock')setHUD(hudChip('Distance au port',Math.max(0,Math.round(dist(s.x,s.y,400,168)-34))+' m')+
+    '<span class="hud-chip">Connexion <span class="meter"><i style="width:'+Math.round(s.hold/70*100)+'%"></i></span></span>');
+  else if(s.id==='rover')setHUD(hudChip('Échantillons',s.score+' / 5')+hudChip('Vies',s.lives));
+  else if(s.id==='astronaut')setHUD('<span class="hud-chip">Oxygène <span class="meter'+(s.oxygen<30?' low':'')+'"><i style="width:'+Math.max(0,Math.round(s.oxygen))+'%"></i></span> <span class="val">'+Math.max(0,Math.round(s.oxygen))+' %</span></span>'+hudChip('Objectif','Rejoindre le vaisseau'));
+  else if(s.id==='repair')setHUD(hudChip('Circuits activés',s.step+' / 6')+hudChip('Prochain',s.step<6?s.circuits[s.order[s.step]]:'Terminé'));
+  else if(s.id==='earth')setHUD(hudChip('Météorites détruites',s.score+' / 8')+hudChip('Bouclier de la Terre',s.lives));
+  else if(s.id==='mars'){
+    var safe=s.vy<1.55;
+    setHUD(hudChip('Vitesse de descente','<span style="color:'+(safe?'#3ddc97':'#ff6b7a')+'">'+Math.max(0,s.vy*9).toFixed(0)+' km/h '+(safe?'(douce)':'(trop vite !)')+'</span>')+
+      '<span class="hud-chip">Carburant <span class="meter'+(s.fuel<30?' low':'')+'"><i style="width:'+Math.max(0,Math.round(s.fuel))+'%"></i></span></span>'+
+      hudChip('Tentatives',s.attempts));
+  }
+  else if(s.id==='portal')setHUD(hudChip('Portails traversés',s.score+' / 5')+hudChip('Vies',s.lives));
+}
+function finish(win,msg){
+  if(!state||state.done)return;
+  state.done=true;stopGame();
+  var first=false,earned=0;
+  if(win){
+    if(profile.completed.indexOf(current.id)<0){profile.completed.push(current.id);first=true;earned=3}
+    else earned=1;
+    profile.stars+=earned;save();refreshProfile();
+  }
+  var gi=gradeIndex();
+  var next=GAMES[(GAMES.indexOf(current)+1)%GAMES.length];
+  var starIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffd66b" stroke="#ff9a3d" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  var res=$('#game-result');
+  res.className='result';
+  res.innerHTML='<h2>'+starIcon+(win?'Mission réussie !':'Mission terminée')+'</h2>'+
+    '<p style="margin:9px 0 0">'+msg+'</p>'+
+    (win?'<p style="margin:8px 0 0"><b style="color:var(--gold)">+'+earned+' étoile'+(earned>1?'s':'')+'</b>'+(first?' pour cette première réussite':' pour cette nouvelle réussite')+
+      (profile.name?', Capitaine '+escapeHtml(profile.name):'')+'. Grade actuel : <b>'+GRADES[gi].name+'</b> ('+profile.completed.length+' / 8 missions).</p>':'')+
+    '<div class="learn"><b>Ce que tu as appris</b><br>'+current.learn+'</div>'+
+    '<div class="row">'+
+      (win?'<button class="btn primary" id="next-game">Mission suivante : '+next.title+'</button>':'<button class="btn primary" id="retry-game">Réessayer la mission</button>')+
+      '<button class="btn" id="hub-game">Retour aux missions</button></div>';
+  if(win){playSound('win');var r=canvas.getBoundingClientRect();burst(r.left+r.width/2,Math.max(90,r.top+120));avatarReact('good','Mission réussie ! Bravo, Capitaine !')}
+  else{playSound('lose');encourageAvatar()}
+  var nb=$('#next-game');if(nb)nb.addEventListener('click',function(){playSound('click');startGame(next.id)});
+  var rb=$('#retry-game');if(rb)rb.addEventListener('click',function(){playSound('click');startGame(current.id)});
+  $('#hub-game').addEventListener('click',function(){playSound('click');showHub()});
+  res.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+}
+function moveShip(s,dt,speed){
+  var dx=(keys.left?-1:0)+(keys.right?1:0),dy=(keys.up?-1:0)+(keys.down?1:0);
+  var boost=keys.action?1.55:1;
+  s.x=clamp(s.x+dx*speed*boost*dt,34,W-34);
+  s.y=clamp(s.y+dy*speed*boost*dt,40,H-34);
+  s.tilt+= ((dx*.22)-s.tilt)*.18;
+  return dx!==0||dy!==0;
+}
+function loop(ts){
+  if(!state||state.done)return;
+  if(!lastTs)lastTs=ts;
+  var dt=clamp((ts-lastTs)/16.667,.2,2.2);lastTs=ts;
+  state.t+=dt;
+  if(state.invuln>0)state.invuln-=dt;
+  UPDATES[state.id](state,dt);
+  if(state&&!state.done){updateHUD();raf=requestAnimationFrame(loop)}
+}
+
+var UPDATES={
+/* ---- 1. Pilote d'astéroïdes ---- */
+pilot:function(s,dt){
+  drawBackdrop(s.t,false);
+  moveShip(s,dt,4.4);
+  s.spawn-=dt;
+  if(s.spawn<=0){s.spawn=rand(26,44);
+    var isStar=Math.random()<.46;
+    s.objects.push({x:rand(36,W-36),y:-34,r:isStar?17:rand(15,26),type:isStar?'star':'rock',
+      vy:isStar?rand(1.7,2.4):rand(2.1,3.3),rot:rand(0,6),vr:rand(-.03,.03),seed:rand(1,9)});
+  }
+  for(var i=s.objects.length-1;i>=0;i--){var o=s.objects[i];
+    o.y+=o.vy*dt;o.rot+=o.vr*dt;
+    if(o.type==='star'){drawStarShape(o.x,o.y,o.r,'#ffd66b',Math.sin(s.t*.08+o.seed)*.35);
+      ctx.beginPath();ctx.arc(o.x,o.y,o.r+9+Math.sin(s.t*.15)*3,0,Math.PI*2);
+      ctx.strokeStyle='rgba(255,214,107,.45)';ctx.lineWidth=2;ctx.stroke();}
+    else drawAsteroid(o.x,o.y,o.r,o.rot,o.seed);
+    if(o.y>H+40){s.objects.splice(i,1);continue}
+    if(dist(o.x,o.y,s.x,s.y)<o.r+24){
+      if(o.type==='star'){s.score++;playSound('collect');s.objects.splice(i,1);
+        if(s.score>=8){drawShip(s.x,s.y,1,s.tilt,true);finish(true,'Tu as récupéré les 8 étoiles en traversant la ceinture d\u2019astéroïdes. Pilotage de précision, Capitaine !');return}}
+      else if(s.invuln<=0){s.lives--;s.invuln=75;playSound('hit');s.objects.splice(i,1);
+        if(s.lives<=0){finish(false,'Les astéroïdes ont trop abîmé ton vaisseau. Repars en mission : vise les étoiles dorées et garde tes distances avec les rochers.');return}}
+    }
+  }
+  if(!(s.invuln>0&&Math.floor(s.t/5)%2===0))drawShip(s.x,s.y,1,s.tilt,true);
+},
+/* ---- 2. Amarrage spatial ---- */
+dock:function(s,dt){
+  drawBackdrop(s.t,false);
+  drawEarthBall(96,356,54);
+  drawStation(400,92);
+  var port={x:400,y:168};
+  ctx.beginPath();ctx.arc(port.x,port.y,36,0,Math.PI*2);
+  ctx.strokeStyle='rgba(255,214,107,.9)';ctx.lineWidth=3;ctx.setLineDash([8,7]);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.arc(port.x,port.y,36,-Math.PI/2,-Math.PI/2+Math.PI*2*(s.hold/70));
+  ctx.strokeStyle='#3ddc97';ctx.lineWidth=6;ctx.lineCap='round';ctx.stroke();
+  ctx.fillStyle='#ffe9b0';ctx.font='900 14px Nunito, sans-serif';ctx.textAlign='center';
+  ctx.fillText('PORT D\u2019AMARRAGE',port.x,port.y+58);
+  var dx=(keys.left?-1:0)+(keys.right?1:0),dy=(keys.up?-1:0)+(keys.down?1:0);
+  var damp=keys.action?.45:1;
+  s.vx=(s.vx+dx*.09*dt)*Math.pow(.90,dt);s.vy=(s.vy+dy*.09*dt)*Math.pow(.90,dt);
+  s.x=clamp(s.x+s.vx*3.1*damp*dt,36,W-36);s.y=clamp(s.y+s.vy*3.1*damp*dt,42,H-36);
+  s.tilt+=((dx*.18)-s.tilt)*.15;
+  /* collision douce avec la station */
+  if(dist(s.x,s.y,400,92)<62){var ang=Math.atan2(s.y-92,s.x-400);
+    s.x=400+Math.cos(ang)*62;s.y=92+Math.sin(ang)*62;s.vx*=.4;s.vy*=.4;}
+  drawShip(s.x,s.y,.92,s.tilt,dy<0||keys.action);
+  var speed=Math.hypot(s.vx,s.vy);
+  if(dist(s.x,s.y,port.x,port.y)<34){
+    if(speed<1.15){s.hold+=dt;if(Math.floor(s.hold)%18===0)playSound('click');
+      if(s.hold>=70){finish(true,'Connexion établie ! Ton vaisseau est solidement amarré à la station. Bienvenue à bord, équipage.');return}}
+    else{s.hold=Math.max(0,s.hold-dt*1.6);
+      ctx.fillStyle='#ffb3bc';ctx.font='900 16px Nunito, sans-serif';
+      ctx.fillText('Trop vite ! Ralentis pour te connecter en douceur.',400,300);}
+  }else s.hold=Math.max(0,s.hold-dt*2);
+  ctx.fillStyle='rgba(217,231,255,.9)';ctx.font='800 15px Nunito, sans-serif';
+  ctx.fillText('Approche lentement : dans l\u2019espace, tout se fait en douceur.',400,34);
+},
+/* ---- 3. Rover lunaire ---- */
+rover:function(s,dt){
+  drawBackdrop(s.t,true);
+  drawEarthBall(706,74,34);
+  ctx.fillStyle='#e8e4da';ctx.beginPath();ctx.arc(96,72,30,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#c9c3b4';
+  [[86,62,6],[106,80,4.5],[98,86,3.4]].forEach(function(c){ctx.beginPath();ctx.arc(c[0],c[1],c[2],0,Math.PI*2);ctx.fill()});
+  var groundY=372;
+  var gg=ctx.createLinearGradient(0,groundY,0,H);
+  gg.addColorStop(0,'#9a938a');gg.addColorStop(1,'#5d5850');
+  ctx.fillStyle=gg;ctx.fillRect(0,groundY,W,H-groundY);
+  ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(0,groundY,W,3);
+  for(var i=0;i<26;i++){var gx=((i*97-s.t*2.2)%(W+40)+W+40)%(W+40)-20;
+    ctx.beginPath();ctx.ellipse(gx,groundY+16+(i%4)*11,15,4,0,0,Math.PI*2);
+    ctx.fillStyle='rgba(0,0,0,.18)';ctx.fill();}
+  var dx=(keys.left?-1:0)+(keys.right?1:0);
+  s.x=clamp(s.x+dx*3.6*dt,54,W-70);
+  var onGround=s.y>=s.groundY-.5;
+  if((keys.up||keys.action)&&onGround){s.vy=-10.6;playSound('jump')}
+  s.vy+=.46*dt;s.y+=s.vy*dt;
+  if(s.y>=s.groundY){s.y=s.groundY;s.vy=0}
+  s.spawn-=dt;
+  if(s.spawn<=0){s.spawn=rand(72,112);
+    var kind=Math.random()<.55?'sample':'crater';
+    s.objects.push({x:W+40,y:kind==='sample'?(Math.random()<.45?groundY-96:groundY-24):groundY,type:kind,seed:rand(1,9)});
+  }
+  for(var j=s.objects.length-1;j>=0;j--){var o=s.objects[j];
+    o.x-=3.1*dt;
+    if(o.x<-50){s.objects.splice(j,1);continue}
+    if(o.type==='crater'){
+      ctx.beginPath();ctx.ellipse(o.x,groundY+7,36,11,0,0,Math.PI*2);ctx.fillStyle='#3d3933';ctx.fill();
+      ctx.beginPath();ctx.ellipse(o.x,groundY+5,28,8,0,0,Math.PI*2);ctx.fillStyle='#211e1a';ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=2;
+      ctx.beginPath();ctx.ellipse(o.x,groundY+7,36,11,0,Math.PI*.15,Math.PI*.85);ctx.stroke();
+      if(s.invuln<=0&&Math.abs(o.x-s.x)<30&&s.y>s.groundY-16){
+        s.lives--;s.invuln=85;s.vy=-7;playSound('hit');s.objects.splice(j,1);
+        if(s.lives<=0){finish(false,'Ton rover est tombé dans un cratère lunaire. Saute plus tôt, dès que tu vois le trou approcher.');return}
+        continue;
+      }
+    }else{
+      var bobY=o.y+Math.sin(s.t*.1+o.seed)*4;
+      ctx.beginPath();ctx.arc(o.x,bobY,24,0,Math.PI*2);ctx.fillStyle='rgba(255,214,107,.16)';ctx.fill();
+      drawAsteroid(o.x,bobY,15,s.t*.02,o.seed);
+      drawStarShape(o.x+13,bobY-15,8,'#ffd66b',0);
+      if(dist(o.x,bobY,s.x,s.y-8)<46){s.score++;playSound('collect');s.objects.splice(j,1);
+        if(s.score>=5){finish(true,'Cinq échantillons de roche lunaire rapportés à la base. Les scientifiques de la Terre vont adorer les étudier !');return}
+        continue;}
+    }
+  }
+  /* rover */
+  ctx.save();ctx.translate(s.x,s.y);
+  ctx.strokeStyle='#8fb8d8';ctx.lineWidth=5;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-24,16);ctx.lineTo(-8,2);ctx.lineTo(18,2);ctx.lineTo(28,16);ctx.stroke();
+  var bg=ctx.createLinearGradient(0,-26,0,8);bg.addColorStop(0,'#ffffff');bg.addColorStop(1,'#b9cdec');
+  ctx.fillStyle=bg;ctx.strokeStyle='#5b84ad';ctx.lineWidth=2.4;
+  ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-34,-24,68,30,9);else ctx.rect(-34,-24,68,30);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#1c4d8f';ctx.fillRect(-30,-38,34,13);
+  ctx.strokeStyle='#54d9f5';ctx.lineWidth=1.4;ctx.strokeRect(-30,-38,34,13);
+  for(var k=1;k<3;k++){ctx.beginPath();ctx.moveTo(-30+k*11.3,-38);ctx.lineTo(-30+k*11.3,-25);ctx.stroke()}
+  ctx.strokeStyle='#dfeaf6';ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(22,-22);ctx.lineTo(34,-44);ctx.stroke();
+  ctx.beginPath();ctx.arc(37,-47,7,0,Math.PI*2);ctx.fillStyle='#123a63';ctx.fill();
+  ctx.strokeStyle='#54d9f5';ctx.lineWidth=2.4;ctx.stroke();
+  ctx.beginPath();ctx.arc(39,-49,2.4,0,Math.PI*2);ctx.fillStyle='#8ceaff';ctx.fill();
+  drawStarShape(-16,-9,8,'#ffd66b',0);
+  [-26,0,26].forEach(function(wx){
+    ctx.beginPath();ctx.arc(wx,22,13,0,Math.PI*2);ctx.fillStyle='#2b2b33';ctx.fill();
+    ctx.strokeStyle='#8fb8d8';ctx.lineWidth=3;ctx.stroke();
+    ctx.save();ctx.translate(wx,22);ctx.rotate(s.t*.16);
+    ctx.strokeStyle='#cfe6ff';ctx.lineWidth=2.6;
+    for(var sp=0;sp<3;sp++){ctx.rotate(Math.PI*2/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-10);ctx.stroke()}
+    ctx.restore();
+    ctx.beginPath();ctx.arc(wx,22,3.6,0,Math.PI*2);ctx.fillStyle='#ffd66b';ctx.fill();
+  });
+  ctx.restore();
+  if(s.invuln>0&&Math.floor(s.t/5)%2===0){ctx.fillStyle='rgba(255,107,122,.14)';ctx.fillRect(0,0,W,H)}
+},
+/* ---- 4. Astronaute en détresse ---- */
+astronaut:function(s,dt){
+  drawBackdrop(s.t,false);
+  drawEarthBall(96,84,42);
+  var dx=(keys.left?-1:0)+(keys.right?1:0),dy=(keys.up?-1:0)+(keys.down?1:0);
+  var boost=keys.action?1.5:1;
+  s.x=clamp(s.x+dx*3.5*boost*dt,36,W-36);
+  s.y=clamp(s.y+dy*3.5*boost*dt,44,H-48);
+  s.tilt+=((dx*.3+Math.sin(s.t*.05)*.12)-s.tilt)*.12;
+  s.oxygen-=dt*.052*(keys.action?1.35:1);
+  /* ligne guide vers le vaisseau */
+  ctx.strokeStyle='rgba(140,234,255,.3)';ctx.lineWidth=2;ctx.setLineDash([4,10]);
+  ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.ship.x,s.ship.y+16);ctx.stroke();ctx.setLineDash([]);
+  s.tanks.forEach(function(tk){
+    if(tk.taken)return;
+    drawOxygenTank(tk.x,tk.y,s.t);
+    if(dist(tk.x,tk.y,s.x,s.y)<44){tk.taken=true;s.oxygen=Math.min(100,s.oxygen+34);playSound('collect')}
+  });
+  s.debris.forEach(function(d){
+    d.x+=d.vx*dt;d.y+=d.vy*dt;
+    if(d.x<40||d.x>W-40)d.vx*=-1;
+    if(d.y<50||d.y>H-60)d.vy*=-1;
+    drawAsteroid(d.x,d.y,d.r,s.t*.015+d.x,d.x*.01);
+    if(s.invuln<=0&&dist(d.x,d.y,s.x,s.y)<d.r+24){
+      s.oxygen-=14;s.invuln=80;playSound('hit');
+    }
+  });
+  drawShip(s.ship.x,s.ship.y,1.05,Math.sin(s.t*.06)*.07,true);
+  ctx.beginPath();ctx.arc(s.ship.x,s.ship.y+6,48+Math.sin(s.t*.12)*5,0,Math.PI*2);
+  ctx.strokeStyle='rgba(61,220,151,.65)';ctx.lineWidth=2.6;ctx.setLineDash([7,7]);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#8ff5c8';ctx.font='900 13px Nunito, sans-serif';ctx.textAlign='center';
+  ctx.fillText('TON VAISSEAU',s.ship.x,s.ship.y+76);
+  if(keys.action&&(dx||dy)){
+    ctx.beginPath();ctx.arc(s.x-dx*26,s.y-dy*26+14,7+Math.random()*5,0,Math.PI*2);
+    ctx.fillStyle='rgba(140,234,255,.75)';ctx.fill();
+  }
+  if(!(s.invuln>0&&Math.floor(s.t/5)%2===0))drawAstronaut(s.x,s.y,s.tilt);
+  if(dist(s.x,s.y,s.ship.x,s.ship.y+6)<52){
+    finish(true,'Tu as retrouvé ton vaisseau sain et sauf, avec encore '+Math.max(0,Math.round(s.oxygen))+' % d\u2019oxygène. Beau sang-froid, astronaute !');return;
+  }
+  if(s.oxygen<=0){finish(false,'La réserve d\u2019oxygène est vide. Ramasse les bonbonnes bleues en chemin et fonce vers le vaisseau sans traîner.');return}
+},
+/* ---- 5. Réparation de station ---- */
+repair:function(s,dt){
+  drawBackdrop(s.t,true);
+  drawStation(400,74);
+  ctx.fillStyle='#f5f8ff';ctx.font='800 24px "Baloo 2", Nunito, sans-serif';ctx.textAlign='center';
+  ctx.fillText('TABLEAU ÉLECTRIQUE DE LA STATION',400,150);
+  ctx.font='800 16px Nunito, sans-serif';ctx.fillStyle='#b9cdec';
+  if(s.step<6){
+    ctx.fillText('Ordre de réactivation :',400,178);
+    var label=s.order.map(function(ci,i){return (i<s.step?'[fait] ':i===s.step?'':'')+s.circuits[ci]}).join('  →  ');
+    ctx.font='900 15.5px Nunito, sans-serif';
+    s.order.forEach(function(ci,i){});
+    ctx.fillStyle='#ffe9b0';
+    /* ordre en deux lignes lisibles */
+    var part1=s.order.slice(0,3).map(function(ci,i){return (i+1)+'. '+s.circuits[ci]}).join('    ');
+    var part2=s.order.slice(3).map(function(ci,i){return (i+4)+'. '+s.circuits[ci]}).join('    ');
+    ctx.fillText(part1,400,204);ctx.fillText(part2,400,228);
+  }
+  var bw=104,bh=104,gap=16,total=6*bw+5*gap,x0=(W-total)/2,y0=262;
+  s.switchRects=[];
+  for(var i=0;i<6;i++){
+    var x=x0+i*(bw+gap),on=s.on[i];
+    s.switchRects.push({x:x,y:y0,w:bw,h:bh});
+    ctx.save();
+    if(s.flash===i&&s.flashT>0){ctx.shadowColor='#ff6b7a';ctx.shadowBlur=26;s.flashT-=dt}
+    var g=ctx.createLinearGradient(0,y0,0,y0+bh);
+    if(on){g.addColorStop(0,'#1f9d72');g.addColorStop(1,'#0f6b4c')}
+    else{g.addColorStop(0,'#274a7d');g.addColorStop(1,'#122c5c')}
+    ctx.fillStyle=g;ctx.strokeStyle=on?'#3ddc97':'rgba(140,200,255,.55)';ctx.lineWidth=2.6;
+    ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y0,bw,bh,15);else ctx.rect(x,y0,bw,bh);ctx.fill();ctx.stroke();
+    ctx.restore();
+    ctx.beginPath();ctx.arc(x+bw/2,y0+30,15,0,Math.PI*2);
+    ctx.fillStyle=on?s.colors[i]:'rgba(255,255,255,.16)';ctx.fill();
+    ctx.strokeStyle=on?'#ffffff':'rgba(255,255,255,.4)';ctx.lineWidth=2.4;ctx.stroke();
+    if(on)drawStarShape(x+bw/2,y0+30,9,'#ffffff',0);
+    ctx.fillStyle='#ffffff';ctx.font='900 15px Nunito, sans-serif';ctx.textAlign='center';
+    ctx.fillText(on?'ACTIVÉ':'ÉTEINT',x+bw/2,y0+66);
+    ctx.fillStyle='#cfe6ff';ctx.font='800 12.5px Nunito, sans-serif';
+    var words=s.circuits[i].split(' ');
+    if(words.length>1){ctx.fillText(words[0],x+bw/2,y0+84);ctx.fillText(words.slice(1).join(' '),x+bw/2,y0+99)}
+    else ctx.fillText(s.circuits[i],x+bw/2,y0+90);
+    ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='900 13px Nunito, sans-serif';
+    ctx.fillText(String(i+1),x+14,y0+20);
+    if(on){ctx.strokeStyle='rgba(61,220,151,.8)';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(x+bw/2,y0);ctx.lineTo(x+bw/2,y0-14);ctx.stroke();}
+  }
+},
+/* ---- 6. Défense de la Terre ---- */
+earth:function(s,dt){
+  drawBackdrop(s.t,false);
+  var dx=(keys.left?-1:0)+(keys.right?1:0);
+  s.x=clamp(s.x+dx*5*dt,44,W-44);s.y=352;
+  s.tilt+=((dx*.2)-s.tilt)*.2;
+  drawEarthBall(400,472,86);
+  ctx.beginPath();ctx.arc(400,472,104,Math.PI*1.08,Math.PI*1.92);
+  ctx.strokeStyle='rgba(84,217,245,'+(.4+.3*Math.sin(s.t*.1))+')';ctx.lineWidth=3.4;ctx.stroke();
+  s.cool-=dt;
+  if((keys.action||keys.up)&&s.cool<=0){
+    s.cool=17;s.bullets.push({x:s.x,y:s.y-34});playSound('shoot');
+  }
+  s.spawn-=dt;
+  if(s.spawn<=0){s.spawn=rand(52,82);
+    s.objects.push({x:rand(44,W-44),y:-36,r:rand(15,23),vy:rand(1.55,2.25),vx:rand(-.35,.35)});
+  }
+  for(var i=s.bullets.length-1;i>=0;i--){var b=s.bullets[i];b.y-=9.5*dt;
+    ctx.strokeStyle='#8ceaff';ctx.lineWidth=4.4;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(b.x,b.y+13);ctx.lineTo(b.x,b.y-9);ctx.stroke();
+    ctx.beginPath();ctx.arc(b.x,b.y-11,4.4,0,Math.PI*2);ctx.fillStyle='#ffffff';ctx.fill();
+    if(b.y<-24)s.bullets.splice(i,1);
+  }
+  for(var j=s.objects.length-1;j>=0;j--){var o=s.objects[j];
+    o.y+=o.vy*dt;o.x+=o.vx*dt;
+    drawMeteor(o.x,o.y,o.r);
+    var hit=false;
+    for(var k=s.bullets.length-1;k>=0;k--){
+      if(dist(s.bullets[k].x,s.bullets[k].y,o.x,o.y)<o.r+9){
+        s.bullets.splice(k,1);hit=true;break;
+      }
+    }
+    if(hit){s.score++;playSound('collect');
+      for(var p=0;p<7;p++)drawStarShape(o.x+rand(-26,26),o.y+rand(-26,26),rand(5,10),'#ffd66b',rand(0,3));
+      s.objects.splice(j,1);
+      if(s.score>=8){drawShip(s.x,s.y,.95,s.tilt,true);finish(true,'Huit météorites détruites : la Terre est protégée grâce à toi. Les habitants peuvent dormir tranquilles !');return}
+      continue;
+    }
+    if(o.y>392){s.lives--;playSound('hit');s.objects.splice(j,1);
+      if(s.lives<=0){finish(false,'Trop de météorites ont traversé le bouclier. Déplace-toi plus tôt sous les météorites et tire sans attendre.');return}
+    }
+  }
+  drawShip(s.x,s.y,.95,s.tilt,true);
+},
+/* ---- 7. Atterrissage sur Mars ---- */
+mars:function(s,dt){
+  drawBackdrop(s.t,true);
+  ctx.beginPath();ctx.arc(688,66,24,0,Math.PI*2);ctx.fillStyle='#e8dcc8';ctx.fill();
+  ctx.fillStyle='#cbb99c';ctx.beginPath();ctx.arc(680,60,5,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(696,74,3.6,0,Math.PI*2);ctx.fill();
+  var groundY=382;
+  var g=ctx.createLinearGradient(0,groundY-30,0,H);
+  g.addColorStop(0,'#c96a45');g.addColorStop(1,'#7d3315');
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,groundY+8);
+  for(var x=0;x<=W;x+=40)ctx.lineTo(x,groundY+8+Math.sin(x*.021)*9);
+  ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+  drawAsteroid(92,groundY+16,17,.4,3);drawAsteroid(716,groundY+20,21,1.1,6);drawAsteroid(612,groundY+30,12,2,8);
+  var pad={x:400,w:158};
+  ctx.fillStyle='#3d3933';ctx.fillRect(pad.x-pad.w/2,groundY-4,pad.w,13);
+  ctx.fillStyle='#ffd66b';
+  for(var px=pad.x-pad.w/2+6;px<pad.x+pad.w/2-12;px+=24)ctx.fillRect(px,groundY-4,13,13);
+  ctx.strokeStyle='rgba(255,214,107,.85)';ctx.lineWidth=2.4;
+  ctx.beginPath();ctx.moveTo(pad.x-pad.w/2,groundY-4);ctx.lineTo(pad.x+pad.w/2,groundY-4);ctx.stroke();
+  ctx.fillStyle='#ffe9b0';ctx.font='900 14px Nunito, sans-serif';ctx.textAlign='center';
+  ctx.fillText('PLATEFORME D\u2019ATTERRISSAGE',pad.x,groundY+34);
+  /* guide d'approche */
+  ctx.strokeStyle='rgba(140,234,255,.32)';ctx.lineWidth=2;ctx.setLineDash([4,10]);
+  ctx.beginPath();ctx.moveTo(s.x,s.y+30);ctx.lineTo(pad.x,groundY-8);ctx.stroke();ctx.setLineDash([]);
+  var thrust=(keys.up||keys.action)&&s.fuel>0;
+  if(thrust){s.vy-=.155*dt;s.fuel=Math.max(0,s.fuel-.21*dt)}
+  if(keys.down)s.vy+=.07*dt;
+  s.vy+=.045*dt;
+  s.vy=clamp(s.vy,-2.4,4.4);
+  var dx=(keys.left?-1:0)+(keys.right?1:0);
+  s.vx=clamp(s.vx+dx*.075*dt,-2.6,2.6);
+  if(!dx)s.vx*=Math.pow(.985,dt);
+  s.x=clamp(s.x+s.vx*dt,42,W-42);
+  s.y+=s.vy*dt;
+  s.tilt+=((s.vx*.09)-s.tilt)*.14;
+  drawShip(s.x,s.y,1.02,s.tilt,thrust);
+  if(thrust&&Math.floor(s.t)%9===0)playSound('click');
+  ctx.fillStyle='rgba(217,231,255,.92)';ctx.font='800 15px Nunito, sans-serif';ctx.textAlign='center';
+  ctx.fillText(s.fuel>0?'Maintiens la flèche du haut ou Action pour freiner avec tes moteurs.':'Plus de carburant !',400,32);
+  if(s.msg){ctx.fillStyle='#ffb3bc';ctx.font='900 17px Nunito, sans-serif';ctx.fillText(s.msg,400,58)}
+  if(s.y>=groundY-34){
+    var onPad=Math.abs(s.x-pad.x)<pad.w/2-8;
+    var gentle=s.vy<1.55&&Math.abs(s.vx)<1.7;
+    if(onPad&&gentle){
+      s.y=groundY-34;drawShip(s.x,s.y,1.02,0,false);
+      finish(true,'Atterrissage parfait sur Mars, en douceur et en plein centre de la plateforme. Les rovers martiens te saluent, Commandant !');return;
+    }
+    s.attempts--;playSound('hit');
+    if(s.attempts<=0){
+      finish(false,onPad?'Ton module a touché la plateforme trop vite. Freine plus tôt et plus longtemps pour descendre tout doucement.':
+        'Ton module a manqué la plateforme. Dirige-toi vers le centre doré tout en freinant ta descente.');return;
+    }
+    s.msg=onPad?'Trop vite ! Il te reste '+s.attempts+' tentative'+(s.attempts>1?'s':'')+'. Freine davantage.':
+      'À côté de la plateforme ! Il te reste '+s.attempts+' tentative'+(s.attempts>1?'s':'')+'.';
+    s.x=rand(240,560);s.y=58;s.vx=rand(-.7,.7);s.vy=.4;s.fuel=Math.max(s.fuel,62);
+  }
+},
+/* ---- 8. Portail galactique ---- */
+portal:function(s,dt){
+  drawBackdrop(s.t,false);
+  moveShip(s,dt,4.5);
+  s.spawn-=dt;
+  if(s.spawn<=0){s.spawn=rand(58,84);
+    if(Math.random()<.52)s.objects.push({x:rand(90,W-90),y:-52,type:'portal',r:44,vy:2.15,passed:false,seed:rand(0,6)});
+    else s.objects.push({x:rand(40,W-40),y:-34,type:'rock',r:rand(15,25),vy:rand(2.3,3.3),rot:rand(0,6),vr:rand(-.03,.03),seed:rand(1,9)});
+  }
+  for(var i=s.objects.length-1;i>=0;i--){var o=s.objects[i];
+    o.y+=o.vy*dt;
+    if(o.type==='portal'){
+      var pulse=1+Math.sin(s.t*.14+o.seed)*.06;
+      ctx.save();ctx.translate(o.x,o.y);ctx.scale(pulse,pulse);
+      for(var ring=0;ring<3;ring++){
+        ctx.beginPath();ctx.arc(0,0,o.r-ring*11,s.t*.05*(ring%2?-1:1),s.t*.05*(ring%2?-1:1)+Math.PI*1.55);
+        ctx.strokeStyle=['#b7a6ff','#54d9f5','#ffd66b'][ring];ctx.lineWidth=5-ring;ctx.lineCap='round';ctx.stroke();
+      }
+      ctx.beginPath();ctx.arc(0,0,13,0,Math.PI*2);ctx.fillStyle='rgba(123,92,214,.5)';ctx.fill();
+      drawStarShape(0,0,9,'#ffffff',s.t*.06);
+      ctx.restore();
+      if(!o.passed&&Math.abs(o.y-s.y)<30&&Math.abs(o.x-s.x)<42){
+        o.passed=true;s.score++;playSound('collect');
+        burst(canvas.getBoundingClientRect().left+o.x/W*canvas.getBoundingClientRect().width,
+              canvas.getBoundingClientRect().top+o.y/H*canvas.getBoundingClientRect().height);
+        s.objects.splice(i,1);
+        if(s.score>=5){drawShip(s.x,s.y,1,s.tilt,true);finish(true,'Cinq portails traversés ! Tu as voyagé plus loin que n\u2019importe quel astronaute avant toi.');return}
+        continue;
+      }
+    }else{
+      o.rot+=o.vr*dt;drawAsteroid(o.x,o.y,o.r,o.rot,o.seed);
+      if(s.invuln<=0&&dist(o.x,o.y,s.x,s.y)<o.r+24){
+        s.lives--;s.invuln=75;playSound('hit');s.objects.splice(i,1);
+        if(s.lives<=0){finish(false,'Les astéroïdes ont eu raison de ton vaisseau. Vise le centre des portails violets et contourne les rochers.');return}
+        continue;
+      }
+    }
+    if(o.y>H+64)s.objects.splice(i,1);
+  }
+  if(!(s.invuln>0&&Math.floor(s.t/5)%2===0))drawShip(s.x,s.y,1,s.tilt,true);
+}
+};
+function pressCircuit(i){
+  var s=state;if(!s||s.id!=='repair'||s.done)return;
+  if(s.on[i])return;
+  if(s.order[s.step]===i){
+    s.on[i]=true;s.step++;playSound('collect');
+    var btn=$('#extra-controls [data-circuit="'+i+'"]');if(btn)btn.classList.add('on');
+    updateHUD();
+    if(s.step>=6)finish(true,'Courant rétabli ! La station brille de nouveau dans la nuit spatiale grâce à ton sens de la logique.');
+  }else{
+    s.flash=i;s.flashT=16;playSound('bad');
+  }
+}
+
+/* ================= Commandes ================= */
+$$('.controls button').forEach(function(b){
+  var k=b.dataset.key;
+  function press(e){e.preventDefault();ensureAudio();keys[k]=true;b.classList.add('pressed')}
+  function release(){keys[k]=false;b.classList.remove('pressed')}
+  b.addEventListener('pointerdown',press);
+  b.addEventListener('pointerup',release);
+  b.addEventListener('pointerleave',release);
+  b.addEventListener('pointercancel',release);
+  b.addEventListener('contextmenu',function(e){e.preventDefault()});
+});
+var KEYMAP={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',
+  a:'left',d:'right',w:'up',s:'down',A:'left',D:'right',W:'up',S:'down',' ':'action'};
+document.addEventListener('keydown',function(e){
+  if(!state||state.done||$('#game-play').classList.contains('hidden'))return;
+  if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(state.id==='repair'&&/^[1-6]$/.test(e.key)){pressCircuit(Number(e.key)-1);e.preventDefault();return}
+  var k=KEYMAP[e.key];
+  if(k){keys[k]=true;ensureAudio();e.preventDefault();
+    var btn=$('.controls [data-key="'+k+'"]');if(btn)btn.classList.add('pressed');}
+});
+document.addEventListener('keyup',function(e){
+  var k=KEYMAP[e.key];
+  if(k){keys[k]=false;var btn=$('.controls [data-key="'+k+'"]');if(btn)btn.classList.remove('pressed')}
+});
+window.addEventListener('blur',function(){keys={}});
+canvas.addEventListener('pointerdown',function(e){
+  ensureAudio();
+  if(!state||state.done)return;
+  var r=canvas.getBoundingClientRect();
+  var x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
+  if(state.id==='repair'&&state.switchRects){
+    for(var i=0;i<state.switchRects.length;i++){var rc=state.switchRects[i];
+      if(x>=rc.x&&x<=rc.x+rc.w&&y>=rc.y&&y<=rc.y+rc.h){pressCircuit(i);return}}
+    return;
+  }
+  if(state.id==='earth'){keys.action=true;setTimeout(function(){keys.action=false},180);return}
+  if(state.id==='mars'){keys.up=true;return}
+  if(state.id==='rover'){if(state.y>=state.groundY-.5){state.vy=-10.6;playSound('jump')}return}
+  /* pilot, dock, astronaut, portal : le vaisseau suit le doigt */
+  state.x=clamp(x,34,W-34);state.y=clamp(y,42,H-40);
+  state.vx=0;state.vy=0;
+});
+canvas.addEventListener('pointermove',function(e){
+  if(!state||state.done||e.buttons===0)return;
+  if(['pilot','dock','astronaut','portal'].indexOf(state.id)<0)return;
+  var r=canvas.getBoundingClientRect();
+  state.x=clamp((e.clientX-r.left)*W/r.width,34,W-34);
+  state.y=clamp((e.clientY-r.top)*H/r.height,42,H-40);
+});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+  canvas.addEventListener(ev,function(){if(state&&state.id==='mars')keys.up=false});
+});
+
+
+
+/* ================= Démarrage ================= */
+refreshProfile();
+}
+/* Si l'éditeur du site injecte le bloc du jeu après le chargement de la page
+   (ou déplace le script avant le HTML), on réessaie jusqu'à trouver le bloc :
+   sans ça, aucun clic ne serait attaché et le jeu paraîtrait mort. */
+var _ajTries=0;
+function _ajTryInit(){
+  if(_ajStarted)return;
+  if(_ajRoot()){initGame();return;}
+  if(++_ajTries<80)setTimeout(_ajTryInit,250);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_ajTryInit);
+else _ajTryInit();
+})();
+</script>
+</div>
