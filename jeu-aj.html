@@ -324,6 +324,24 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
  #aj-academy .obj-opt{min-width:68px}
  #aj-academy .obj-opt svg{width:52px;height:52px}
 }
+
+/* --- Avatar compagnon en avant, en haut (27 déc.) --- */
+#aj-academy .buddy{position:sticky;top:8px;z-index:70;display:flex;align-items:center;gap:16px;width:auto;margin:14px 0 6px;padding:10px 18px 10px 12px;text-align:left;background:linear-gradient(120deg,rgba(20,48,96,.97),rgba(7,21,47,.97));border:2px solid var(--gold);border-radius:22px;box-shadow:0 16px 34px rgba(0,0,0,.45);pointer-events:none;filter:none}
+#aj-academy .buddy.hidden-buddy{display:none!important}
+#aj-academy .buddy .buddy-figure{flex:none;width:152px;text-align:center}
+#aj-academy .buddy .buddy-svg{width:148px;margin:0 auto;animation:buddyAlive 2.6s ease-in-out infinite;transform-origin:50% 85%}
+#aj-academy .buddy .buddy-name{max-width:152px;margin-top:2px;font-size:13px}
+#aj-academy .buddy .buddy-bubble{position:relative;right:auto;bottom:auto;flex:1;max-width:580px;width:auto;align-self:center;margin-left:8px;padding:15px 18px;font-size:17px;line-height:1.4;opacity:1;transform:none}
+#aj-academy .buddy .buddy-bubble::after{right:auto;left:-15px;bottom:auto;top:50%;transform:translateY(-50%);border:8px solid transparent;border-right-color:var(--gold);border-left:0}
+#aj-academy .buddy .buddy-bubble::before{content:'';position:absolute;left:-9px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-right-color:#fff8e6;border-left:0;z-index:1}
+#aj-academy .buddy.show-bubble .buddy-bubble{opacity:1;transform:none;animation:buddyPop .35s ease}
+#aj-academy .buddy.jump .buddy-svg{animation:buddyJumpBig .55s ease-in-out 3}
+#aj-academy .buddy.encourage .buddy-svg{animation:buddyEncourage .7s ease-in-out 3}
+@keyframes buddyAlive{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-9px) rotate(1.6deg)}}
+@keyframes buddyJumpBig{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-34px) rotate(-4deg)}65%{transform:translateY(-10px) rotate(4deg)}}
+@keyframes buddyEncourage{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-5deg)}55%{transform:translateY(2px) rotate(5deg)}80%{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes buddyPop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media(max-width:760px){#aj-academy .buddy{top:6px;gap:8px;padding:8px 12px 8px 8px;margin-top:10px}#aj-academy .buddy .buddy-figure{width:100px}#aj-academy .buddy .buddy-svg{width:96px}#aj-academy .buddy .buddy-name{max-width:100px;font-size:11px}#aj-academy .buddy .buddy-bubble{right:auto;bottom:auto;width:auto;margin-left:4px;padding:11px 13px;font-size:14.5px}}
 </style>
 <canvas class="aj-sky" aria-hidden="true"></canvas>
 <div class="wrap">
@@ -376,6 +394,14 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.9"></circle><path d="M6.8 9.6c1.4-1.7 3.2-2.5 5.2-2.5s3.8.8 5.2 2.5c.4 3.4-1.8 6-5.2 6s-5.6-2.6-5.2-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>Mon astronaute
     </button>
   </nav>
+
+  <div class="buddy hidden-buddy" id="avatar-buddy" aria-live="polite">
+    <div class="buddy-figure">
+      <div class="buddy-svg" id="buddy-svg"></div>
+      <span class="buddy-name" id="buddy-name"></span>
+    </div>
+    <div class="buddy-bubble" id="buddy-bubble"></div>
+  </div>
   <p class="lock-banner" id="lock-banner" role="status">Crée d'abord ton astronaute pour débloquer les missions, les planètes et le quiz.</p>
 
   <!-- ================= ACCUEIL ================= -->
@@ -722,11 +748,6 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
 
 
   
-  <div class="buddy hidden-buddy" id="avatar-buddy" aria-live="polite">
-    <div class="buddy-bubble" id="buddy-bubble"></div>
-    <div class="buddy-svg" id="buddy-svg"></div>
-    <span class="buddy-name" id="buddy-name"></span>
-  </div>
 <footer>
     <p><b style="color:var(--white)">Académie des astronautes</b> — par Astronaute Jeunesse, programme parascolaire d'astronomie pour le primaire. Rêve grand, vise les étoiles.</p>
     
@@ -1306,6 +1327,7 @@ function renderBuddy(){
   var buddy=$('#avatar-buddy');if(!buddy)return;
   $('#buddy-svg').innerHTML=avatarSVG(false);
   $('#buddy-name').textContent=profile.name?'Capitaine '+profile.name:'';
+  var bub=$('#buddy-bubble');if(bub&&!bub.textContent)bub.textContent='Je suis avec toi, Capitaine ! On y va ensemble.';
 }
 function updateBuddyVisibility(page){
   var buddy=$('#avatar-buddy');if(!buddy)return;
@@ -1321,7 +1343,7 @@ function avatarReact(kind,message){
   buddy.classList.add(kind==='good'?'jump':'encourage','show-bubble');
   $('#buddy-bubble').textContent=message;
   clearTimeout(buddyTimer);
-  buddyTimer=setTimeout(function(){buddy.classList.remove('show-bubble','jump','encourage')},4600);
+  buddyTimer=setTimeout(function(){buddy.classList.remove('show-bubble','jump','encourage');$('#buddy-bubble').textContent='Je suis avec toi, Capitaine ! On y va ensemble.'},4600);
 }
 function encourageAvatar(){
   var msg=ENCOURAGEMENTS[encourageIndex%ENCOURAGEMENTS.length];encourageIndex++;
