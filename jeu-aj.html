@@ -276,6 +276,54 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
 #aj-academy h1,#aj-academy h2,#aj-academy h3,#aj-academy p{text-transform:none}
 #aj-academy button{text-transform:none;letter-spacing:normal}
 @media(max-width:760px){#aj-academy{border-radius:0;margin:-24px 0 -18px;padding:14px 8px 20px}}
+
+/* --- Refonte UX 27 déc. : création d'abord, verrous visibles, aperçu collant, objets --- */
+#aj-academy nav button .lock-ic{display:none;width:19px;height:19px;color:var(--gold)}
+#aj-academy nav button .lock-ic svg{width:100%;height:100%;display:block}
+#aj-academy nav button.locked{opacity:.42;filter:grayscale(.85);border-style:dashed}
+#aj-academy nav button.locked .lock-ic{display:inline-block}
+#aj-academy nav button.just-unlocked{animation:aj-unlock .9s ease 2;border-color:var(--green);color:#8ff5c8}
+@keyframes aj-unlock{50%{transform:scale(1.09);box-shadow:0 0 0 4px rgba(61,220,151,.35)}}
+#aj-academy.needs-create .hide-before{display:none!important}
+#aj-academy .create-intro{text-align:center;padding:20px 6px 4px}
+#aj-academy .create-intro h1{font-size:clamp(30px,5.4vw,50px);font-weight:800}
+#aj-academy .create-intro h1 .hl{color:var(--gold)}
+#aj-academy .create-intro p{font-size:clamp(16px,2vw,19px);margin:10px auto 4px;max-width:36em}
+#aj-academy .lock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 6px}
+#aj-academy .lock-card{position:relative;text-align:center;border:1px dashed rgba(255,214,107,.6);border-radius:18px;padding:20px 12px 16px;background:rgba(255,255,255,.04);color:var(--muted);font:inherit;font-weight:900;width:100%}
+#aj-academy .lock-card .lc-ic{width:44px;height:44px;margin:0 auto 8px;color:var(--gold)}
+#aj-academy .lock-card .lc-ic svg{width:100%;height:100%}
+#aj-academy .lock-card .lc-name{font-family:"Baloo 2",sans-serif;font-size:20px;color:#cfe0f7}
+#aj-academy .lock-card .lc-status{display:block;margin-top:5px;font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold)}
+#aj-academy.is-created .lock-card{border-style:solid;border-color:rgba(61,220,151,.65);background:linear-gradient(160deg,rgba(61,220,151,.16),rgba(255,255,255,.04));color:var(--white);cursor:pointer}
+#aj-academy.is-created .lock-card .lc-ic{color:var(--green)}
+#aj-academy.is-created .lock-card .lc-status{color:#8ff5c8}
+#aj-academy .dress-grid{align-items:start}
+#aj-academy .preview-panel{position:sticky;top:10px;z-index:6;background:linear-gradient(180deg,rgba(13,33,71,.97),rgba(7,21,47,.97))}
+#aj-academy .preview-panel .btn{width:100%;margin-top:12px}
+#aj-academy .dress-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+#aj-academy .dress-tab{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--muted);border-radius:999px;padding:10px 16px;font-weight:900;font-size:15px}
+#aj-academy .dress-tab.active{background:var(--gold);border-color:var(--gold);color:#17345e}
+#aj-academy .tab-panel{display:none}
+#aj-academy .tab-panel.active{display:block;animation:aj-fade .3s ease}
+#aj-academy .tab-panel h3{font-size:17px;margin:14px 0 10px}
+#aj-academy .tab-panel h3:first-child{margin-top:2px}
+#aj-academy .obj-opts{display:flex;gap:10px;flex-wrap:wrap}
+#aj-academy .obj-opt{display:flex;flex-direction:column;align-items:center;gap:5px;background:rgba(255,255,255,.06);border:2px solid var(--line);border-radius:16px;color:var(--muted);font-weight:800;font-size:12.5px;padding:9px 8px 7px;min-width:76px;transition:transform .15s,border-color .15s}
+#aj-academy .obj-opt svg{width:58px;height:58px;display:block}
+#aj-academy .obj-opt:hover{transform:translateY(-3px) scale(1.04)}
+#aj-academy .obj-opt.selected{color:var(--white);border-color:var(--gold);background:rgba(255,214,107,.14);box-shadow:0 0 0 3px rgba(255,214,107,.3)}
+@media(max-width:760px){
+ #aj-academy .lock-cards{grid-template-columns:repeat(3,1fr);gap:8px}
+ #aj-academy .lock-card{padding:14px 6px 12px}
+ #aj-academy .lock-card .lc-name{font-size:16px}
+ #aj-academy .lock-card .lc-status{font-size:10.5px}
+ #aj-academy .preview-panel{top:6px;padding:12px}
+ #aj-academy .preview-panel .avatar-wrap{max-width:185px}
+ #aj-academy .avatar-name{font-size:16px;margin-top:2px}
+ #aj-academy .obj-opt{min-width:68px}
+ #aj-academy .obj-opt svg{width:52px;height:52px}
+}
 </style>
 <canvas class="aj-sky" aria-hidden="true"></canvas>
 <div class="wrap">
@@ -315,13 +363,13 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
     <button class="active" data-page="home">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 4l8 7.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path></svg>Accueil
     </button>
-    <button data-page="missions" class="">
+    <button data-page="missions" class=""><span class="lock-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2.5" fill="currentColor"/><circle cx="12" cy="14.6" r="1.9" fill="#0d2147"/><path d="M12 15.8v2" stroke="#0d2147" stroke-width="1.8" stroke-linecap="round"/></svg></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3 2.2 4.6 6 4.6 10L12 17l-4.6-4.5c0-4 1.6-7.8 4.6-10z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path><circle cx="12" cy="9" r="2.1" fill="currentColor"></circle><path d="M7.6 13.5L4.5 17l3.4-.6M16.4 13.5l3.1 3.5-3.4-.6M10.2 18.6c.4 1.4 1 2.4 1.8 3.2.8-.8 1.4-1.8 1.8-3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>Missions
     </button>
-    <button data-page="planets">
+    <button data-page="planets"><span class="lock-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2.5" fill="currentColor"/><circle cx="12" cy="14.6" r="1.9" fill="#0d2147"/><path d="M12 15.8v2" stroke="#0d2147" stroke-width="1.8" stroke-linecap="round"/></svg></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.4" fill="none" stroke="currentColor" stroke-width="1.9"></circle><ellipse cx="12" cy="12" rx="10" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.7" transform="rotate(-18 12 12)"></ellipse></svg>Planètes
     </button>
-    <button data-page="quiz">
+    <button data-page="quiz"><span class="lock-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2.5" fill="currentColor"/><circle cx="12" cy="14.6" r="1.9" fill="#0d2147"/><path d="M12 15.8v2" stroke="#0d2147" stroke-width="1.8" stroke-linecap="round"/></svg></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"></circle><path d="M9.6 9.4A2.6 2.6 0 1112 12.6v1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="12" cy="17.4" r="1.25" fill="currentColor"></circle></svg>Quiz
     </button>
     <button data-page="dress">
@@ -332,7 +380,17 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
 
   <!-- ================= ACCUEIL ================= -->
   <section class="page active" id="page-home">
-    <div class="hero">
+    <div class="create-intro" id="create-intro">
+      <p class="kicker">Académie des astronautes · Bienvenue à bord</p>
+      <h1 id="intro-title">Crée ton astronaute <span class="hl">pour débloquer tout</span></h1>
+      <p id="intro-text">D'abord, crée ton astronaute : choisis son casque, ses cheveux, sa combinaison… Ensuite, les missions, les planètes et le quiz se débloquent !</p>
+      <div class="lock-cards" aria-label="Sections à débloquer">
+        <button type="button" class="lock-card" data-go="missions"><span class="lc-ic"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2.5" fill="currentColor"/><circle cx="12" cy="14.6" r="1.9" fill="#0d2147"/><path d="M12 15.8v2" stroke="#0d2147" stroke-width="1.8" stroke-linecap="round"/></svg></span>''</span><span class="lc-name">Missions</span><span class="lc-status">Verrouillé</span></button>
+        <button type="button" class="lock-card" data-go="planets"><span class="lc-ic"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2.5" fill="currentColor"/><circle cx="12" cy="14.6" r="1.9" fill="#0d2147"/><path d="M12 15.8v2" stroke="#0d2147" stroke-width="1.8" stroke-linecap="round"/></svg></span>''</span><span class="lc-name">Planètes</span><span class="lc-status">Verrouillé</span></button>
+        <button type="button" class="lock-card" data-go="quiz"><span class="lc-ic"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2.5" fill="currentColor"/><circle cx="12" cy="14.6" r="1.9" fill="#0d2147"/><path d="M12 15.8v2" stroke="#0d2147" stroke-width="1.8" stroke-linecap="round"/></svg></span>''</span><span class="lc-name">Quiz</span><span class="lc-status">Verrouillé</span></button>
+      </div>
+    </div>
+    <div class="hero hide-before">
       <div>
         <p class="kicker">Académie des astronautes · Bienvenue à bord</p>
         <h1>Prêt à décoller vers <span class="hl">les étoiles</span> ?</h1>
@@ -508,14 +566,14 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
       </figure>
     </div>
 
-    <div class="stats" aria-label="Le jeu en chiffres">
+    <div class="stats hide-before" aria-label="Le jeu en chiffres">
       <div class="stat"><div class="num">8</div><div class="cap">missions spatiales</div></div>
       <div class="stat"><div class="num">8</div><div class="cap">planètes à découvrir</div></div>
       <div class="stat"><div class="num">10</div><div class="cap">questions de quiz</div></div>
       <div class="stat"><div class="num">4</div><div class="cap">grades à conquérir</div></div>
     </div>
 
-    <div class="grid">
+    <div class="grid hide-before">
       <article class="tile">
         <div class="icon-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3 2.2 4.6 6 4.6 10L12 17l-4.6-4.5c0-4 1.6-7.8 4.6-10z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="9" r="2.1" fill="#fff"></circle><path d="M7.6 13.5L4.5 17l3.4-.6M16.4 13.5l3.1 3.5-3.4-.6M10.2 18.6c.4 1.4 1 2.4 1.8 3.2.8-.8 1.4-1.8 1.8-3.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
         <h3>Relève 8 missions</h3>
@@ -533,12 +591,62 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
       </article>
     </div>
 
-    <div class="panel">
+    <div class="panel hide-before">
       <h2 style="font-size:24px">Ton parcours d'astronaute</h2>
       <p class="muted" style="margin:6px 0 0">Plus tu réussis de missions, plus ton grade monte. Réussis les 8 pour devenir Commandant.</p>
       <div class="grades" id="grades-row"></div>
     </div>
-  </section>
+  
+    <h2 class="section-title" id="creation">Mon astronaute</h2>
+    <p class="section-sub">Clique sur un objet pour le mettre sur ton astronaute. Il reste toujours visible en haut pendant que tu choisis.</p>
+    <div class="dress-grid">
+      <div class="panel preview-panel" style="margin-top:0">
+        <div class="avatar-wrap"><div id="avatar-stage"></div></div>
+        <p class="avatar-name" id="avatar-caption">Ton astronaute est prêt pour l’aventure.</p>
+        <button class="btn primary big" id="create-astronaut" type="button">Créer mon astronaute et débloquer les missions</button>
+        <p class="muted" id="avatar-message" style="margin-top:16px">Ton style est enregistré automatiquement sur cet appareil.</p>
+      </div>
+
+      <div class="panel opt-group" style="margin-top:0">
+        <div class="dress-tabs" role="tablist" aria-label="Parties de l'astronaute">
+          <button type="button" class="dress-tab active" data-tab="casque">Casque</button>
+          <button type="button" class="dress-tab" data-tab="cheveux">Cheveux</button>
+          <button type="button" class="dress-tab" data-tab="combinaison">Combinaison</button>
+          <button type="button" class="dress-tab" data-tab="gants">Gants</button>
+          <button type="button" class="dress-tab" data-tab="pantalon">Pantalon</button>
+          <button type="button" class="dress-tab" data-tab="bottes">Bottes</button>
+          <button type="button" class="dress-tab" data-tab="decor">Décor</button>
+        </div>
+        <div class="tab-panel active" data-panel="casque">
+          <h3>Choisis ton casque</h3><div class="obj-opts" id="helmet-options"></div>
+        </div>
+        <div class="tab-panel" data-panel="cheveux">
+          <h3>Choisis ta coiffure</h3><div class="obj-opts" id="hair-options"></div>
+          <h3>Couleur des cheveux</h3><div class="obj-opts" id="hair-color-options"></div>
+          <h3>Couleur de peau</h3><div class="obj-opts" id="skin-options"></div>
+        </div>
+        <div class="tab-panel" data-panel="combinaison">
+          <h3>Choisis ta combinaison</h3><div class="obj-opts" id="suit-options"></div>
+          <h3>Badge de mission</h3><div class="badge-opts" id="badge-options"></div>
+        </div>
+        <div class="tab-panel" data-panel="gants">
+          <h3>Choisis tes gants</h3><div class="obj-opts" id="gloves-options"></div>
+        </div>
+        <div class="tab-panel" data-panel="pantalon">
+          <h3>Choisis ton pantalon</h3><div class="obj-opts" id="pants-options"></div>
+        </div>
+        <div class="tab-panel" data-panel="bottes">
+          <h3>Choisis tes bottes</h3><div class="obj-opts" id="boots-options"></div>
+        </div>
+        <div class="tab-panel" data-panel="decor">
+          <h3>Décor de la photo officielle</h3><div class="badge-opts" id="decor-options"></div>
+          <h3>Ton surnom d'astronaute</h3>
+          <div class="create-row"><input id="nickname-dress" maxlength="20" placeholder="Ton surnom d'astronaute (ex. Capitaine Nova)" aria-label="Ton surnom d'astronaute" autocomplete="off"></div>
+        </div>
+        <button class="btn primary" data-go="missions" style="margin-top:14px">Partir en mission avec ce style</button>
+      </div>
+    </div>
+</section>
 
   <!-- ================= MISSIONS ================= -->
   <section class="page" id="page-missions">
@@ -610,54 +718,8 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
     </div>
   </section>
 
-  <!-- ================= MON ASTRONAUTE ================= -->
-  <section class="page" id="page-dress">
-    <h1 class="section-title">Crée ton astronaute</h1>
-    <p class="section-sub">Chaque astronaute a son style. Choisis ta combinaison, ton casque, tes cheveux, tes gants, ton pantalon et tes bottes. Ton astronaute te suivra partout !</p>
-    <div class="dress-grid">
-      <div class="panel" style="margin-top:0">
-        <div class="avatar-wrap"><div id="avatar-stage"></div></div>
-        <p class="avatar-name" id="avatar-caption">Ton astronaute est prêt pour l’aventure.</p>
-      </div>
+  <!-- Mon astronaute : intégré à l'accueil -->
 
-      <div class="panel opt-group" style="margin-top:0">
-        <h3>Couleur de la combinaison</h3>
-        <div class="swatches" id="suit-options"></div>
-        <h3>Casque d'astronaute</h3>
-        <div class="choice-opts" id="helmet-toggle-options"></div>
-        <h3>Forme du casque</h3>
-        <div class="choice-opts" id="helmet-style-options"></div>
-        <h3>Couleur du casque</h3>
-        <div class="swatches" id="helmet-color-options"></div>
-        <h3>Cheveux</h3>
-        <div class="choice-opts" id="hair-style-options"></div>
-        <h3>Couleur des cheveux</h3>
-        <div class="swatches" id="hair-color-options"></div>
-        <h3>Couleur de peau</h3>
-        <div class="swatches" id="skin-options"></div>
-        <h3>Couleur des gants</h3>
-        <div class="swatches" id="gloves-options"></div>
-        <h3>Couleur du pantalon</h3>
-        <div class="swatches" id="pants-options"></div>
-        <h3>Bottes</h3>
-        <div class="choice-opts" id="boot-style-options"></div>
-        <h3>Couleur des bottes</h3>
-        <div class="swatches" id="boots-options"></div>
-
-        <h3>Badge de mission</h3>
-        <div class="badge-opts" id="badge-options"></div>
-        <h3>Décor de la photo officielle</h3>
-        <div class="badge-opts" id="decor-options"></div>
-        <h3>Ton surnom d'astronaute</h3>
-        <div class="create-row">
-          <input id="nickname-dress" maxlength="20" placeholder="Ton surnom d'astronaute (ex. Capitaine Nova)" aria-label="Ton surnom d'astronaute" autocomplete="off">
-        </div>
-        <button class="btn primary big" id="create-astronaut" type="button">Créer mon astronaute et débloquer les missions</button>
-        <p class="muted" id="avatar-message" style="margin-top:16px">Ton style est enregistré automatiquement sur cet appareil.</p>
-        <button class="btn primary" data-go="missions" style="margin-top:6px">Partir en mission avec ce style</button>
-      </div>
-    </div>
-  </section>
 
   
   <div class="buddy hidden-buddy" id="avatar-buddy" aria-live="polite">
@@ -833,7 +895,7 @@ function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;
 $('#save-name').addEventListener('click',function(){
   var n=$('#nickname').value.trim().slice(0,20);
   if(!n){$('#greeting').textContent='Écris un surnom avant de l\u2019enregistrer, futur astronaute.';$('#nickname').focus();return}
-  profile.name=n;profile.created=true;save();refreshProfile();playSound('win');burst(innerWidth/2,180);
+  profile.name=n;save();refreshProfile();playSound('click');var c=$('#creation');if(c)c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});var m=$('#avatar-message');if(m&&!astronautCreated())m.textContent='Beau surnom, Capitaine '+n+' ! Choisis ton style, puis clique « Créer mon astronaute et débloquer tout ».';
 });
 $('#nickname').addEventListener('keydown',function(e){if(e.key==='Enter')$('#save-name').click()});
 
@@ -896,6 +958,8 @@ var LOCKED_PAGES=['missions','planets','quiz'];
 function astronautCreated(){return !!(profile.created&&profile.name)}
 function updateLock(){
   var locked=!astronautCreated();
+  root.classList.toggle('needs-create',locked);
+  root.classList.toggle('is-created',!locked);
   $$('nav button').forEach(function(b){
     var isLocked=locked&&LOCKED_PAGES.indexOf(b.dataset.page)>=0;
     b.classList.toggle('locked',isLocked);
@@ -903,11 +967,18 @@ function updateLock(){
   });
   var banner=$('#lock-banner');if(banner)banner.classList.toggle('show',locked);
   var createBtn=$('#create-astronaut');
-  if(createBtn)createBtn.textContent=locked?'Créer mon astronaute et débloquer les missions':'Mon astronaute est créé : les missions sont débloquées';
+  if(createBtn)createBtn.textContent=locked?'Créer mon astronaute et débloquer tout':'Mon astronaute est créé : tout est débloqué';
+  $$('.lock-card .lc-status').forEach(function(el){el.textContent=locked?'Verrouillé':'Débloqué !'});
+  var t=$('#intro-title'),x=$('#intro-text');
+  if(t&&x){
+    if(locked){t.innerHTML='Crée ton astronaute <span class="hl">pour débloquer tout</span>';x.textContent='D\u2019abord, crée ton astronaute : choisis son casque, ses cheveux, sa combinaison\u2026 Ensuite, les missions, les planètes et le quiz se débloquent !';}
+    else{t.innerHTML='Bravo, Capitaine <span class="hl">'+escapeHtml(profile.name)+'</span> !';x.textContent='Ton astronaute est créé et tout est débloqué. Choisis ta prochaine aventure !';}
+  }
 }
 function goPage(name){
+  if(name==='dress'){name='home';setTimeout(function(){var c=$('#creation');if(c)c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})},60);}
   if(!astronautCreated()&&LOCKED_PAGES.indexOf(name)>=0){
-    name='dress';updateLock();
+    name='home';updateLock();setTimeout(function(){var c=$('#creation');if(c)c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})},60);
     var msg=$('#avatar-message');if(msg)msg.textContent='Crée d\u2019abord ton astronaute pour débloquer les missions, les planètes et le quiz.';
   }
   $$('.page').forEach(function(p){p.classList.toggle('active',p.id==='page-'+name)});
@@ -918,17 +989,19 @@ function goPage(name){
 }
 var createAstronautBtn=$('#create-astronaut');
 if(createAstronautBtn)createAstronautBtn.addEventListener('click',function(){
-  var input=$('#nickname-dress'),n=(input?input.value:'').trim().slice(0,20);
+  var input=$('#nickname-dress'),n=((input?input.value:'')||($('#nickname')?$('#nickname').value:'')).trim().slice(0,20);
   if(!n){var msg=$('#avatar-message');if(msg)msg.textContent='Écris ton surnom, choisis ton style, puis crée ton astronaute.';if(input)input.focus();return}
   profile.name=n;profile.created=true;save();refreshProfile();updateLock();playSound('win');burst(innerWidth/2,180);
   var ok=$('#avatar-message');if(ok)ok.textContent='Bravo, Capitaine '+n+' ! Ton astronaute est créé et les missions sont débloquées.';
-  goPage('missions');
-  avatarReact('good','Bravo, Capitaine '+n+' ! On part en mission ensemble !');
+  $$('nav button').forEach(function(b){if(LOCKED_PAGES.indexOf(b.dataset.page)>=0)b.classList.add('just-unlocked')});
+  window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+  avatarReact('good','Bravo, Capitaine '+n+' ! Tout est débloqué, on part en mission ensemble !');
+  setTimeout(function(){goPage('missions')},1400);
 });
 var dressNickname=$('#nickname-dress');
 if(dressNickname)dressNickname.addEventListener('keydown',function(e){if(e.key==='Enter'&&createAstronautBtn)createAstronautBtn.click()});
 updateLock();
-if(!astronautCreated())goPage('dress');
+if(!astronautCreated())goPage('home');
 $$('nav button').forEach(function(b){b.addEventListener('click',function(){playSound('click');goPage(b.dataset.page)})});
 $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){playSound('click');goPage(b.dataset.go)})});
 
@@ -1265,19 +1338,53 @@ function choiceButtons(list,key){
     return '<button class="choice-opt" data-opt="'+key+'" data-val="'+c.value+'">'+c.name+'</button>';
   }).join('');
 }
+function objBtn(apply,label,svg){
+  return '<button type="button" class="obj-opt" data-apply="'+apply+'" aria-label="'+label+'">'+svg+'<span>'+label+'</span></button>';
+}
+function headBase(){return '<circle cx="130" cy="108" r="49" fill="'+profile.skin+'"/>'+hairSVG(profile.hairStyle,profile.hairColor)+'<circle cx="111" cy="116" r="5" fill="#26324a"/><circle cx="149" cy="116" r="5" fill="#26324a"/><path d="M114 140 Q130 152 146 140" stroke="#a85b4a" stroke-width="5" fill="none" stroke-linecap="round"/>';}
+function helmetIcon(style,color){return '<svg viewBox="28 0 204 204" aria-hidden="true">'+headBase()+helmetSVG(style,color)+'</svg>';}
+function noHelmetIcon(){return '<svg viewBox="28 0 204 204" aria-hidden="true">'+headBase()+'<path d="M52 178 L208 34" stroke="#ff6b7a" stroke-width="13" stroke-linecap="round" opacity=".85"/></svg>';}
+function hairIcon(style,color){return '<svg viewBox="62 30 136 136" aria-hidden="true"><circle cx="130" cy="108" r="49" fill="'+profile.skin+'"/>'+hairSVG(style,color)+'<circle cx="111" cy="116" r="5" fill="#26324a"/><circle cx="149" cy="116" r="5" fill="#26324a"/><path d="M114 140 Q130 152 146 140" stroke="#a85b4a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';}
+function faceIcon(color){return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="'+color+'"/><circle cx="36" cy="46" r="4.5" fill="#26324a"/><circle cx="64" cy="46" r="4.5" fill="#26324a"/><path d="M36 64 Q50 76 64 64" stroke="#a85b4a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="27" cy="60" r="7" fill="#ff9a9a" opacity=".55"/><circle cx="73" cy="60" r="7" fill="#ff9a9a" opacity=".55"/></svg>';}
+function suitIcon(color){return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 22 Q50 12 72 22 L80 78 Q50 90 20 78 Z" fill="'+color+'" stroke="rgba(0,0,0,.25)" stroke-width="3" stroke-linejoin="round"/><rect x="38" y="52" width="24" height="18" rx="5" fill="#122c5c" stroke="#54d9f5" stroke-width="2.5"/><circle cx="45" cy="59" r="3" fill="#3ddc97"/><circle cx="55" cy="59" r="3" fill="#ffd66b"/><circle cx="34" cy="34" r="8" fill="#ffd66b" stroke="#fff" stroke-width="2.5"/></svg>';}
+function gloveIcon(color){return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M34 88 V46 Q34 34 44 36 V24 Q44 15 52 17 Q59 19 58 28 V22 Q58 13 66 15 Q73 17 72 27 L74 48 Q84 42 88 50 Q91 58 82 68 L70 82 Q58 92 34 88 Z" fill="'+color+'" stroke="rgba(0,0,0,.25)" stroke-width="3" stroke-linejoin="round"/><rect x="30" y="82" width="42" height="11" rx="5" fill="#122c5c"/></svg>';}
+function pantsIcon(color){return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 14 h44 l6 72 h-24 l-4-48 -4 48 H22 Z" fill="'+color+'" stroke="rgba(0,0,0,.25)" stroke-width="3" stroke-linejoin="round"/><rect x="28" y="14" width="44" height="10" fill="rgba(0,0,0,.22)"/><path d="M50 24 v14" stroke="rgba(255,255,255,.6)" stroke-width="3"/></svg>';}
+function bootsIcon(style,color){return '<svg viewBox="58 272 150 52" aria-hidden="true">'+bootsSVG(style,color)+'</svg>';}
 function applyAvatar(){
   var stage=$('#avatar-stage');if(stage)stage.innerHTML=avatarSVG(true);
   renderBuddy();
-  $$('#suit-options .swatch').forEach(function(b){b.classList.toggle('selected',b.dataset.suit===profile.suit)});
   $$('#badge-options .badge-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.badge===profile.badge)});
   $$('#decor-options .badge-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.decor===profile.decor)});
-  $$('[data-opt]').forEach(function(b){
-    var val=profile[b.dataset.opt];
-    b.classList.toggle('selected',String(val)===b.dataset.val);
+  $$('.obj-opt').forEach(function(b){
+    var ok=b.dataset.apply.split(';').every(function(pair){var kv=pair.split(':');return String(profile[kv[0]])===kv[1]});
+    b.classList.toggle('selected',ok);
   });
 }
-$('#suit-options').innerHTML=SUITS.map(function(s){
-  return '<button class="swatch" data-suit="'+s.color+'" aria-label="Combinaison '+s.name+'"><i style="background:'+s.color+'"></i>'+s.name+'</button>';
+var HELMET_STYLES=[{name:'Bulle',value:'bubble'},{name:'Classique',value:'classic'},{name:'Étoile',value:'star'},{name:'Fusée',value:'rocket'}];
+var HELMET_COLORS=['#f2c14e','#e85d5d','#46a8dc','#9d83dc','#55b98b','#f28bb4'];
+$('#helmet-options').innerHTML=objBtn('helmet:false','Sans casque',noHelmetIcon())+HELMET_STYLES.map(function(st,i){
+  return HELMET_COLORS.map(function(c,j){
+    return objBtn('helmet:true;helmetStyle:'+st.value+';helmetColor:'+c,'Casque '+st.name.toLowerCase()+' '+(j+1),helmetIcon(st.value,c));
+  }).join('');
+}).join('');
+var HAIR_STYLES=[{name:'Mèche',value:'tuft'},{name:'Bouclé',value:'curly'},{name:'Long',value:'long'},{name:'Hérissé',value:'spiky'},{name:'Chignon',value:'bun'}];
+$('#hair-options').innerHTML=HAIR_STYLES.map(function(st,i){
+  var c=HAIR_COLORS[i%HAIR_COLORS.length].color;
+  return objBtn('hairStyle:'+st.value+';hairColor:'+c,st.name,hairIcon(st.value,c));
+}).join('');
+$('#hair-color-options').innerHTML=HAIR_COLORS.map(function(c){
+  return objBtn('hairColor:'+c.color,c.name,hairIcon(profile.hairStyle,c.color));
+}).join('');
+$('#skin-options').innerHTML=SKIN_TONES.map(function(c){return objBtn('skin:'+c.color,c.name,faceIcon(c.color))}).join('');
+$('#suit-options').innerHTML=SUITS.map(function(su){return objBtn('suit:'+su.color,su.name,suitIcon(su.color))}).join('');
+$('#gloves-options').innerHTML=COLOR_CHOICES.map(function(c){return objBtn('gloves:'+c.color,c.name,gloveIcon(c.color))}).join('');
+$('#pants-options').innerHTML=COLOR_CHOICES.map(function(c){return objBtn('pants:'+c.color,c.name,pantsIcon(c.color))}).join('');
+var BOOT_STYLES=[{name:'Classiques',value:'classic'},{name:'Lunaires',value:'moon'},{name:'Fusée',value:'rocket'},{name:'Étoile',value:'star'}];
+var BOOT_COLORS=['#ff9a3d','#e85d5d','#46a8dc','#9d83dc','#55b98b','#f2c14e'];
+$('#boots-options').innerHTML=BOOT_STYLES.map(function(st){
+  return BOOT_COLORS.map(function(c,j){
+    return objBtn('bootStyle:'+st.value+';boots:'+c,st.name+' '+(j+1),bootsIcon(st.value,c));
+  }).join('');
 }).join('');
 $('#badge-options').innerHTML=Object.keys(BADGES).map(function(k){
   return '<button class="badge-opt" data-badge="'+k+'">'+badgeIcon(k)+BADGES[k].name+'</button>';
@@ -1285,39 +1392,21 @@ $('#badge-options').innerHTML=Object.keys(BADGES).map(function(k){
 $('#decor-options').innerHTML=Object.keys(DECORS).map(function(k){
   return '<button class="badge-opt" data-decor="'+k+'">'+decorIcon(k)+DECORS[k].name+'</button>';
 }).join('');
-$$('#suit-options .swatch').forEach(function(b){b.addEventListener('click',function(){
-  profile.suit=b.dataset.suit;save();applyAvatar();playSound('click');
-  $('#avatar-message').textContent='Nouvelle combinaison enregistrée. Elle te va à merveille, Capitaine !';
+$$('.obj-opt').forEach(function(b){b.addEventListener('click',function(){
+  b.dataset.apply.split(';').forEach(function(pair){var kv=pair.split(':');profile[kv[0]]=(kv[0]==='helmet')?(kv[1]==='true'):kv[1]});
+  save();applyAvatar();playSound('click');
+  var m=$('#avatar-message');if(m)m.textContent='Beau choix ! Ton astronaute est enregistré sur cet appareil.';
 })});
 $$('#badge-options .badge-opt').forEach(function(b){b.addEventListener('click',function(){
   profile.badge=b.dataset.badge;save();applyAvatar();playSound('collect');
-  $('#avatar-message').textContent='Badge « '+BADGES[profile.badge].name+' » épinglé sur ta combinaison.';
 })});
 $$('#decor-options .badge-opt').forEach(function(b){b.addEventListener('click',function(){
   profile.decor=b.dataset.decor;save();applyAvatar();playSound('click');
-  $('#avatar-message').textContent='Photo officielle prise devant '+DECORS[profile.decor].name+'. Souris, astronaute !';
 })});
-
-$('#helmet-toggle-options').innerHTML=choiceButtons([{name:'Oui, je mets mon casque',value:'true'},{name:'Non, sans casque',value:'false'}],'helmet');
-$('#helmet-style-options').innerHTML=choiceButtons([{name:'Bulle',value:'bubble'},{name:'Classique',value:'classic'},{name:'Étoile',value:'star'},{name:'Fusée',value:'rocket'}],'helmetStyle');
-$('#helmet-color-options').innerHTML=swatchButtons(COLOR_CHOICES,'helmetColor','Casque');
-$('#hair-style-options').innerHTML=choiceButtons([{name:'Mèche',value:'tuft'},{name:'Bouclé',value:'curly'},{name:'Long',value:'long'},{name:'Hérissé',value:'spiky'},{name:'Chignon',value:'bun'}],'hairStyle');
-$('#hair-color-options').innerHTML=swatchButtons(HAIR_COLORS,'hairColor','Cheveux');
-$('#skin-options').innerHTML=swatchButtons(SKIN_TONES,'skin','Peau');
-$('#gloves-options').innerHTML=swatchButtons(COLOR_CHOICES,'gloves','Gants');
-$('#pants-options').innerHTML=swatchButtons(COLOR_CHOICES,'pants','Pantalon');
-$('#boot-style-options').innerHTML=choiceButtons([{name:'Classiques',value:'classic'},{name:'Lunaires',value:'moon'},{name:'Fusée',value:'rocket'},{name:'Étoile',value:'star'}],'bootStyle');
-$('#boots-options').innerHTML=swatchButtons(COLOR_CHOICES,'boots','Bottes');
-$$('[data-opt]').forEach(function(b){b.addEventListener('click',function(){
-  var key=b.dataset.opt;
-  profile[key]=(key==='helmet')?(b.dataset.val==='true'):b.dataset.val;
-  save();applyAvatar();playSound('click');
-  var messages={helmet:profile.helmet?'Casque mis ! Prêt à respirer dans l\u2019espace.':'Casque enlevé ! On voit tes beaux cheveux.',
-    helmetStyle:'Nouvelle forme de casque enregistrée.',helmetColor:'Nouvelle couleur de casque enregistrée.',
-    hairStyle:'Nouvelle coiffure enregistrée.',hairColor:'Nouvelle couleur de cheveux enregistrée.',
-    skin:'Ton astronaute te ressemble de plus en plus !',gloves:'Nouveaux gants enregistrés.',
-    pants:'Nouveau pantalon enregistré.',bootStyle:'Nouvelles bottes enregistrées.',boots:'Nouvelle couleur de bottes enregistrée.'};
-  $('#avatar-message').textContent=messages[key]||'Style enregistré.';
+$$('.dress-tab').forEach(function(t){t.addEventListener('click',function(){
+  $$('.dress-tab').forEach(function(x){x.classList.toggle('active',x===t)});
+  $$('.tab-panel').forEach(function(p){p.classList.toggle('active',p.dataset.panel===t.dataset.tab)});
+  playSound('click');
 })});
 applyAvatar();
 
