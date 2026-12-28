@@ -404,6 +404,18 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
  #aj-academy .wiz-step-count{font-size:12.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin-top:1px}
  #aj-academy .wiz-track{height:5px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:4px;overflow:hidden}
  #aj-academy .wiz-fill{height:100%;width:11%;border-radius:99px;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .3s ease}
+ /* Étapes en évidence : finies cochées, actuelle allumée, suivantes verrouillées */
+ #aj-academy .wiz-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:8px}
+ #aj-academy .wiz-chip{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:99px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#cfe2f5;font:inherit;font-size:11.5px;font-weight:900;line-height:1;cursor:pointer}
+ #aj-academy .wiz-chip svg{width:11px;height:11px;flex:none}
+ #aj-academy .wiz-chip.done{border-color:rgba(93,230,160,.75);background:rgba(93,230,160,.16);color:#b9ffd9}
+ #aj-academy .wiz-chip.current{border-color:var(--gold);background:linear-gradient(90deg,var(--orange),var(--gold));color:#231300;box-shadow:0 0 0 3px rgba(255,214,107,.35),0 4px 14px rgba(255,159,67,.45);transform:scale(1.07)}
+ #aj-academy .wiz-chip.locked{opacity:.48;filter:grayscale(.7);cursor:not-allowed}
+ /* Après le nom : avatar AU COMPLET, bien visible mais pas trop grand */
+ #aj-academy.wiz-mid .preview-panel{height:164px;min-height:164px;max-height:164px;padding:8px 12px}
+ #aj-academy.wiz-mid .preview-panel .avatar-wrap{flex:0 0 118px;width:118px;max-width:118px;height:145px;border-radius:18px;overflow:visible}
+ #aj-academy.wiz-mid .preview-panel .avatar-wrap svg{width:118px;height:auto}
+ #aj-academy.wiz-mid .avatar-name{font-size:16px;white-space:normal}
  #aj-academy .dress-grid{gap:10px}
  /* Petite barre notification en haut : avatar 52px, barre 68px, ne cache rien */
  #aj-academy .preview-panel{display:flex;align-items:center;gap:10px;top:6px;height:68px;min-height:68px;max-height:68px;padding:6px 10px;border-radius:16px;overflow:hidden}
@@ -739,6 +751,7 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
       <div class="wiz-step-label" id="wiz-step-label">Étape 1 : Ton nom</div>
       <div class="wiz-step-count" id="wiz-step-count">Étape 1/9</div>
       <div class="wiz-track"><div class="wiz-fill" id="wiz-fill"></div></div>
+      <div class="wiz-steps" id="wiz-steps" aria-label="Étapes de création"></div>
     </div>
     <div class="dress-grid">
       <div class="panel preview-panel" style="margin-top:0">
@@ -1220,16 +1233,26 @@ if(startCreateBtn)startCreateBtn.addEventListener('click',function(){playSound('
 
 /* --- Parcours de création étape par étape, téléphone seulement --- */
 var WIZ_STEPS=[
- {key:'nom',label:'Ton nom'},
- {key:'casque',label:'Choisis ton casque'},
- {key:'cheveux',label:'Choisis ta coiffure'},
- {key:'combinaison',label:'Choisis ta combinaison'},
- {key:'gants',label:'Choisis tes gants'},
- {key:'pantalon',label:'Choisis ton pantalon'},
- {key:'bottes',label:'Choisis tes bottes'},
- {key:'decor',label:'Choisis ton décor'},
- {key:'recap',label:'Ton astronaute est prêt !'}
+ {key:'nom',label:'Ton nom',short:'Nom'},
+ {key:'casque',label:'Choisis ton casque',short:'Casque'},
+ {key:'cheveux',label:'Choisis ta coiffure',short:'Cheveux'},
+ {key:'combinaison',label:'Choisis ta combinaison',short:'Combinaison'},
+ {key:'gants',label:'Choisis tes gants',short:'Gants'},
+ {key:'pantalon',label:'Choisis ton pantalon',short:'Pantalon'},
+ {key:'bottes',label:'Choisis tes bottes',short:'Bottes'},
+ {key:'decor',label:'Choisis ton décor',short:'Décor'},
+ {key:'recap',label:'Ton astronaute est prêt !',short:'Prêt !'}
 ];
+var WIZ_LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2.5" fill="currentColor"/></svg>';
+function renderWizSteps(){
+  var box=$('#wiz-steps');if(!box)return;
+  box.innerHTML=WIZ_STEPS.map(function(s,i){
+    var n=i+1,cls=n<wizStep?'done':(n===wizStep?'current':'locked');
+    var ic=n<wizStep?'<span aria-hidden="true">\u2713</span>':(n===wizStep?'':WIZ_LOCK);
+    var etat=n<wizStep?'terminée':(n===wizStep?'étape actuelle':'verrouillée');
+    return '<button type="button" class="wiz-chip '+cls+'" data-wiz-step="'+n+'" aria-label="Étape '+n+' '+s.short+', '+etat+'"'+(n>wizStep?' aria-disabled="true"':'')+'>'+ic+'<span>'+s.short+'</span></button>';
+  }).join('');
+}
 var wizStep=1;
 function wizMobile(){try{return window.matchMedia('(max-width:760px)').matches}catch(e){return innerWidth<=760}}
 function applyWizard(){
@@ -1237,7 +1260,10 @@ function applyWizard(){
   root.classList.toggle('wiz-first',mobile&&wizStep===1);
   root.classList.toggle('wiz-mid',mobile&&wizStep>1&&wizStep<9);
   root.classList.toggle('wiz-last',mobile&&wizStep===9);
+  var createBtn=$('#create-astronaut');
+  if(createBtn)createBtn.textContent=(mobile&&wizStep===9)?'Créer mon astronaute et commencer':'Créer mon astronaute et débloquer les missions';
   if(!mobile)return;
+  renderWizSteps();
   var st=WIZ_STEPS[wizStep-1];
   var lab=$('#wiz-step-label');if(lab)lab.textContent='Étape '+wizStep+' : '+st.label;
   var cnt=$('#wiz-step-count');if(cnt)cnt.textContent='Étape '+wizStep+'/9';
@@ -1248,7 +1274,7 @@ function applyWizard(){
   }
   var back=$('#wiz-back'),next=$('#wiz-next');
   if(back)back.disabled=(wizStep===1);
-  if(next){next.style.display=(wizStep===9)?'none':'';next.textContent=(wizStep===1)?'Soumettre':'Suivant';}
+  if(next){next.style.display=(wizStep===9)?'none':'';next.textContent=(wizStep===1)?'Créer maintenant mon astronaute':'Suivant : '+WIZ_STEPS[wizStep].short;}
 }
 function wizGo(n){
   wizStep=Math.max(1,Math.min(9,n));applyWizard();playSound('click');
@@ -1262,6 +1288,12 @@ if(wizNextBtn)wizNextBtn.addEventListener('click',function(){
     profile.name=n;save();refreshProfile();
   }
   wizGo(wizStep+1);
+});
+var wizStepsBox=$('#wiz-steps');
+if(wizStepsBox)wizStepsBox.addEventListener('click',function(e){
+  var chip=e.target.closest?e.target.closest('[data-wiz-step]'):null;if(!chip)return;
+  var n=parseInt(chip.getAttribute('data-wiz-step'),10);
+  if(n>=1&&n<=wizStep)wizGo(n); /* suivantes verrouillées : on les débloque une par une */
 });
 var wizBackBtn=$('#wiz-back');
 if(wizBackBtn)wizBackBtn.addEventListener('click',function(){if(wizStep>1)wizGo(wizStep-1)});
