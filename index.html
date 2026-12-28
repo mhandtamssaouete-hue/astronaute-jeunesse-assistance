@@ -125,7 +125,7 @@ textarea{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line)
     <div data-tab="jeux" class="hidden">
       <h2>Espace jeux et quiz</h2>
       <p class="muted">Crée ton astronaute, accomplis tes missions et réponds aux quiz, directement dans ton portail.</p>
-      <iframe class="game-frame" src="jeu-aj.html" title="Espace jeux et quiz Astronaute Jeunesse" loading="lazy" allow="fullscreen"></iframe>
+      <div id="aj-game-slot" class="game-frame" style="height:auto;min-height:500px;overflow:hidden"></div>
     </div>
 
     <div data-tab="compte" class="hidden">
@@ -219,9 +219,28 @@ function showApp(acc){
   renderSurvey(acc);
   go("accueil");
 }
+
+function loadAJGame(slot){
+  if(!slot || slot.dataset.loaded) return;
+  slot.dataset.loaded = "1";
+  slot.innerHTML = '<p style="padding:28px;text-align:center;font-weight:800">Chargement du jeu…</p>';
+  fetch("https://raw.githubusercontent.com/mhandtamssaouete-hue/astronaute-jeunesse-assistance/main/jeu-aj.html?v=" + Date.now(), {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function(html){
+      slot.innerHTML = html;
+      slot.querySelectorAll("script").forEach(function(old){
+        var sc = document.createElement("script");
+        if(old.src) sc.src = old.src; else sc.textContent = old.textContent;
+        old.replaceWith(sc);
+      });
+    })
+    .catch(function(){ slot.dataset.loaded=""; slot.innerHTML = '<p style="padding:28px;text-align:center;font-weight:800">Le jeu n\'a pas pu charger. Vérifiez votre connexion puis rouvrez l\'onglet Jeux.</p>'; });
+}
+
 function go(tab){
   document.querySelectorAll("[data-tab]").forEach(function(el){el.classList.toggle("hidden",el.getAttribute("data-tab")!==tab)});
   document.querySelectorAll("[data-go]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-go")===tab)});
+  if(tab==="jeux") loadAJGame($("aj-game-slot"));
   window.scrollTo(0,0);
 }
 document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"))})});
