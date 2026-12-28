@@ -381,6 +381,8 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
 #aj-academy .next-step-btn{display:none;width:100%;max-width:560px;margin:12px auto 0;padding:15px 18px;font-size:clamp(16px,2.5vw,19px);border-radius:18px}
 #aj-academy.is-created .next-step-btn{display:block}
 #aj-academy.is-created .start-btn{display:none}
+#aj-academy .edit-astronaut-btn{display:none;width:100%;max-width:560px;margin:10px auto 0;padding:14px 18px;font-size:clamp(16px,2.5vw,18px);border-radius:18px;border:2px solid var(--gold);background:rgba(255,214,107,.14);color:#fff}
+#aj-academy.is-created .edit-astronaut-btn{display:block}
 #aj-academy .page-next{display:block;width:100%;max-width:560px;margin:18px auto 4px;padding:14px 18px;font-size:17px;border-radius:16px}
 @media(max-width:760px){
  #aj-academy .brand img{width:44px;height:44px}
@@ -531,6 +533,7 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
       <p id="intro-text">Crée ton astronaute pour débloquer tes missions.</p>
       <button type="button" class="btn primary big start-btn" id="start-create">Créer mon astronaute pour débloquer mes missions</button>
       <button type="button" class="btn primary big next-step-btn" id="next-step" data-go="missions">Étape suivante : Missions</button>
+      <button type="button" class="btn big edit-astronaut-btn" id="edit-astronaut">Modifier mon astronaute</button>
       <p class="steps-label" id="steps-label">Ensuite, dans l'ordre :</p>
       <div class="lock-cards" aria-label="Étapes à débloquer">
         <button type="button" class="lock-card" data-go="missions"><span class="lc-step">Étape 1</span><span class="lc-ic"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2.5" fill="currentColor"/><circle cx="12" cy="14.6" r="1.9" fill="#0d2147"/><path d="M12 15.8v2" stroke="#0d2147" stroke-width="1.8" stroke-linecap="round"/></svg></span></span><span class="lc-name">Missions</span><span class="lc-status">Verrouillé</span></button>
@@ -1202,7 +1205,7 @@ function updateLock(){
 }
 function goPage(name){
   if(name!=='dress')root.classList.remove('editing');
-  if(name==='dress'){if(typeof wizMobile==='function'&&wizMobile())root.classList.add('editing');name='home';setTimeout(function(){var c=$('#creation');if(c)c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})},60);}
+  if(name==='dress'){root.classList.add('editing');wizStep=1;if(typeof applyWizard==='function')applyWizard();name='home';setTimeout(function(){var c=$('#creation');if(c)c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})},60);}
   if(!astronautCreated()&&LOCKED_PAGES.indexOf(name)>=0){
     name='home';updateLock();setTimeout(function(){var c=$('#creation');if(c)c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})},60);
     var msg=$('#avatar-message');if(msg)msg.textContent='Crée d\u2019abord ton astronaute pour débloquer les missions, les planètes et le quiz.';
@@ -1228,8 +1231,11 @@ if(createAstronautBtn)createAstronautBtn.addEventListener('click',function(){
 });
 var dressNickname=$('#nickname-dress');
 if(dressNickname)dressNickname.addEventListener('keydown',function(e){if(e.key!=='Enter')return;if(typeof wizMobile==='function'&&wizMobile()){var wn=$('#wiz-next');if(wn)wn.click()}else if(createAstronautBtn)createAstronautBtn.click()});
+function openCreation(){playSound('click');root.classList.add('editing');wizStep=1;applyWizard();var inp=$('#nickname-dress');if(inp&&profile.name)inp.value=profile.name;var c=$('#creation');if(c)c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});if(inp&&!inp.value.trim())setTimeout(function(){inp.focus({preventScroll:true})},450)}
 var startCreateBtn=$('#start-create');
-if(startCreateBtn)startCreateBtn.addEventListener('click',function(){playSound('click');wizStep=1;applyWizard();var c=$('#creation');if(c)c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});var inp=$('#nickname-dress');if(inp&&!inp.value.trim())setTimeout(function(){inp.focus({preventScroll:true})},450)});
+if(startCreateBtn)startCreateBtn.addEventListener('click',openCreation);
+var editAstronautBtn=$('#edit-astronaut');
+if(editAstronautBtn)editAstronautBtn.addEventListener('click',openCreation);
 
 /* --- Parcours de création étape par étape, téléphone seulement --- */
 var WIZ_STEPS=[
