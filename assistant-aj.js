@@ -311,7 +311,7 @@
   function init() {
     if (document.getElementById("ajx-root")) return;
     var style = document.createElement("style");
-    style.textContent = "\n.ajx-btn{position:fixed;right:18px;bottom:18px;z-index:99998;display:flex;align-items:center;gap:9px;background:#ff8a1e;color:#231100;border:none;border-radius:999px;padding:8px 20px 8px 8px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.45)}\n.ajx-btn img{width:38px;height:38px;border-radius:50%;display:block}\n.ajx-btn:hover{background:#ffa03d}\n.ajx-win{position:fixed;right:18px;bottom:88px;z-index:99999;width:min(384px,calc(100vw - 24px));height:min(580px,calc(100dvh - 112px));display:none;flex-direction:column;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#0d2a5c,#071a3d);border:1px solid rgba(120,180,255,.4);box-shadow:0 24px 60px rgba(0,0,0,.55);color:#f4f8ff;font-family:inherit}\n.ajx-win.ajx-open{display:flex}\n.ajx-win.ajx-large{left:12px;right:12px;top:12px;bottom:12px;width:auto;height:auto}\n@media (min-width:700px){.ajx-win.ajx-large{left:50%;right:auto;transform:translateX(-50%);width:min(880px,94vw);top:4dvh;bottom:4dvh;height:auto}}\n.ajx-head{display:flex;align-items:center;gap:11px;padding:13px 15px;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(120,180,255,.25)}\n.ajx-head img{width:46px;height:46px;border-radius:50%;display:block}\n.ajx-title{font-weight:800;font-size:16px;line-height:1.2}\n.ajx-sub{font-size:12.5px;color:#a9c3e8;line-height:1.3}\n.ajx-close{margin-left:auto;background:rgba(255,255,255,.1);color:#f4f8ff;border:none;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}\n.ajx-expand{margin-left:auto;background:rgba(255,255,255,.1);color:#f4f8ff;border:none;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}\n.ajx-expand + .ajx-close{margin-left:8px}\n.ajx-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}\n.ajx-bubble{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-line;word-wrap:break-word}\n.ajx-bot{align-self:flex-start;background:rgba(255,255,255,.1);border-bottom-left-radius:4px}\n.ajx-user{align-self:flex-end;background:#ff8a1e;color:#231100;font-weight:700;border-bottom-right-radius:4px}\n.ajx-bubble a{color:#7ee2ff;font-weight:700;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}\n.ajx-user a{color:#231100}\n.ajx-typing{align-self:flex-start;background:rgba(255,255,255,.1);border-radius:16px;border-bottom-left-radius:4px;padding:12px 15px;display:flex;gap:5px}\n.ajx-typing span{width:7px;height:7px;border-radius:50%;background:#a9c3e8;animation:ajxblink 1s infinite}\n.ajx-typing span:nth-child(2){animation-delay:.18s}\n.ajx-typing span:nth-child(3){animation-delay:.36s}\n@keyframes ajxblink{0%,100%{opacity:.25}50%{opacity:1}}\n.ajx-chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 12px 8px}\n.ajx-chip{background:transparent;border:1px solid rgba(79,216,255,.55);color:#bfe9ff;border-radius:999px;padding:7px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}\n.ajx-chip:hover{background:rgba(79,216,255,.15)}\n.ajx-form{display:flex;gap:8px;padding:11px 12px;border-top:1px solid rgba(120,180,255,.25);background:rgba(0,0,0,.18)}\n.ajx-input{flex:1;min-width:0;border:none;outline:none;border-radius:999px;padding:11px 15px;font-family:inherit;font-size:16px;color:#10203f;background:#fff}\n.ajx-send{flex:none;width:46px;height:46px;border:none;border-radius:50%;background:#ff8a1e;color:#231100;font-size:19px;font-weight:800;cursor:pointer}\n@media (max-width:520px){.ajx-win{right:12px;left:12px;width:auto;bottom:84px}.ajx-btn{right:12px;bottom:12px}}\n@media (prefers-reduced-motion:reduce){.ajx-typing span{animation:none}}\n";
+    style.textContent = "\n.ajx-btn{position:fixed;right:18px;bottom:18px;z-index:99998;display:flex;align-items:center;gap:9px;background:#ff8a1e;color:#231100;border:none;border-radius:999px;padding:8px 20px 8px 8px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.45)}\n.ajx-btn img{width:38px;height:38px;border-radius:50%;display:block}\n.ajx-btn:hover{background:#ffa03d}\n.ajx-win{position:fixed;right:18px;bottom:88px;z-index:99999;width:min(384px,calc(100vw - 24px));height:min(580px,calc(100dvh - 112px));display:none;flex-direction:column;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#0d2a5c,#071a3d);border:1px solid rgba(120,180,255,.4);box-shadow:0 24px 60px rgba(0,0,0,.55);color:#f4f8ff;font-family:inherit}\n.ajx-win.ajx-open{display:flex}\n.ajx-win.ajx-large{left:12px;right:12px;top:12px;bottom:12px;width:auto;height:auto}\n@media (min-width:700px){.ajx-win.ajx-large{left:50%;right:auto;transform:translateX(-50%);width:min(880px,94vw);top:4dvh;bottom:4dvh;height:auto}}\n.ajx-head{display:flex;align-items:center;gap:11px;padding:13px 15px;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(120,180,255,.25)}\n.ajx-head img{width:46px;height:46px;border-radius:50%;display:block}\n.ajx-title{font-weight:800;font-size:16px;line-height:1.2}\n.ajx-sub{font-size:12.5px;color:#a9c3e8;line-height:1.3}\n.ajx-close{margin-left:auto;background:rgba(255,255,255,.1);color:#f4f8ff;border:none;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}\n.ajx-expand{margin-left:auto;background:rgba(255,255,255,.1);color:#f4f8ff;border:none;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}\n.ajx-expand + .ajx-close{margin-left:8px}\n.ajx-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}\n.ajx-bubble{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-line;word-wrap:break-word}\n.ajx-bot{align-self:flex-start;background:rgba(255,255,255,.1);border-bottom-left-radius:4px}\n.ajx-user{align-self:flex-end;background:#ff8a1e;color:#231100;font-weight:700;border-bottom-right-radius:4px}\n.ajx-bubble a{color:#7ee2ff;font-weight:700;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}\n.ajx-user a{color:#231100}\n.ajx-typing{align-self:flex-start;background:rgba(255,255,255,.1);border-radius:16px;border-bottom-left-radius:4px;padding:12px 15px;display:flex;gap:5px}\n.ajx-typing span{width:7px;height:7px;border-radius:50%;background:#a9c3e8;animation:ajxblink 1s infinite}\n.ajx-typing span:nth-child(2){animation-delay:.18s}\n.ajx-typing span:nth-child(3){animation-delay:.36s}\n@keyframes ajxblink{0%,100%{opacity:.25}50%{opacity:1}}\n.ajx-chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 12px 8px}\n.ajx-chip{background:transparent;border:1px solid rgba(79,216,255,.55);color:#bfe9ff;border-radius:999px;padding:7px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}\n.ajx-chip:hover{background:rgba(79,216,255,.15)}\n.ajx-form{display:flex;gap:8px;padding:11px 12px;border-top:1px solid rgba(120,180,255,.25);background:rgba(0,0,0,.18)}\n.ajx-input{flex:1;min-width:0;border:none;outline:none;border-radius:999px;padding:11px 15px;font-family:inherit;font-size:16px;color:#10203f;background:#fff}\n.ajx-send{flex:none;width:46px;height:46px;border:none;border-radius:50%;background:#ff8a1e;color:#231100;font-size:19px;font-weight:800;cursor:pointer}\n.ajx-mic{flex:none;width:46px;height:46px;border:1px solid rgba(120,180,255,.55);border-radius:50%;background:rgba(255,255,255,.12);color:#bfe9ff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}\n.ajx-mic svg{width:22px;height:22px;display:block}\n.ajx-mic:hover{background:rgba(79,216,255,.2)}\n.ajx-mic.ajx-listening{background:#e5484d;border-color:#ff8a8e;color:#fff;animation:ajxmicpulse 1.1s ease-in-out infinite}\n@keyframes ajxmicpulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}50%{box-shadow:0 0 0 9px rgba(229,72,77,0)}}\n.ajx-mic-status{display:none;padding:7px 14px 0;font-size:13px;font-weight:700;color:#ff9d9f}\n.ajx-mic-status.ajx-show{display:block}\n@media (max-width:520px){.ajx-win{right:12px;left:12px;width:auto;bottom:84px}.ajx-btn{right:12px;bottom:12px}}\n@media (prefers-reduced-motion:reduce){.ajx-typing span{animation:none}.ajx-mic.ajx-listening{animation:none}}\n";
     document.head.appendChild(style);
     var root = el("div"); root.id = "ajx-root";
     var win = el("div", "ajx-win");
@@ -339,11 +339,19 @@
     input.placeholder = "Écris ta question…";
     input.setAttribute("aria-label", "Écris ta question");
     input.maxLength = 300;
+    var micBtn = el("button", "ajx-mic");
+    micBtn.type = "button";
+    micBtn.setAttribute("aria-label", "Poser ta question avec le microphone");
+    micBtn.setAttribute("aria-pressed", "false");
+    micBtn.title = "Microphone";
+    micBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 19v3"></path></svg>';
     var sendBtn = el("button", "ajx-send", "\u27a4");
     sendBtn.type = "submit";
     sendBtn.setAttribute("aria-label", "Envoyer la question");
-    form.appendChild(input); form.appendChild(sendBtn);
-    win.appendChild(head); win.appendChild(msgs); win.appendChild(chips); win.appendChild(form);
+    form.appendChild(input); form.appendChild(micBtn); form.appendChild(sendBtn);
+    var micStatus = el("div", "ajx-mic-status", "Je t'écoute…");
+    micStatus.setAttribute("aria-live", "polite");
+    win.appendChild(head); win.appendChild(msgs); win.appendChild(chips); win.appendChild(micStatus); win.appendChild(form);
     var btn = el("button", "ajx-btn");
     btn.type = "button";
     btn.setAttribute("aria-label", "Pose ta question à l'assistant Astronaute Jeunesse");
@@ -391,6 +399,63 @@
       chip.addEventListener("click", function () { ask(question); });
       chips.appendChild(chip);
     });
+    // Microphone : reconnaissance vocale du navigateur, aucun enregistrement chez nous.
+    var MIC_UNAVAILABLE = "Le microphone n'est pas disponible sur cet appareil, écris ta question.";
+    var recognition = null;
+    var listening = false;
+    var manualStop = false;
+    var finalTranscript = "";
+    function setListening(on) {
+      listening = on;
+      micBtn.classList.toggle("ajx-listening", on);
+      micBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      micBtn.setAttribute("aria-label", on ? "Arrêter le microphone" : "Poser ta question avec le microphone");
+      micStatus.classList.toggle("ajx-show", on);
+      input.placeholder = on ? "Je t'écoute…" : "Écris ta question…";
+    }
+    function stopListening() {
+      manualStop = true;
+      if (recognition && listening) { try { recognition.stop(); } catch (e) {} }
+      setListening(false);
+    }
+    micBtn.addEventListener("click", function () {
+      if (listening) { stopListening(); return; }
+      var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) { addBubble(MIC_UNAVAILABLE, "ajx-bot"); return; }
+      manualStop = false;
+      finalTranscript = "";
+      recognition = new SpeechRecognition();
+      recognition.lang = "fr-CA";
+      recognition.interimResults = true;
+      recognition.continuous = false;
+      recognition.maxAlternatives = 1;
+      recognition.onstart = function () { setListening(true); };
+      recognition.onresult = function (event) {
+        var interim = "";
+        for (var i = event.resultIndex; i < event.results.length; i++) {
+          var transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalTranscript += transcript;
+          else interim += transcript;
+        }
+        input.value = (finalTranscript + interim).trim().slice(0, 300);
+      };
+      recognition.onerror = function (event) {
+        setListening(false);
+        if (event.error === "not-allowed" || event.error === "service-not-allowed" || event.error === "audio-capture") {
+          addBubble(MIC_UNAVAILABLE, "ajx-bot");
+        }
+      };
+      recognition.onend = function () {
+        var wasListening = listening;
+        setListening(false);
+        var question = finalTranscript.trim();
+        if (wasListening && !manualStop && question) {
+          input.value = "";
+          ask(question);
+        }
+      };
+      try { recognition.start(); } catch (e) { setListening(false); addBubble(MIC_UNAVAILABLE, "ajx-bot"); }
+    });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       ask(input.value);
@@ -414,7 +479,7 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && win.classList.contains("ajx-large")) setExpanded(false);
     });
-    closeBtn.addEventListener("click", function () { win.classList.remove("ajx-open"); setExpanded(false); });
+    closeBtn.addEventListener("click", function () { stopListening(); win.classList.remove("ajx-open"); setExpanded(false); });
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
