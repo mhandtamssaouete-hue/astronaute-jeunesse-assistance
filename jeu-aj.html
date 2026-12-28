@@ -175,6 +175,17 @@
 #aj-academy .constellation .cstar.lit circle.core{fill:#ffe28a}
 #aj-academy .constellation .cstar.next circle.halo{stroke:var(--gold);stroke-width:2;fill:none;animation:aj-pulse 1.2s ease-in-out infinite}
 @keyframes aj-pulse{50%{opacity:.25}}
+#aj-academy .quiz-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+#aj-academy .quiz-level{position:relative;text-align:left;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,rgba(23,54,95,.9),rgba(13,33,71,.95));color:var(--white);font-family:inherit;transition:transform .13s,border-color .13s}
+#aj-academy .quiz-level:not(:disabled):hover{transform:translateY(-3px);border-color:rgba(140,234,255,.65)}
+#aj-academy .quiz-level:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.7)}
+#aj-academy .quiz-level .lv-name{display:block;font-family:"Baloo 2",sans-serif;font-size:21px;font-weight:800}
+#aj-academy .quiz-level .lv-desc{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:4px}
+#aj-academy .quiz-level .lv-status{display:block;margin-top:10px;font-weight:900;font-size:13px;color:var(--cyan2)}
+#aj-academy .quiz-level.done{border-color:rgba(61,220,151,.65)}
+#aj-academy .quiz-level.done .lv-status{color:#8ff5c8}
+#aj-academy .quiz-level .lv-lock{position:absolute;top:12px;right:12px;width:24px;height:24px;color:var(--gold)}
+#aj-academy .quiz-level .lv-lock svg{width:100%;height:100%}
 #aj-academy .quiz-progress{display:flex;align-items:center;gap:13px;margin:16px 0 4px}
 #aj-academy .quiz-dots{display:flex;gap:6px;flex-wrap:wrap}
 #aj-academy .quiz-dots i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid var(--line)}
@@ -636,7 +647,7 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
     <div class="stats hide-before" aria-label="Le jeu en chiffres">
       <div class="stat"><div class="num">8</div><div class="cap">missions spatiales</div></div>
       <div class="stat"><div class="num">8</div><div class="cap">planètes à découvrir</div></div>
-      <div class="stat"><div class="num">10</div><div class="cap">questions de quiz</div></div>
+      <div class="stat"><div class="num">50</div><div class="cap">questions de quiz en 5 niveaux</div></div>
       <div class="stat"><div class="num">4</div><div class="cap">grades à conquérir</div></div>
     </div>
 
@@ -649,7 +660,7 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
       <article class="tile">
         <div class="icon-disc orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="#fff"></path></svg></div>
         <h3>Gagne des étoiles</h3>
-        <p>Chaque mission réussie rapporte 3 étoiles. Le grand quiz peut t'en offrir jusqu'à 5 de plus si tu connais bien l'espace.</p>
+        <p>Chaque mission réussie rapporte 3 étoiles. Le quiz en 5 niveaux peut t'en offrir encore plus si tu connais bien l'espace.</p>
       </article>
       <article class="tile">
         <div class="icon-disc violet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="#fff" stroke-width="1.8"></circle><path d="M6.8 9.6c1.4-1.7 3.2-2.5 5.2-2.5s3.8.8 5.2 2.5c.4 3.4-1.8 6-5.2 6s-5.6-2.6-5.2-6z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"></path></svg></div>
@@ -772,19 +783,24 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
   <!-- ================= QUIZ ================= -->
   <section class="page" id="page-quiz">
     <h1 class="section-title">Le grand quiz spatial</h1>
-    <p class="section-sub">Dix questions pour prouver que tu connais l'espace comme un vrai astronaute. Chaque réponse t'explique le pourquoi du comment — et un beau score rapporte des étoiles bonus.</p>
+    <p class="section-sub">Cinq niveaux, dix questions par niveau. Termine le Niveau 1 pour débloquer le Niveau 2, puis avance jusqu'au Niveau 5. Chaque réponse t'explique le pourquoi du comment.</p>
     <div class="panel">
-      <div class="quiz-progress">
-        <span class="pill" id="quiz-count">Question 1 / 10</span>
-        <div class="quiz-dots" id="quiz-dots" aria-hidden="true"></div>
-        <span class="pill stars">Score : <span id="quiz-score">0</span></span>
-      </div>
-      <h2 id="question"></h2>
-      <div id="answers"></div>
-      <div id="quiz-feedback" class="feedback hidden" aria-live="polite"></div>
-      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn primary hidden" id="next-question">Question suivante</button>
-        <button class="btn hidden" id="restart-quiz">Refaire le quiz</button>
+      <div id="quiz-levels" class="quiz-levels" aria-label="Choisir un niveau de quiz"></div>
+      <div id="quiz-play" class="hidden">
+        <div class="quiz-progress">
+          <span class="pill" id="quiz-count">Niveau 1 — Question 1/10</span>
+          <div class="quiz-dots" id="quiz-dots" aria-hidden="true"></div>
+          <span class="pill stars">Score : <span id="quiz-score">0</span></span>
+        </div>
+        <h2 id="question"></h2>
+        <div id="answers"></div>
+        <div id="quiz-feedback" class="feedback hidden" aria-live="polite"></div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn primary hidden" id="next-question">Question suivante</button>
+          <button class="btn primary hidden" id="next-level">Niveau suivant</button>
+          <button class="btn hidden" id="restart-quiz">Refaire ce niveau</button>
+          <button class="btn hidden" id="quiz-back-levels">Choisir un niveau</button>
+        </div>
       </div>
     </div>
   </section>
@@ -920,10 +936,55 @@ if(sky)requestAnimationFrame(drawSky);
 
 /* ================= Profil et sauvegarde locale ================= */
 var KEY='astronaute_jeunesse_player_v2';
-var profile={name:'',created:false,stars:0,completed:[],quizBest:0,sound:true,suit:'#edf6ff',badge:'star',decor:'earth',gloves:'#ffd66b',pants:'#3156a7',boots:'#ff9a3d',bootStyle:'classic',helmet:true,helmetStyle:'bubble',helmetColor:'#f2c14e',hairStyle:'tuft',hairColor:'#5b3a24',skin:'#f2b98a'};
+var profile={name:'',created:false,stars:0,completed:[],quizBest:0,quizDone:[],quizBestLevels:[],sound:true,suit:'#edf6ff',badge:'star',decor:'earth',gloves:'#ffd66b',pants:'#3156a7',boots:'#ff9a3d',bootStyle:'classic',helmet:true,helmetStyle:'bubble',helmetColor:'#f2c14e',hairStyle:'tuft',hairColor:'#5b3a24',skin:'#f2b98a'};
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)profile[k]=saved[k];}catch(e){}
 if(profile.name&&profile.created===undefined)profile.created=true;if(profile.name&&!profile.created&&saved&&saved.created===undefined)profile.created=true;
+if(!Array.isArray(profile.quizDone))profile.quizDone=[];
+if(!Array.isArray(profile.quizBestLevels))profile.quizBestLevels=[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(profile))}catch(e){}}
+/* ================= Statistiques anonymes (compteurs seulement) =================
+   Aucun nom, aucun identifiant, aucune donnée personnelle : seulement des
+   compteurs d'événements et des durées en secondes. Échec silencieux. */
+var STATS_URL='https://kiqzwrrxrmvtyduqnmdu.supabase.co/rest/v1/game_events';
+var STATS_KEY='sb_publishable_t6SIkRJrzWiKime7LTAAjQ_btsUmfXx';
+function sendStats(events){
+  try{
+    if(!events||!events.length||typeof fetch!=='function')return;
+    fetch(STATS_URL,{method:'POST',keepalive:true,
+      headers:{'apikey':STATS_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify(events)}).catch(function(){});
+  }catch(e){}
+}
+function gameStat(event,seconds){
+  var row={event:event};
+  if(typeof seconds==='number')row.seconds=Math.max(0,Math.min(86400,Math.round(seconds)));
+  sendStats([row]);
+}
+var statSection='creation',statSectionStart=Date.now(),statSessionStart=Date.now();
+var SECTION_EVENTS={home:'section_creation',creation:'section_creation',missions:'section_missions',planets:'section_planets',quiz:'section_quiz'};
+function flushStatTime(){
+  var now=Date.now(),events=[];
+  var sec=Math.round((now-statSectionStart)/1000);
+  if(statSection&&sec>=1)events.push({event:'section_'+statSection,seconds:Math.min(86400,sec)});
+  var ses=Math.round((now-statSessionStart)/1000);
+  if(ses>=1)events.push({event:'session_time',seconds:Math.min(86400,ses)});
+  statSectionStart=now;statSessionStart=now;
+  if(events.length)sendStats(events);
+}
+function trackSection(page){
+  var next=SECTION_EVENTS[page]||null;
+  var nextName=next?next.replace('section_',''):null;
+  if(nextName===statSection)return;
+  var now=Date.now(),sec=Math.round((now-statSectionStart)/1000);
+  if(statSection&&sec>=1)gameStat('section_'+statSection,sec);
+  statSection=nextName;statSectionStart=now;
+}
+try{
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushStatTime();});
+  window.addEventListener('pagehide',flushStatTime);
+}catch(e){}
+gameStat('game_open');
+
 
 var GRADES=[
   {name:'Cadet',need:0,desc:'Début de l\u2019aventure'},
@@ -1050,6 +1111,7 @@ function goPage(name){
   $$('.page').forEach(function(p){p.classList.toggle('active',p.id==='page-'+name)});
   $$('nav button').forEach(function(b){b.classList.toggle('active',b.dataset.page===name)});
   if(name!=='missions')stopGame();
+  if(typeof trackSection==='function')trackSection(name);
   if(typeof updateBuddyVisibility==='function')updateBuddyVisibility(name);
   window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
 }
@@ -1057,7 +1119,7 @@ var createAstronautBtn=$('#create-astronaut');
 if(createAstronautBtn)createAstronautBtn.addEventListener('click',function(){
   var input=$('#nickname-dress'),n=((input?input.value:'')||($('#nickname')?$('#nickname').value:'')).trim().slice(0,20);
   if(!n){var msg=$('#avatar-message');if(msg)msg.textContent='Écris d\u2019abord le nom de ton astronaute, juste sous ton astronaute.';if(input){input.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});setTimeout(function(){input.focus({preventScroll:true})},350)}return}
-  profile.name=n;profile.created=true;save();refreshProfile();updateLock();playSound('win');burst(innerWidth/2,180);
+  var wasCreated=!!profile.created;profile.name=n;profile.created=true;save();if(!wasCreated&&typeof gameStat==='function')gameStat('astronaut_created');refreshProfile();updateLock();playSound('win');burst(innerWidth/2,180);
   var ok=$('#avatar-message');if(ok)ok.textContent='Bravo, Capitaine '+n+' ! Ton astronaute est créé et les missions sont débloquées.';
   $$('nav button').forEach(function(b){if(LOCKED_PAGES.indexOf(b.dataset.page)>=0)b.classList.add('just-unlocked')});
   window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
@@ -1161,44 +1223,115 @@ function drawConstellation(){
 $('#constellation-reset').addEventListener('click',function(){cStep=0;$('#constellation-msg').textContent='À toi de jouer : touche la première étoile.';drawConstellation();playSound('click')});
 drawConstellation();
 
-/* ================= Quiz (10 questions) ================= */
-var QUESTIONS=[
- {q:'Quelle planète est notre maison ?',a:['Mars','La Terre','Vénus'],ok:1,
-  why:'La Terre est notre planète : c\u2019est la seule connue qui abrite la vie, avec ses océans et son atmosphère respirable.'},
- {q:'Quelle planète est célèbre pour ses magnifiques anneaux ?',a:['Saturne','Mercure','Mars'],ok:0,
-  why:'Les anneaux de Saturne sont faits de milliards de morceaux de glace et de roche qui tournent autour de la planète.'},
- {q:'Quelle est la plus grande planète du système solaire ?',a:['Neptune','Jupiter','La Terre'],ok:1,
-  why:'Jupiter est une géante : plus de 1 300 planètes Terre pourraient tenir à l\u2019intérieur !'},
- {q:'Quelle planète surnomme-t-on la planète rouge ?',a:['Mars','Vénus','Uranus'],ok:0,
-  why:'Mars doit sa couleur à sa poussière riche en oxyde de fer… en quelque sorte, de la rouille !'},
- {q:'Quelle étoile éclaire et réchauffe notre système solaire ?',a:['Sirius','La Lune','Le Soleil'],ok:2,
-  why:'Le Soleil est une étoile, comme celles que tu vois la nuit, mais beaucoup plus proche de nous. La Lune, elle, ne fait que refléter sa lumière.'},
- {q:'Pourquoi les astronautes flottent-ils dans la station spatiale ?',a:['Parce qu\u2019il n\u2019y a plus de gravité dans l\u2019espace','Parce que la station et eux sont en chute libre permanente autour de la Terre','Parce que l\u2019air de la station les pousse vers le haut'],ok:1,
-  why:'La gravité de la Terre attire toujours la station : elle tombe sans arrêt autour de la planète, comme les astronautes à l\u2019intérieur. C\u2019est ce qu\u2019on appelle la microgravité, ou apesanteur.'},
- {q:'À quoi sert le casque de l\u2019astronaute lors d\u2019une sortie dans l\u2019espace ?',a:['À lui fournir de l\u2019oxygène pour respirer','À le protéger du bruit des fusées','À lui permettre de voir dans le noir'],ok:0,
-  why:'Dans l\u2019espace, il n\u2019y a pas d\u2019air à respirer. La combinaison et le casque fournissent l\u2019oxygène, comme une petite bulle d\u2019atmosphère personnelle.'},
- {q:'Combien de planètes tournent autour du Soleil ?',a:['6','8','10'],ok:1,
-  why:'Huit planètes : Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus et Neptune. Pluton est une planète naine.'},
- {q:'Que produit la Lune dans le ciel de nuit ?',a:['Elle fabrique sa propre lumière','Elle reflète la lumière du Soleil','Elle brille grâce à l\u2019électricité'],ok:1,
-  why:'La Lune ne produit pas de lumière : elle agit comme un miroir qui renvoie la lumière du Soleil vers la Terre.'},
- {q:'Quel est le nom de la galaxie dans laquelle se trouve notre système solaire ?',a:['Andromède','La Voie lactée','La galaxie du Tourbillon'],ok:1,
-  why:'Nous vivons dans la Voie lactée, une immense galaxie en spirale qui contient des centaines de milliards d\u2019étoiles.'}
+/* ================= Quiz : 5 niveaux de 10 questions ================= */
+var QUIZ_LEVELS=[
+ {desc:'Très facile — pour commencer en douceur',questions:[
+  {q:'Quelle planète est notre maison ?',a:['Mars','La Terre','Vénus'],ok:1,why:'La Terre est notre planète : c’est la seule connue qui abrite la vie.'},
+  {q:'Qu’est-ce qui brille dans le ciel pendant le jour ?',a:['Le Soleil','La Lune','Une fusée'],ok:0,why:'Le Soleil est une étoile très proche de nous. Il éclaire et réchauffe la Terre.'},
+  {q:'Que voit-on souvent dans le ciel pendant la nuit ?',a:['La Lune','Un arc-en-ciel','Le Soleil'],ok:0,why:'La Lune reflète la lumière du Soleil, c’est pour cela qu’elle brille la nuit.'},
+  {q:'Avec quoi voyage un astronaute dans l’espace ?',a:['Un bateau','Une fusée','Un train'],ok:1,why:'La fusée pousse très fort pour quitter la Terre et aller dans l’espace.'},
+  {q:'Pourquoi l’astronaute porte-t-il un casque ?',a:['Pour respirer','Pour nager','Pour dormir'],ok:0,why:'Dans l’espace, il n’y a pas d’air à respirer. Le casque lui donne de l’oxygène.'},
+  {q:'Quelle planète est rouge ?',a:['Mars','La Terre','Saturne'],ok:0,why:'Mars est rouge à cause de sa poussière, un peu comme de la rouille.'},
+  {q:'Quelle planète a de beaux anneaux ?',a:['Mercure','Saturne','Mars'],ok:1,why:'Les anneaux de Saturne sont faits de glace et de petits morceaux de roche.'},
+  {q:'Quelle est la plus grande planète ?',a:['La Terre','Mars','Jupiter'],ok:2,why:'Jupiter est la plus grande planète du système solaire.'},
+  {q:'Combien y a-t-il de planètes autour du Soleil ?',a:['6','8','10'],ok:1,why:'Il y a huit planètes : de Mercure, la plus proche du Soleil, à Neptune, la plus loin.'},
+  {q:'Que sont les petits points brillants dans le ciel de nuit ?',a:['Des étoiles','Des lucioles géantes','Des avions seulement'],ok:0,why:'Ce sont des étoiles, comme le Soleil, mais beaucoup plus loin de nous.'},
+ ]},
+ {desc:'Facile — les planètes et le Soleil',questions:[
+  {q:'Quelle planète est la plus proche du Soleil ?',a:['Vénus','Mercure','La Terre'],ok:1,why:'Mercure est la première planète en partant du Soleil.'},
+  {q:'Quelle est la planète la plus chaude ?',a:['Mercure','Mars','Vénus'],ok:2,why:'Vénus est la plus chaude : ses nuages épais gardent la chaleur, comme une couverture.'},
+  {q:'Combien de lunes tournent autour de la Terre ?',a:['Une','Deux','Aucune'],ok:0,why:'La Terre a une seule lune naturelle : la Lune.'},
+  {q:'Sur quelle planète des robots roulent-ils pour explorer ?',a:['Mars','Vénus','Neptune'],ok:0,why:'Des robots appelés rovers explorent le sol de Mars et envoient des photos.'},
+  {q:'Qu’est-ce que la Grande Tache rouge de Jupiter ?',a:['Un volcan','Une immense tempête','Un lac'],ok:1,why:'C’est une tempête géante, plus grande que la Terre, qui tourne depuis très longtemps.'},
+  {q:'De quoi sont faits les anneaux de Saturne ?',a:['De glace et de roche','De nuages de pluie','D’or'],ok:0,why:'Les anneaux sont faits de milliards de morceaux de glace et de roche.'},
+  {q:'Quelle planète roule presque sur le côté ?',a:['Uranus','Mars','Mercure'],ok:0,why:'Uranus est penchée très fort sur le côté, comme si elle roulait sur son orbite.'},
+  {q:'Quelle est la planète la plus loin du Soleil ?',a:['Saturne','Neptune','Jupiter'],ok:1,why:'Neptune est la huitième et dernière planète, la plus loin du Soleil.'},
+  {q:'Pourquoi fait-il jour puis nuit sur la Terre ?',a:['Parce que la Terre tourne sur elle-même','Parce que le Soleil s’éteint','Parce que la Lune cache le Soleil'],ok:0,why:'La Terre tourne sur elle-même en 24 heures : c’est ce qui fait le jour et la nuit.'},
+  {q:'En combien de temps la Terre fait-elle le tour du Soleil ?',a:['En un jour','En un mois','En un an'],ok:2,why:'La Terre met environ 365 jours, donc un an, à faire le tour du Soleil.'},
+ ]},
+ {desc:'Moyen — la Lune, la gravité et les galaxies',questions:[
+  {q:'Pourquoi la Lune change-t-elle de forme dans le ciel ?',a:['On voit différentes parties éclairées par le Soleil','Elle grandit puis rétrécit vraiment','Les nuages la découpent'],ok:0,why:'Ce sont les phases de la Lune : le Soleil éclaire toujours la moitié de la Lune, mais on en voit une partie différente chaque nuit.'},
+  {q:'Que se passe-t-il pendant une éclipse de Soleil ?',a:['La Lune passe entre le Soleil et la Terre','La Terre passe entre le Soleil et la Lune','Le Soleil s’éteint quelques minutes'],ok:0,why:'Pendant une éclipse solaire, la Lune cache le Soleil vu depuis la Terre.'},
+  {q:'Qu’est-ce que la gravité ?',a:['Une force qui attire les objets les uns vers les autres','Un vent très fort','La lumière des étoiles'],ok:0,why:'La gravité attire les objets : c’est elle qui nous garde les pieds sur Terre et la Lune autour de nous.'},
+  {q:'Où vivent des astronautes en orbite autour de la Terre ?',a:['Dans la Station spatiale internationale','Sur la Lune','Dans un télescope'],ok:0,why:'La Station spatiale internationale tourne autour de la Terre avec des astronautes à bord.'},
+  {q:'Pourquoi les astronautes flottent-ils dans la station ?',a:['Parce qu’il n’y a plus de gravité du tout','Parce qu’ils sont en chute libre autour de la Terre','Parce que l’air les pousse'],ok:1,why:'La station et les astronautes tombent sans arrêt autour de la Terre : c’est la microgravité, ou apesanteur.'},
+  {q:'Comment s’appelle notre galaxie ?',a:['Andromède','La Voie lactée','Le Tourbillon'],ok:1,why:'Nous vivons dans la Voie lactée, une immense galaxie en spirale.'},
+  {q:'Qu’est-ce qu’Andromède ?',a:['Une galaxie voisine de la nôtre','Une planète','Une comète'],ok:0,why:'Andromède est la grande galaxie voisine de la Voie lactée.'},
+  {q:'De quoi est faite une comète ?',a:['De glace, de poussière et de roche','De feu seulement','De métal'],ok:0,why:'Une comète est une boule de glace et de poussière. Près du Soleil, elle forme une longue queue brillante.'},
+  {q:'Qu’est-ce qu’un astéroïde ?',a:['Un gros morceau de roche dans l’espace','Une étoile filante','Un satellite'],ok:0,why:'Les astéroïdes sont des morceaux de roche qui tournent autour du Soleil, surtout entre Mars et Jupiter.'},
+  {q:'À quoi sert un télescope ?',a:['À observer des objets très loin dans le ciel','À voyager dans l’espace','À mesurer la pluie'],ok:0,why:'Le télescope grossit la lumière des objets lointains pour mieux les observer.'},
+ ]},
+ {desc:'Difficile — distances, saisons et explorateurs',questions:[
+  {q:'À quelle distance la Lune se trouve-t-elle de la Terre, environ ?',a:['384 000 km','38 400 km','3 840 km'],ok:0,why:'La Lune est à environ 384 000 km de la Terre.'},
+  {q:'Combien de temps la lumière du Soleil met-elle pour nous arriver ?',a:['Environ 8 minutes','Environ 8 secondes','Environ 8 heures'],ok:0,why:'La lumière du Soleil voyage très vite, mais elle met quand même environ 8 minutes à nous parvenir.'},
+  {q:'Qu’est-ce qu’une année-lumière ?',a:['Une distance','Un temps','Une vitesse'],ok:0,why:'Une année-lumière est la distance que la lumière parcourt en un an.'},
+  {q:'Pourquoi y a-t-il des saisons sur la Terre ?',a:['Parce que l’axe de la Terre est incliné','Parce que la Terre s’approche beaucoup du Soleil en été','Parce que le Soleil chauffe plus fort en été'],ok:0,why:'L’axe de la Terre est incliné : chaque hémisphère reçoit plus ou moins de lumière du Soleil selon le moment de l’année.'},
+  {q:'Qu’est-ce qui cause surtout les marées ?',a:['L’attraction de la Lune','Le vent','Les vagues des bateaux'],ok:0,why:'La gravité de la Lune attire l’eau des océans, ce qui crée les marées.'},
+  {q:'Qui a été le premier humain à marcher sur la Lune ?',a:['Neil Armstrong','Youri Gagarine','Chris Hadfield'],ok:0,why:'Neil Armstrong a marché sur la Lune le 20 juillet 1969, pendant la mission Apollo 11.'},
+  {q:'Pluton est maintenant classée comme…',a:['Une planète naine','La neuvième planète','Une étoile'],ok:0,why:'Pluton est une planète naine : elle est beaucoup plus petite que les huit planètes.'},
+  {q:'Qu’est-ce qu’une exoplanète ?',a:['Une planète autour d’une autre étoile que le Soleil','Une planète sans lune','Une planète de glace'],ok:0,why:'Une exoplanète tourne autour d’une étoile autre que notre Soleil.'},
+  {q:'Qu’est-ce qu’un trou noir ?',a:['Un endroit où la gravité est si forte que même la lumière ne peut pas s’échapper','Un trou dans le ciel','Une planète noire'],ok:0,why:'Dans un trou noir, la gravité est extrême : rien ne peut en ressortir, pas même la lumière.'},
+  {q:'Comment naît une étoile ?',a:['Dans un nuage de gaz et de poussière qui s’effondre','Quand une planète explose','Dans l’océan'],ok:0,why:'Les étoiles naissent dans de grands nuages de gaz et de poussière qui se resserrent sous leur propre gravité.'},
+ ]},
+ {desc:'Expert — pour les grands explorateurs',questions:[
+  {q:'À quelle vitesse voyage la lumière, environ ?',a:['300 000 km par seconde','300 km par seconde','30 000 km par heure'],ok:0,why:'La lumière voyage à environ 300 000 km par seconde dans le vide.'},
+  {q:'Pourquoi Vénus est-elle si chaude ?',a:['Son atmosphère épaisse garde la chaleur : c’est l’effet de serre','Elle est la plus proche du Soleil','Elle est en feu'],ok:0,why:'L’atmosphère de Vénus, pleine de gaz carbonique, emprisonne la chaleur. C’est un effet de serre très fort.'},
+  {q:'Quel est le plus grand volcan du système solaire ?',a:['Olympus Mons, sur Mars','Le mont Everest','Un volcan de Vénus'],ok:0,why:'Olympus Mons, sur Mars, est le plus grand volcan connu du système solaire.'},
+  {q:'Combien de grandes lunes Jupiter a-t-elle, découvertes par Galilée ?',a:['Quatre','Deux','Dix'],ok:0,why:'Galilée a découvert quatre grandes lunes de Jupiter : Io, Europe, Ganymède et Callisto.'},
+  {q:'Quelle lune de Saturne a une atmosphère épaisse ?',a:['Titan','Encelade','Mimas'],ok:0,why:'Titan a une atmosphère épaisse et des lacs de méthane liquide.'},
+  {q:'Où se trouve la ceinture d’astéroïdes principale ?',a:['Entre Mars et Jupiter','Entre la Terre et Mars','Autour de Neptune'],ok:0,why:'La plupart des astéroïdes se trouvent entre les orbites de Mars et de Jupiter.'},
+  {q:'Tous les combien d’années la comète de Halley revient-elle près de nous, environ ?',a:['Tous les 76 ans','Tous les 10 ans','Tous les 1 000 ans'],ok:0,why:'La comète de Halley revient environ tous les 76 ans. Elle est passée en 1986 et reviendra vers 2061.'},
+  {q:'Pourquoi l’étoile Polaire semble-t-elle presque fixe dans le ciel ?',a:['Elle est presque dans l’axe de rotation de la Terre, vers le nord','Elle ne bouge jamais du tout','Elle est très proche de la Terre'],ok:0,why:'L’étoile Polaire est presque alignée avec l’axe de la Terre, du côté du nord : les autres étoiles semblent tourner autour d’elle.'},
+  {q:'Quel âge a l’Univers, environ ?',a:['13,8 milliards d’années','4,5 milliards d’années','1 million d’années'],ok:0,why:'L’Univers a environ 13,8 milliards d’années. La Terre, elle, a environ 4,5 milliards d’années.'},
+  {q:'Que font la plupart des galaxies lointaines ?',a:['Elles s’éloignent les unes des autres : l’Univers est en expansion','Elles tombent vers la Terre','Elles tournent autour du Soleil'],ok:0,why:'L’Univers est en expansion : les galaxies lointaines s’éloignent les unes des autres.'},
+ ]},
 ];
-var qi=0,quizScore=0,quizAnswered=false,quizResults=[];
+
+var LOCK_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2.5" fill="currentColor"/><circle cx="12" cy="14.6" r="1.9" fill="#0d2147"/><path d="M12 15.8v2" stroke="#0d2147" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function quizUnlocked(level){return level<=1||!!(profile.quizDone&&profile.quizDone[level-2]);}
+var quizLevel=1,qi=0,quizScore=0,quizAnswered=false,quizResults=[];
+function currentQuestions(){return QUIZ_LEVELS[quizLevel-1].questions;}
+function renderQuizLevels(){
+  $('#quiz-levels').innerHTML=QUIZ_LEVELS.map(function(lv,i){
+    var n=i+1,unlocked=quizUnlocked(n),done=!!(profile.quizDone&&profile.quizDone[i]);
+    var best=(profile.quizBestLevels&&profile.quizBestLevels[i])||0;
+    var status=!unlocked?'Verrouillé — termine le Niveau '+(n-1):
+      done?'Terminé — meilleur score : '+best+' / 10':'10 questions — à toi de jouer !';
+    return '<button type="button" class="quiz-level'+(done?' done':'')+'" data-level="'+n+'"'+(unlocked?'':' disabled aria-disabled="true"')+'>'+
+      (unlocked?'':'<span class="lv-lock">'+LOCK_SVG+'</span>')+
+      '<span class="lv-name">Niveau '+n+'</span><span class="lv-desc">'+lv.desc+'</span>'+
+      '<span class="lv-status">'+status+'</span></button>';
+  }).join('');
+  $$('#quiz-levels .quiz-level').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var n=Number(btn.dataset.level);
+      if(!quizUnlocked(n))return;
+      playSound('click');startQuizLevel(n);
+    });
+  });
+}
+function startQuizLevel(n){
+  quizLevel=n;qi=0;quizScore=0;quizResults=[];
+  $('#quiz-play').classList.remove('hidden');
+  showQuestion();
+  $('#quiz-play').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+}
 function renderQuizDots(){
-  $('#quiz-dots').innerHTML=QUESTIONS.map(function(_,i){
+  $('#quiz-dots').innerHTML=currentQuestions().map(function(_,i){
     var cls=i<quizResults.length?(quizResults[i]?'good':'bad'):(i===qi?'now':'');
     return '<i class="'+cls+'"></i>';
   }).join('');
 }
 function showQuestion(){
-  var q=QUESTIONS[qi];quizAnswered=false;
-  $('#quiz-count').textContent='Question '+(qi+1)+' / '+QUESTIONS.length;
+  var qs=currentQuestions(),q=qs[qi];quizAnswered=false;
+  $('#quiz-count').textContent='Niveau '+quizLevel+' — Question '+(qi+1)+'/'+qs.length;
   $('#quiz-score').textContent=quizScore;
   $('#question').textContent=q.q;
   $('#quiz-feedback').className='feedback hidden';
   $('#next-question').classList.add('hidden');
+  $('#next-level').classList.add('hidden');
   $('#restart-quiz').classList.add('hidden');
+  $('#quiz-back-levels').classList.add('hidden');
   $('#answers').innerHTML=q.a.map(function(ans,i){
     return '<button class="answer" data-answer="'+i+'"><span class="letter">'+'ABC'[i]+'</span><span>'+ans+'</span></button>';
   }).join('');
@@ -1220,44 +1353,60 @@ function showQuestion(){
       if(good)avatarReact('good','Bravo, bonne réponse ! Tu es un vrai astronaute !');
       fb.innerHTML='<b class="head">'+(good?'Bravo, bonne réponse !':encouragement)+'</b>'+q.why;
       $('#quiz-score').textContent=quizScore;
-      $('#next-question').textContent=qi<QUESTIONS.length-1?'Question suivante':'Voir mon résultat';
+      $('#next-question').textContent=qi<qs.length-1?'Question suivante':'Voir mon résultat';
       $('#next-question').classList.remove('hidden');
       renderQuizDots();
       playSound(good?'good':'bad');
     });
   });
 }
+function quizBonus(score){return score>=8?5:score>=6?3:score>=4?1:0;}
 $('#next-question').addEventListener('click',function(){
   playSound('click');
-  if(qi<QUESTIONS.length-1){qi++;showQuestion();return}
-  /* résultat final */
-  var bonus=quizScore>=8?5:quizScore>=6?3:quizScore>=4?1:0;
-  var earned=0;
-  if(bonus>0&&quizScore>profile.quizBest){earned=bonus;profile.stars+=bonus}
-  if(quizScore>profile.quizBest)profile.quizBest=quizScore;
-  save();refreshProfile();
-  $('#quiz-count').textContent='Quiz terminé';
-  $('#question').textContent='Ton score : '+quizScore+' / '+QUESTIONS.length;
+  var qs=currentQuestions();
+  if(qi<qs.length-1){qi++;showQuestion();return}
+  /* résultat du niveau */
+  if(!profile.quizDone)profile.quizDone=[];
+  if(!profile.quizBestLevels)profile.quizBestLevels=[];
+  var prevBest=profile.quizBestLevels[quizLevel-1]||0;
+  var earned=Math.max(0,quizBonus(quizScore)-quizBonus(prevBest));
+  if(quizScore>prevBest)profile.quizBestLevels[quizLevel-1]=quizScore;
+  profile.quizDone[quizLevel-1]=true;
+  if(earned>0)profile.stars+=earned;
+  save();refreshProfile();renderQuizLevels();
+  if(typeof gameStat==='function')gameStat('quiz_level_'+quizLevel+'_completed');
+  $('#quiz-count').textContent='Niveau '+quizLevel+' terminé';
+  $('#question').textContent='Ton score au Niveau '+quizLevel+' : '+quizScore+' / '+qs.length;
   $('#answers').innerHTML='';
-  var msg=quizScore>=9?'Exceptionnel ! Tu connais l\u2019espace comme un vrai Commandant.':
+  var msg=quizScore>=9?'Exceptionnel ! Tu connais l’espace comme un vrai Commandant.':
     quizScore>=7?'Excellent travail, explorateur ! Encore un petit effort pour la perfection.':
     quizScore>=5?'Beau travail ! Relis les explications et retente ta chance pour améliorer ton score.':
     'Bon début, Cadet ! Visite la section Planètes, puis reviens relever le défi.';
   var fb=$('#quiz-feedback');fb.className='feedback good';
   fb.innerHTML='<b class="head">'+msg+'</b>'+
-    (earned>0?'Tu gagnes <b>'+earned+' étoiles bonus</b> pour ce nouveau record personnel !':
-      bonus>0?'Ton record personnel est de '+profile.quizBest+' / '+QUESTIONS.length+'. Bats-le pour gagner de nouvelles étoiles bonus.':
-      'Atteins 4 bonnes réponses pour gagner ta première étoile bonus, 6 pour en gagner 3 et 8 pour en gagner 5.');
+    (earned>0?'Tu gagnes <b>'+earned+' étoiles bonus</b> pour ce nouveau record au Niveau '+quizLevel+' !':
+      'Ton meilleur score au Niveau '+quizLevel+' est de '+(profile.quizBestLevels[quizLevel-1]||0)+' / '+qs.length+'.')+
+    (quizLevel<5?' <b>Le Niveau '+(quizLevel+1)+' est débloqué !</b>':' <b>Tu as terminé les 5 niveaux du quiz. Bravo, Commandant !</b>');
   $('#next-question').classList.add('hidden');
+  if(quizLevel<5){$('#next-level').textContent='Niveau '+(quizLevel+1)+' — je continue !';$('#next-level').classList.remove('hidden');}
   $('#restart-quiz').classList.remove('hidden');
+  $('#quiz-back-levels').classList.remove('hidden');
   renderQuizDots();
   if(quizScore>=6){playSound('win');burst(innerWidth/2,240)}else playSound('good');
-  if(quizScore>=6)avatarReact('good','Quiz terminé, bravo Capitaine !');else encourageAvatar();
+  avatarReact('good',quizLevel<5?'Niveau '+quizLevel+' terminé, bravo Capitaine ! Le Niveau '+(quizLevel+1)+' est débloqué !':'Les 5 niveaux sont terminés, bravo Commandant !');
+});
+$('#next-level').addEventListener('click',function(){
+  playSound('click');
+  if(quizLevel<5&&quizUnlocked(quizLevel+1))startQuizLevel(quizLevel+1);
 });
 $('#restart-quiz').addEventListener('click',function(){
-  qi=0;quizScore=0;quizResults=[];showQuestion();playSound('click');
+  playSound('click');startQuizLevel(quizLevel);
 });
-showQuestion();
+$('#quiz-back-levels').addEventListener('click',function(){
+  playSound('click');renderQuizLevels();
+  $('#quiz-levels').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+});
+renderQuizLevels();
 
 /* ================= Mon astronaute ================= */
 var SUITS=[
@@ -1782,6 +1931,7 @@ function finish(win,msg){
     if(profile.completed.indexOf(current.id)<0){profile.completed.push(current.id);first=true;earned=3}
     else earned=1;
     profile.stars+=earned;save();refreshProfile();
+    if(typeof gameStat==='function')gameStat('mission_completed');
   }
   var gi=gradeIndex();
   var next=GAMES[(GAMES.indexOf(current)+1)%GAMES.length];
