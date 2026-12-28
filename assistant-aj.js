@@ -446,13 +446,11 @@
         }
       };
       recognition.onend = function () {
-        var wasListening = listening;
         setListening(false);
+        // Jamais d'envoi automatique : la question dictée reste dans le champ,
+        // même si la personne attend. C'est au client de cliquer sur Envoyer.
         var question = finalTranscript.trim();
-        if (wasListening && !manualStop && question) {
-          input.value = "";
-          ask(question);
-        }
+        if (question) input.value = question.slice(0, 300);
       };
       try { recognition.start(); } catch (e) { setListening(false); addBubble(MIC_UNAVAILABLE, "ajx-bot"); }
     });
