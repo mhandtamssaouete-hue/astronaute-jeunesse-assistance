@@ -1279,7 +1279,7 @@ function applyWizard(){
     $$('.dress-tab').forEach(function(t){t.classList.toggle('active',t.dataset.tab===st.key)});
   }
   var back=$('#wiz-back'),next=$('#wiz-next');
-  if(back)back.disabled=(wizStep===1);
+  if(back){back.disabled=(wizStep===1);back.textContent=(wizStep===9)?'Modifier mon astronaute':'Retour';}
   if(next){next.style.display=(wizStep===9)?'none':'';next.textContent=(wizStep===1)?'Créer maintenant mon astronaute':'Suivant : '+WIZ_STEPS[wizStep].short;}
 }
 function wizGo(n){
