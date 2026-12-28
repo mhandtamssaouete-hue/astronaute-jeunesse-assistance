@@ -234,6 +234,12 @@ input.err,select.err{border-color:var(--red)}
 .reg-actions{display:flex; gap:9px; flex-wrap:wrap; margin-top:16px}
 .btn-danger{background:transparent; border:1.5px solid rgba(255,122,122,.55); color:var(--red)}
 .btn-danger.confirming{background:rgba(255,122,122,.16)}
+.usage-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.usage-tabs span{background:#0a1c44;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.usage-tabs span b{color:var(--cyan);margin-left:5px}
+.usage-tabs span.seen{color:var(--text);border-color:var(--line2)}
+.parents-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+@media(max-width:700px){.parents-stats{grid-template-columns:1fr}}
 .empty{color:var(--muted); text-align:center; padding:38px 18px; border:1.5px dashed var(--line); border-radius:15px; line-height:1.6}
 
 /* presence */
@@ -582,6 +588,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
       <button type="button" data-atab="regs" aria-selected="true">Inscriptions</button>
       <button type="button" data-atab="presence" aria-selected="false">Listes de présence</button>
       <button type="button" data-atab="schools" aria-selected="false">Écoles et liens PayPal</button>
+      <button type="button" data-atab="parents" aria-selected="false">Parents et portail</button>
     </div>
 
     <!-- Inscriptions -->
@@ -620,6 +627,16 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
         </div>
         <div class="pres-summary" id="pres-summary"></div>
         <div id="pres-list"></div>
+      </div>
+    </div>
+
+    <!-- Parents et portail -->
+    <div id="atab-parents" class="hidden">
+      <div class="panel" style="margin-top:0">
+        <h2>Parents et portail</h2>
+        <p class="sub" style="margin-left:0">Quels parents ont créé leur compte, quand ils se connectent, quels onglets du portail ils visitent et s'ils ont cliqué « Télécharger le portail ». Prototype : ces données restent dans ce navigateur.</p>
+        <div class="parents-stats" id="parents-stats"></div>
+        <div class="reg-list" id="parents-list"></div>
       </div>
     </div>
 
@@ -673,7 +690,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v3</span>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v4</span>
 </footer>
 </main>
 
@@ -813,6 +830,51 @@ function currentAccount(){
   }catch(e){}
   return null;
 }
+/* Suivi d'utilisation du portail parent (prototype localStorage) */
+var PORTAL_TABS = ["accueil","session","informations","jeux","compte"];
+var PORTAL_TAB_LABELS = {accueil:"Accueil", session:"Session", informations:"Informations", jeux:"Jeux", compte:"Compte"};
+function blankUsage(){
+  return {logins:0, lastLoginAt:"", tabs:{accueil:0, session:0, informations:0, jeux:0, compte:0},
+    downloadClicks:0, downloaded:false, lastDownloadAt:""};
+}
+function usageOf(acc){
+  if(!acc.usage || typeof acc.usage !== "object") acc.usage = blankUsage();
+  var u = acc.usage, b = blankUsage();
+  if(typeof u.logins !== "number") u.logins = 0;
+  if(typeof u.lastLoginAt !== "string") u.lastLoginAt = "";
+  if(!u.tabs || typeof u.tabs !== "object") u.tabs = b.tabs;
+  PORTAL_TABS.forEach(function(t){ if(typeof u.tabs[t] !== "number") u.tabs[t] = 0; });
+  if(typeof u.downloadClicks !== "number") u.downloadClicks = 0;
+  u.downloaded = !!u.downloaded || u.downloadClicks > 0;
+  if(typeof u.lastDownloadAt !== "string") u.lastDownloadAt = "";
+  return u;
+}
+function recordLogin(acc){
+  if(!acc) return;
+  var u = usageOf(acc);
+  u.logins++; u.lastLoginAt = new Date().toISOString();
+  u.tabs.accueil++;
+  save();
+}
+function recordTabVisit(tab){
+  var acc = currentAccount();
+  if(!acc || PORTAL_TABS.indexOf(tab) === -1) return;
+  usageOf(acc).tabs[tab]++;
+  save();
+}
+function recordDownloadClick(reg){
+  var acc = currentAccount();
+  if(acc){
+    var u = usageOf(acc);
+    u.downloadClicks++; u.downloaded = true; u.lastDownloadAt = new Date().toISOString();
+    save();
+  } else if(reg){
+    /* Clic avant la création du compte : gardé sur l'inscription, transféré au compte */
+    reg.portalDownloadClicks = (reg.portalDownloadClicks || 0) + 1;
+    reg.portalDownloadAt = new Date().toISOString();
+    save();
+  }
+}
 var portalPage = "accueil";
 window.addEventListener("beforeinstallprompt", function(ev){ ev.preventDefault(); window.__ajInstallPrompt = ev; });
 function portalIcon(name){
@@ -838,9 +900,10 @@ function dlCardHTML(btnId, first){
     '<button class="btn btn-primary" id="' + btnId + '" type="button">Télécharger le portail</button>' +
   '</div>';
 }
-function bindDlButton(btn){
+function bindDlButton(btn, reg){
   if(!btn) return;
   btn.addEventListener("click", function(){
+    recordDownloadClick(reg);
     if(window.__ajInstallPrompt){
       window.__ajInstallPrompt.prompt();
       window.__ajInstallPrompt.userChoice.then(function(){ window.__ajInstallPrompt = null; });
@@ -929,10 +992,10 @@ function renderAccount(){
       navBtn("compte", "Compte") +
     '</nav>';
   space.querySelectorAll("[data-pnav]").forEach(function(btn){
-    btn.addEventListener("click", function(){ portalPage = btn.getAttribute("data-pnav"); renderAccount(); window.scrollTo({top:0, behavior:"smooth"}); });
+    btn.addEventListener("click", function(){ portalPage = btn.getAttribute("data-pnav"); recordTabVisit(portalPage); renderAccount(); window.scrollTo({top:0, behavior:"smooth"}); });
   });
   space.querySelectorAll("[data-goto]").forEach(function(btn){
-    btn.addEventListener("click", function(){ portalPage = btn.getAttribute("data-goto"); renderAccount(); window.scrollTo({top:0, behavior:"smooth"}); });
+    btn.addEventListener("click", function(){ portalPage = btn.getAttribute("data-goto"); recordTabVisit(portalPage); renderAccount(); window.scrollTo({top:0, behavior:"smooth"}); });
   });
   bindDlButton($("btn-dl-portal"));
   $("btn-account-again").addEventListener("click", function(){ portalPage = "accueil"; showView("parent"); resetParentFlow(); });
@@ -951,6 +1014,7 @@ $("account-login-form").addEventListener("submit", function(ev){
     $("e-login").classList.remove("show");
     $("login-password").value = "";
     portalPage = "accueil";
+    recordLogin(acc);
     renderAccount();
     toast("Bienvenue, " + acc.username + " !");
   } else {
@@ -1161,7 +1225,7 @@ function showConfirmation(reg, paid){
   $("btn-again").addEventListener("click", resetParentFlow);
   var myAcc = $("btn-my-account");
   if(myAcc) myAcc.addEventListener("click", function(){ showView("account"); });
-  bindDlButton($("btn-dl-portal-confirm"));
+  bindDlButton($("btn-dl-portal-confirm"), reg);
   var caf = $("create-account-form");
   if(caf) caf.addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -1177,11 +1241,17 @@ function showConfirmation(reg, paid){
     $("e-acc-pass2").classList.toggle("show", !pass2Ok);
     $("e-acc-exists").classList.toggle("show", exists);
     if(!emailOk || !passOk || !pass2Ok || exists) return;
-    var acc = {id: uid(), username: username, email: email, password: pass, regId: reg.id, createdAt: new Date().toISOString()};
+    var acc = {id: uid(), username: username, email: email, password: pass, regId: reg.id, createdAt: new Date().toISOString(), usage: blankUsage()};
+    if(reg.portalDownloadClicks){
+      acc.usage.downloadClicks = reg.portalDownloadClicks;
+      acc.usage.downloaded = true;
+      acc.usage.lastDownloadAt = reg.portalDownloadAt || "";
+    }
     db.accounts.push(acc); save();
     try{ localStorage.setItem(SESSION_KEY, acc.id); }catch(e){}
     setSteps(5, 4);
     portalPage = "accueil";
+    recordLogin(acc);
     toast("Compte créé ! Bienvenue, " + username + ".");
     showView("account");
     setTimeout(function(){ var c = $("dl-card-btn-dl-portal"); if(c) c.scrollIntoView({behavior:"smooth", block:"start"}); }, 350);
@@ -1222,7 +1292,7 @@ document.querySelectorAll("[data-atab]").forEach(function(btn){
     document.querySelectorAll("[data-atab]").forEach(function(b){
       b.setAttribute("aria-selected", b === btn ? "true" : "false");
     });
-    ["regs","presence","schools"].forEach(function(name){
+    ["regs","presence","schools","parents"].forEach(function(name){
       $("atab-" + name).classList.toggle("hidden", name !== btn.getAttribute("data-atab"));
     });
     renderAdmin();
@@ -1559,6 +1629,58 @@ $("btn-reset").addEventListener("click", function(){
   toast("Données démo réinitialisées : 15 écoles et 3 exemples fictifs.");
 });
 
+/* ---- Parents et portail (admin) ---- */
+function fmtDateTime(iso){
+  if(!iso) return "Jamais";
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return "Jamais";
+  return d.toLocaleDateString("fr-CA", {day:"numeric", month:"short", year:"numeric"}) +
+    " à " + d.toLocaleTimeString("fr-CA", {hour:"2-digit", minute:"2-digit"});
+}
+function renderParents(){
+  var totalLogins = 0, totalDownloads = 0, parentsDownloaded = 0;
+  db.accounts.forEach(function(acc){
+    var u = usageOf(acc);
+    totalLogins += u.logins;
+    totalDownloads += u.downloadClicks;
+    if(u.downloaded) parentsDownloaded++;
+  });
+  $("parents-stats").innerHTML =
+    '<div class="stat cyan"><div class="num">' + db.accounts.length + '</div><div class="lbl">Comptes parents créés</div></div>' +
+    '<div class="stat green"><div class="num">' + totalLogins + '</div><div class="lbl">Connexions au portail</div></div>' +
+    '<div class="stat gold"><div class="num">' + totalDownloads + '</div><div class="lbl">Clics « Télécharger le portail » (' + parentsDownloaded + ' parent' + (parentsDownloaded > 1 ? 's' : '') + ')</div></div>';
+  if(!db.accounts.length){
+    $("parents-list").innerHTML = '<div class="empty">Aucun compte parent pour le moment.<br>Dès qu\'un parent paiera et créera son compte, il apparaîtra ici avec son utilisation du portail.</div>';
+    return;
+  }
+  var sorted = db.accounts.slice().sort(function(a,b){
+    return String(usageOf(b).lastLoginAt || b.createdAt || "").localeCompare(String(usageOf(a).lastLoginAt || a.createdAt || ""));
+  });
+  $("parents-list").innerHTML = sorted.map(function(acc){
+    var u = usageOf(acc);
+    var reg = db.regs.filter(function(r){ return r.id === acc.regId; })[0] || null;
+    var child = reg ? reg.childFirst + " " + reg.childLast : acc.username;
+    var school = reg ? reg.schoolName : "École inconnue";
+    var tabs = PORTAL_TABS.map(function(t){
+      return '<span class="' + (u.tabs[t] > 0 ? "seen" : "") + '">' + PORTAL_TAB_LABELS[t] + "<b>" + u.tabs[t] + "</b></span>";
+    }).join("");
+    return '<article class="reg">' +
+      '<div class="reg-head"><div class="who"><b>' + esc(child) + "</b>" +
+      "<span>" + esc(school) + (reg ? " — groupe " + esc(reg.group) + ", " + esc(reg.level) : "") + "</span></div>" +
+      '<span class="badge ' + (u.downloaded ? "paid" : "wait") + '">' + (u.downloaded ? "Portail téléchargé : oui" : "Portail téléchargé : non") + "</span></div>" +
+      '<div class="reg-grid">' +
+        '<div><span>Courriel</span><a href="mailto:' + esc(acc.email) + '">' + esc(acc.email) + "</a></div>" +
+        "<div><span>Parent</span>" + esc(reg ? reg.parentName : "—") + "</div>" +
+        "<div><span>Compte créé le</span>" + fmtDateTime(acc.createdAt) + "</div>" +
+        "<div><span>Dernière connexion</span>" + fmtDateTime(u.lastLoginAt) + "</div>" +
+        "<div><span>Connexions</span>" + u.logins + "</div>" +
+        "<div><span>Clics télécharger</span>" + u.downloadClicks + (u.lastDownloadAt ? " (dernier : " + fmtDateTime(u.lastDownloadAt) + ")" : "") + "</div>" +
+      "</div>" +
+      '<div class="usage-tabs" aria-label="Onglets visités">' + tabs + "</div>" +
+    "</article>";
+  }).join("");
+}
+
 function renderAdmin(){
   if(!adminUnlocked) return;
   renderStats();
@@ -1571,6 +1693,7 @@ function renderAdmin(){
   renderRegs();
   renderPresence();
   renderAdminSchools();
+  renderParents();
 }
 
 /* ============ Démarrage ============ */
