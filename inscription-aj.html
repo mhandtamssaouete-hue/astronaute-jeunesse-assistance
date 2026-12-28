@@ -367,6 +367,31 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 .dl-os ol b{display:inline;margin:0;color:var(--text);font-size:14px}
 @media(max-width:760px){.portal-banner{grid-template-columns:1fr;padding:22px 20px}.dl-steps{grid-template-columns:1fr}}
 
+
+/* admin v8 : statistiques, formulaire, edition, application gestion */
+.admin-download{margin:0 0 22px}
+.bar-list{display:grid;gap:12px;margin:16px 0 24px}
+.bar-row{display:grid;grid-template-columns:minmax(150px,240px) 1fr 86px;gap:12px;align-items:center;font-size:14px}
+.bar-track{height:18px;background:#050f2c;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;min-width:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:999px}
+.bar-fill.gold{background:linear-gradient(90deg,#f5b841,#ffe08a)}
+.bar-fill.green{background:linear-gradient(90deg,#1da873,var(--green))}
+.bar-val{text-align:right;font-weight:800}
+.funnel-note,.admin-note{color:var(--muted);line-height:1.6}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.settings-grid .full{grid-column:1/-1}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
+.check-card{display:flex;gap:10px;align-items:center;background:#081636;border:1px solid var(--line);border-radius:13px;padding:13px 15px;font-weight:700;cursor:pointer}
+.check-card input{width:20px;height:20px;accent-color:var(--gold)}
+.edit-reg{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px}
+.edit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.edit-grid label,.settings-grid label{display:block;color:var(--muted);font-size:12.5px;font-weight:700;margin-bottom:6px}
+.school-stat-table{width:100%;border-collapse:collapse;font-size:14px}
+.school-stat-table th,.school-stat-table td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left}
+.school-stat-table th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.school-stat-table td:not(:first-child),.school-stat-table th:not(:first-child){text-align:right}
+.table-wrap{overflow-x:auto}
+@media(max-width:700px){.bar-row{grid-template-columns:1fr 70px}.bar-track{grid-column:1/-1;order:3}.settings-grid{grid-template-columns:1fr}}
 .hidden{display:none !important}
 
 @media (max-width:900px){
@@ -426,9 +451,9 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <!-- ================= PARENT ================= -->
 <section id="view-parent">
   <div class="hero">
-    <p class="kicker">Programme d'astronomie parascolaire</p>
-    <h1>Inscrivez votre enfant, <em>vise les étoiles.</em></h1>
-    <p>Remplissez le formulaire, choisissez votre école, puis payez en ligne avec PayPal. L'inscription arrive directement dans notre liste de présence — rien d'autre à faire.</p>
+    <p class="kicker" id="form-kicker">Programme d'astronomie parascolaire</p>
+    <h1 id="form-title">Inscrivez votre enfant, vise les étoiles.</h1>
+    <p id="form-intro">Remplissez le formulaire, choisissez votre école, puis payez en ligne avec PayPal. L'inscription arrive directement dans notre liste de présence — rien d'autre à faire.</p>
     <ol class="steps" id="steps">
       <li class="on" data-step="1"><span class="n">1</span> Informations</li>
       <li data-step="2"><span class="n">2</span> École</li>
@@ -443,8 +468,8 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
     <div>
       <form id="reg-form" novalidate>
         <div class="panel">
-          <h2><span class="step-n">1</span> Informations du parent</h2>
-          <p class="sub">Dans la vraie version, la confirmation sera envoyée à cette adresse courriel.</p>
+          <h2><span class="step-n">1</span> <span id="form-parent-title">Informations du parent</span></h2>
+          <p class="sub" id="form-parent-sub">Dans la vraie version, la confirmation sera envoyée à cette adresse courriel.</p>
           <div class="grid2">
             <div class="field full">
               <label for="p-name">Nom complet du parent <span class="req">*</span></label>
@@ -456,7 +481,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
               <input id="p-email" name="parentEmail" type="email" autocomplete="email" inputmode="email" placeholder="parent@exemple.ca" required>
               <span class="err-msg" id="e-p-email">Entrez un courriel valide.</span>
             </div>
-            <div class="field">
+            <div class="field" id="field-phone">
               <label for="p-phone">Téléphone <span class="req">*</span></label>
               <input id="p-phone" name="parentPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="514 555-1234" required>
               <span class="err-msg" id="e-p-phone">Entrez un numéro de téléphone.</span>
@@ -465,8 +490,8 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
         </div>
 
         <div class="panel">
-          <h2><span class="step-n">2</span> Informations de l'élève</h2>
-          <p class="sub">Ces informations servent à la liste de présence de l'école.</p>
+          <h2><span class="step-n">2</span> <span id="form-child-title">Informations de l'élève</span></h2>
+          <p class="sub" id="form-child-sub">Ces informations servent à la liste de présence de l'école.</p>
           <div class="grid2">
             <div class="field">
               <label for="c-first">Prénom de l'élève <span class="req">*</span></label>
@@ -478,13 +503,13 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
               <input id="c-last" name="childLast" type="text" placeholder="Ex. : Tremblay" required>
               <span class="err-msg" id="e-c-last">Entrez le nom de l'élève.</span>
             </div>
-            <div class="field">
+            <div class="field" id="field-group">
               <label for="c-group">Groupe / classe <span class="req">*</span></label>
               <input id="c-group" name="childGroup" type="text" placeholder="Ex. : 302" required>
               <span class="hint">Le numéro de groupe de la classe, demandé pour la liste de présence.</span>
               <span class="err-msg" id="e-c-group">Entrez le groupe de l'élève.</span>
             </div>
-            <div class="field">
+            <div class="field" id="field-level">
               <label for="c-level">Niveau scolaire <span class="req">*</span></label>
               <select id="c-level" name="childLevel" required>
                 <option value="">Choisir le niveau…</option>
@@ -502,9 +527,9 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
         </div>
 
         <div class="panel">
-          <h2><span class="step-n">3</span> Choisissez votre école</h2>
-          <p class="sub">Choisissez l'école de votre enfant. Le paiement PayPal correspondra à l'école choisie.</p>
-          <div class="school-search">
+          <h2><span class="step-n">3</span> <span id="form-school-title">Choisissez votre école</span></h2>
+          <p class="sub" id="form-school-sub">Choisissez l'école de votre enfant. Le paiement PayPal correspondra à l'école choisie.</p>
+          <div class="school-search" id="field-school-search">
             <label for="school-search" class="hint" style="display:block;margin-bottom:7px;font-weight:600">Rechercher une école</label>
             <input id="school-search" type="search" placeholder="Tapez le nom de l'école…">
           </div>
@@ -517,15 +542,15 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
       <div id="pay-box" class="pay-box hidden" aria-live="polite"></div>
     </div>
 
-    <aside class="panel summary" aria-label="Résumé de l'inscription">
-      <h2>Résumé</h2>
+    <aside class="panel summary" id="form-summary" aria-label="Résumé de l'inscription">
+      <h2 id="form-summary-title">Résumé</h2>
       <div class="sum-row"><span>Élève</span><b id="sum-child">—</b></div>
       <div class="sum-row"><span>École</span><b id="sum-school">À choisir</b></div>
       <div class="sum-row"><span>Session</span><b>Hiver 2027</b></div>
       <div class="sum-total"><span>Paiement</span><span class="amount tbc" id="sum-amount">—</span></div>
       <div style="height:16px"></div>
       <button class="btn btn-primary" id="btn-continue" type="button">
-        Continuer vers le paiement
+        <span id="form-continue-label">Continuer vers le paiement</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
       <div class="secure-note">
@@ -584,6 +609,18 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
       <p>Chaque inscription payée entre automatiquement dans la liste de présence de son école.</p>
     </div>
 
+    <div class="dl-card first admin-download" id="admin-download-card">
+      <span class="dl-badge">Application de gestion</span>
+      <h4>Télécharger la gestion</h4>
+      <p>Installez la gestion des inscriptions sur votre téléphone, comme une application. Elle s'ouvrira directement sur votre compte administrateur, sans passer par le site des parents.</p>
+      <div class="dl-steps">
+        <div class="dl-os"><b>iPhone — Safari</b><ol><li>Ouvrez cette page de gestion dans <b>Safari</b>.</li><li>Touchez <b>Partager</b> (le carré avec une flèche).</li><li>Choisissez <b>« Sur l'écran d'accueil »</b>, puis <b>Ajouter</b>.</li></ol></div>
+        <div class="dl-os"><b>Android — Chrome</b><ol><li>Ouvrez cette page de gestion dans <b>Chrome</b>.</li><li>Touchez les <b>trois points</b> en haut à droite.</li><li>Choisissez <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>, puis <b>Installer</b>.</li></ol></div>
+      </div>
+      <button class="btn btn-primary" id="btn-dl-admin" type="button">Télécharger la gestion</button>
+      <p class="hint" style="margin-top:12px">Prototype : le bouton lance l'installation quand le navigateur la propose, sinon suivez les étapes ci-dessus. Le raccourci ouvre directement la gestion (<b>?gestion=1</b>).</p>
+    </div>
+
     <div class="stats" id="stats"></div>
 
     <div class="admin-tabs" role="tablist" aria-label="Sections de gestion">
@@ -592,6 +629,8 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
       <button type="button" data-atab="schools" aria-selected="false">Écoles et liens PayPal</button>
       <button type="button" data-atab="parents" aria-selected="false">Parents et portail</button>
       <button type="button" data-atab="notifications" aria-selected="false">Notifications<span class="notif-badge zero" id="notif-badge">0</span></button>
+      <button type="button" data-atab="stats" aria-selected="false">Statistiques</button>
+      <button type="button" data-atab="formulaire" aria-selected="false">Formulaire</button>
     </div>
 
     <!-- Inscriptions -->
@@ -666,6 +705,62 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
       </div>
     </div>
 
+    <!-- Statistiques -->
+    <div id="atab-stats" class="hidden">
+      <div class="panel" style="margin-top:0">
+        <h2>Statistiques — visites et utilisation</h2>
+        <p class="sub" style="margin-left:0">Ce que les parents font, de la visite de la page jusqu'au jeu dans le portail. Prototype : compté dans ce navigateur seulement, la vraie version comptera tous les parents de partout.</p>
+        <div class="parents-stats" id="analytics-stats"></div>
+        <h3 style="margin:24px 0 6px">Parcours des parents</h3>
+        <p class="funnel-note" id="analytics-funnel-note"></p>
+        <div class="bar-list" id="analytics-funnel"></div>
+        <h3 style="margin:24px 0 6px">Onglets du portail visités</h3>
+        <div class="bar-list" id="analytics-tabs"></div>
+        <h3 style="margin:24px 0 10px">Par école</h3>
+        <div class="table-wrap"><table class="school-stat-table">
+          <thead><tr><th>École</th><th>Choisie</th><th>Inscriptions</th><th>Payées</th><th>Conversion</th></tr></thead>
+          <tbody id="analytics-schools"></tbody>
+        </table></div>
+        <button class="btn btn-ghost small" id="btn-analytics-reset" type="button" style="margin-top:18px">Remettre les statistiques à zéro</button>
+      </div>
+    </div>
+
+    <!-- Formulaire -->
+    <div id="atab-formulaire" class="hidden">
+      <div class="panel" style="margin-top:0">
+        <h2>Modifier le formulaire des parents</h2>
+        <p class="sub" style="margin-left:0">Titres, textes et champs visibles. Tout est sauvegardé dans ce navigateur et appliqué tout de suite côté parent. Les écoles, périodes et liens PayPal se modifient dans l'onglet « Écoles et liens PayPal ».</p>
+        <form id="form-settings-form">
+          <div class="settings-grid">
+            <div><label for="set-kicker">Petit titre du haut</label><input id="set-kicker" type="text"></div>
+            <div><label for="set-title">Grand titre</label><input id="set-title" type="text"></div>
+            <div class="full"><label for="set-intro">Texte d'introduction</label><textarea id="set-intro" rows="3" style="width:100%"></textarea></div>
+            <div><label for="set-parent-title">Titre section parent</label><input id="set-parent-title" type="text"></div>
+            <div><label for="set-parent-sub">Texte section parent</label><input id="set-parent-sub" type="text"></div>
+            <div><label for="set-child-title">Titre section élève</label><input id="set-child-title" type="text"></div>
+            <div><label for="set-child-sub">Texte section élève</label><input id="set-child-sub" type="text"></div>
+            <div><label for="set-school-title">Titre section école</label><input id="set-school-title" type="text"></div>
+            <div><label for="set-school-sub">Texte section école</label><input id="set-school-sub" type="text"></div>
+            <div><label for="set-summary-title">Titre du résumé</label><input id="set-summary-title" type="text"></div>
+            <div><label for="set-continue-label">Texte du bouton continuer</label><input id="set-continue-label" type="text"></div>
+          </div>
+          <h3 style="margin:22px 0 4px">Champs visibles côté parent</h3>
+          <div class="check-grid">
+            <label class="check-card"><input id="set-show-phone" type="checkbox"> Téléphone du parent</label>
+            <label class="check-card"><input id="set-show-group" type="checkbox"> Groupe / classe</label>
+            <label class="check-card"><input id="set-show-level" type="checkbox"> Niveau scolaire</label>
+            <label class="check-card"><input id="set-show-search" type="checkbox"> Recherche d'école</label>
+            <label class="check-card"><input id="set-show-summary" type="checkbox"> Résumé à droite</label>
+          </div>
+          <p class="admin-note">Un champ caché n'est plus demandé au parent et ne bloque plus l'inscription. Le nom du parent, le courriel, le prénom et le nom de l'enfant restent toujours demandés.</p>
+          <div class="pay-actions">
+            <button class="btn btn-primary" type="submit">Enregistrer et appliquer au formulaire</button>
+            <button class="btn btn-ghost" id="btn-form-settings-reset" type="button">Remettre les textes par défaut</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- Écoles -->
     <div id="atab-schools" class="hidden">
       <div class="panel" style="margin-top:0">
@@ -716,7 +811,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v7</span>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v8</span>
 </footer>
 </main>
 
@@ -750,6 +845,60 @@ var SEED_SCHOOLS = [
 
 function uid(){ return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8); }
 
+var DEFAULT_SETTINGS = {
+  kicker: "Programme d'astronomie parascolaire",
+  title: "Inscrivez votre enfant, vise les étoiles.",
+  intro: "Remplissez le formulaire, choisissez votre école, puis payez en ligne avec PayPal. L'inscription arrive directement dans notre liste de présence — rien d'autre à faire.",
+  parentTitle: "Informations du parent",
+  parentSub: "Dans la vraie version, la confirmation sera envoyée à cette adresse courriel.",
+  childTitle: "Informations de l'élève",
+  childSub: "Ces informations servent à la liste de présence de l'école.",
+  schoolTitle: "Choisissez votre école",
+  schoolSub: "Choisissez l'école de votre enfant. Le paiement PayPal correspondra à l'école choisie.",
+  summaryTitle: "Résumé",
+  continueLabel: "Continuer vers le paiement",
+  showPhone: true, showGroup: true, showLevel: true, showSearch: true, showSummary: true
+};
+function blankAnalytics(){
+  return {pageViews:0, formStarts:0, registrations:0, payments:0, portalOpens:0,
+    tabs:{accueil:0, session:0, informations:0, jeux:0, compte:0},
+    downloadClicks:0, gameOpens:0, surveys:0, bySchool:{}};
+}
+function normalizeData(data){
+  if(!Array.isArray(data.accounts)) data.accounts = [];
+  if(!Array.isArray(data.notifications)) data.notifications = [];
+  if(!data.sessionEnded || typeof data.sessionEnded !== "object") data.sessionEnded = {};
+  if(!data.recollab || typeof data.recollab !== "object") data.recollab = {};
+  if(!Array.isArray(data.surveys)) data.surveys = [];
+  var st = (data.settings && typeof data.settings === "object") ? data.settings : {};
+  data.settings = {};
+  Object.keys(DEFAULT_SETTINGS).forEach(function(k){
+    data.settings[k] = (k in st) ? st[k] : DEFAULT_SETTINGS[k];
+  });
+  if(!data.analytics || typeof data.analytics !== "object"){
+    /* Première fois : partir de ce qui existe déjà dans le prototype */
+    var a = blankAnalytics();
+    a.registrations = data.regs.filter(function(r){ return !r.example; }).length;
+    a.payments = data.regs.filter(function(r){ return !r.example && r.status === "paid"; }).length;
+    a.surveys = data.surveys.length;
+    data.accounts.forEach(function(acc){
+      var u = acc.usage || {};
+      a.portalOpens += u.logins || 0;
+      a.downloadClicks += u.downloadClicks || 0;
+      if(u.tabs) Object.keys(a.tabs).forEach(function(t){ a.tabs[t] += u.tabs[t] || 0; });
+    });
+    a.gameOpens = a.tabs.jeux;
+    data.analytics = a;
+  } else {
+    var b = blankAnalytics(), an = data.analytics;
+    Object.keys(b).forEach(function(k){ if(k !== "tabs" && k !== "bySchool" && typeof an[k] !== "number") an[k] = 0; });
+    if(!an.tabs || typeof an.tabs !== "object") an.tabs = b.tabs;
+    Object.keys(b.tabs).forEach(function(t){ if(typeof an.tabs[t] !== "number") an.tabs[t] = 0; });
+    if(!an.bySchool || typeof an.bySchool !== "object") an.bySchool = {};
+  }
+  return data;
+}
+
 function seed(){
   var schools = SEED_SCHOOLS.map(function(s){
     return {id: uid(), name: s.name, price: s.price, paypal: "", regStart: s.regStart || "", regEnd: s.regEnd || "", grace: (s.grace == null ? 2 : s.grace)};
@@ -771,7 +920,7 @@ function seed(){
       status: r.status, example: true, createdAt: new Date().toISOString(), presence: {}
     };
   });
-  return {schools: schools, regs: regs, accounts: [], notifications: [], sessionEnded: {}, recollab: {}, surveys: []};
+  return normalizeData({schools: schools, regs: regs, accounts: [], notifications: [], sessionEnded: {}, recollab: {}, surveys: []});
 }
 
 function load(){
@@ -780,12 +929,7 @@ function load(){
     if(raw){
       var data = JSON.parse(raw);
       if(data && Array.isArray(data.schools) && Array.isArray(data.regs)){
-        if(!Array.isArray(data.accounts)) data.accounts = [];
-        if(!Array.isArray(data.notifications)) data.notifications = [];
-        if(!data.sessionEnded || typeof data.sessionEnded !== "object") data.sessionEnded = {};
-        if(!data.recollab || typeof data.recollab !== "object") data.recollab = {};
-        if(!Array.isArray(data.surveys)) data.surveys = [];
-        return data;
+        return normalizeData(data);
       }
     }
   }catch(e){ /* stockage indisponible : on repart de la démo en mémoire */ }
@@ -796,6 +940,47 @@ function save(){
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(db)); }catch(e){}
 }
 save();
+
+/* ============ Statistiques (prototype localStorage) ============ */
+function track(type, schoolId){
+  var a = db.analytics;
+  if(type === "tab") return; /* les onglets passent par trackTab */
+  if(typeof a[type] === "number") a[type]++;
+  if(schoolId){
+    if(!a.bySchool[schoolId]) a.bySchool[schoolId] = {selections:0, registrations:0, payments:0};
+    if(type === "schoolSelections") a.bySchool[schoolId].selections++;
+    if(type === "registrations") a.bySchool[schoolId].registrations++;
+    if(type === "payments") a.bySchool[schoolId].payments++;
+  }
+  save();
+}
+function trackTab(tab){
+  if(db.analytics.tabs[tab] == null) return;
+  db.analytics.tabs[tab]++;
+  if(tab === "jeux") db.analytics.gameOpens++;
+  save();
+}
+
+/* ============ Réglages du formulaire ============ */
+function applySettings(){
+  var st = db.settings;
+  $("form-kicker").textContent = st.kicker;
+  $("form-title").textContent = st.title;
+  $("form-intro").textContent = st.intro;
+  $("form-parent-title").textContent = st.parentTitle;
+  $("form-parent-sub").textContent = st.parentSub;
+  $("form-child-title").textContent = st.childTitle;
+  $("form-child-sub").textContent = st.childSub;
+  $("form-school-title").textContent = st.schoolTitle;
+  $("form-school-sub").textContent = st.schoolSub;
+  $("form-summary-title").textContent = st.summaryTitle;
+  $("form-continue-label").textContent = st.continueLabel;
+  $("field-phone").classList.toggle("hidden", !st.showPhone);
+  $("field-group").classList.toggle("hidden", !st.showGroup);
+  $("field-level").classList.toggle("hidden", !st.showLevel);
+  $("field-school-search").classList.toggle("hidden", !st.showSearch);
+  $("form-summary").classList.toggle("hidden", !st.showSummary);
+}
 
 /* ============ Utilitaires ============ */
 function $(id){ return document.getElementById(id); }
@@ -954,14 +1139,17 @@ function recordLogin(acc){
   u.logins++; u.lastLoginAt = new Date().toISOString();
   u.tabs.accueil++;
   save();
+  track("portalOpens"); trackTab("accueil");
 }
 function recordTabVisit(tab){
   var acc = currentAccount();
   if(!acc || PORTAL_TABS.indexOf(tab) === -1) return;
   usageOf(acc).tabs[tab]++;
   save();
+  trackTab(tab);
 }
 function recordDownloadClick(reg){
+  track("downloadClicks");
   var acc = currentAccount();
   if(acc){
     var u = usageOf(acc);
@@ -1134,6 +1322,7 @@ function renderAccount(){
       global: g, childLiked: c, again: a, comment: $("sv-comment").value.trim(),
       createdAt: new Date().toISOString()});
     save();
+    track("surveys");
     notifyAdmin("Sondage de fin de session reçu", childName + " — " + schoolName);
     toast("Merci ! Sondage envoyé.");
     renderAccount();
@@ -1198,6 +1387,7 @@ function renderSchoolGrid(){
   grid.querySelectorAll("[data-school]").forEach(function(btn){
     btn.addEventListener("click", function(){
       selectedSchoolId = btn.getAttribute("data-school");
+      track("schoolSelections", selectedSchoolId);
       $("e-school").classList.remove("show");
       renderSchoolGrid(); updateSummary();
       setSteps(2, 1);
@@ -1225,14 +1415,15 @@ function fieldOk(id, errId, test){
   return ok;
 }
 function validateForm(){
+  var st = db.settings;
   var results = [
     fieldOk("p-name","e-p-name", function(v){ return v.length >= 2; }),
     fieldOk("p-email","e-p-email", function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }),
-    fieldOk("p-phone","e-p-phone", function(v){ return v.replace(/\D/g,"").length >= 10; }),
+    !st.showPhone || fieldOk("p-phone","e-p-phone", function(v){ return v.replace(/\D/g,"").length >= 10; }),
     fieldOk("c-first","e-c-first", function(v){ return v.length >= 1; }),
     fieldOk("c-last","e-c-last", function(v){ return v.length >= 1; }),
-    fieldOk("c-group","e-c-group", function(v){ return v.length >= 1; }),
-    fieldOk("c-level","e-c-level", function(v){ return v.length >= 1; })
+    !st.showGroup || fieldOk("c-group","e-c-group", function(v){ return v.length >= 1; }),
+    !st.showLevel || fieldOk("c-level","e-c-level", function(v){ return v.length >= 1; })
   ];
   var selSchool = selectedSchoolId ? schoolById(selectedSchoolId) : null;
   var schoolOk = !!selSchool && schoolStatus(selSchool).state === "open";
@@ -1254,15 +1445,16 @@ $("btn-continue").addEventListener("click", function(){
     id: uid(), schoolId: sc.id, schoolName: sc.name, price: sc.price,
     parentName: $("p-name").value.trim(),
     email: $("p-email").value.trim(),
-    phone: $("p-phone").value.trim(),
+    phone: db.settings.showPhone ? $("p-phone").value.trim() : "",
     childFirst: $("c-first").value.trim(),
     childLast: $("c-last").value.trim(),
-    group: $("c-group").value.trim(),
-    level: $("c-level").value,
+    group: db.settings.showGroup ? $("c-group").value.trim() : "—",
+    level: db.settings.showLevel ? $("c-level").value : "Non précisé",
     status: "waiting", example: false, confirmCode: makeConfirmCode(),
     createdAt: new Date().toISOString(), presence: {}
   };
   db.regs.unshift(reg); save();
+  track("registrations", sc.id);
   notifyAdmin("Nouvelle inscription", reg.childFirst + " " + reg.childLast + " — " + reg.schoolName + " (groupe " + reg.group + ")");
   pendingRegId = reg.id;
   showPayment(sc, reg);
@@ -1309,6 +1501,7 @@ function showPayment(sc, reg){
   var paid = $("btn-paid");
   if(paid) paid.addEventListener("click", function(){
     reg.status = "paid"; save();
+    track("payments", reg.schoolId);
     notifyAdmin("Inscription payée", reg.childFirst + " " + reg.childLast + " — " + reg.schoolName);
     showConfirmation(reg, true);
   });
@@ -1442,7 +1635,7 @@ document.querySelectorAll("[data-atab]").forEach(function(btn){
     document.querySelectorAll("[data-atab]").forEach(function(b){
       b.setAttribute("aria-selected", b === btn ? "true" : "false");
     });
-    ["regs","presence","schools","parents","notifications"].forEach(function(name){
+    ["regs","presence","schools","parents","notifications","stats","formulaire"].forEach(function(name){
       $("atab-" + name).classList.toggle("hidden", name !== btn.getAttribute("data-atab"));
     });
     renderAdmin();
@@ -1525,12 +1718,74 @@ function renderRegs(){
         "<div><span>Inscrit le</span>" + date + "</div>" +
       "</div>" +
       '<div class="reg-actions">' +
+        '<button type="button" class="btn btn-blue small" data-edit-reg="' + r.id + '">Modifier l\'inscription</button>' +
         '<button type="button" class="btn btn-ghost small" data-toggle-status="' + r.id + '">' +
           (paid ? "Remettre en attente" : "Marquer comme payé") + "</button>" +
         '<button type="button" class="btn btn-danger small" data-delete-reg="' + r.id + '">Supprimer l\'inscription</button>' +
-      "</div></article>";
+      "</div>" +
+      '<form class="edit-reg hidden" data-edit-form="' + r.id + '">' +
+        '<div class="edit-grid">' +
+          '<div><label>Nom du parent</label><input type="text" data-ef="parentName" value="' + esc(r.parentName) + '"></div>' +
+          '<div><label>Courriel du parent</label><input type="email" data-ef="email" value="' + esc(r.email) + '"></div>' +
+          '<div><label>Téléphone</label><input type="tel" data-ef="phone" value="' + esc(r.phone) + '"></div>' +
+          '<div><label>Prénom de l\'enfant</label><input type="text" data-ef="childFirst" value="' + esc(r.childFirst) + '"></div>' +
+          '<div><label>Nom de l\'enfant</label><input type="text" data-ef="childLast" value="' + esc(r.childLast) + '"></div>' +
+          '<div><label>Groupe / classe</label><input type="text" data-ef="group" value="' + esc(r.group) + '"></div>' +
+          '<div><label>Niveau scolaire</label><input type="text" data-ef="level" value="' + esc(r.level) + '"></div>' +
+          '<div><label>École</label><select data-ef="schoolId">' +
+            db.schools.map(function(sc){ return '<option value="' + sc.id + '"' + (sc.id === r.schoolId ? ' selected' : '') + '>' + esc(sc.name) + '</option>'; }).join("") +
+            (schoolById(r.schoolId) ? "" : '<option value="' + r.schoolId + '" selected>' + esc(r.schoolName) + ' (école supprimée)</option>') +
+          '</select></div>' +
+          '<div><label>Statut</label><select data-ef="status">' +
+            '<option value="paid"' + (paid ? ' selected' : '') + '>Payé</option>' +
+            '<option value="waiting"' + (!paid ? ' selected' : '') + '>En attente de paiement</option>' +
+          '</select></div>' +
+        '</div>' +
+        '<div class="reg-actions">' +
+          '<button type="submit" class="btn btn-primary small">Enregistrer les modifications</button>' +
+          '<button type="button" class="btn btn-ghost small" data-cancel-edit="' + r.id + '">Annuler</button>' +
+        '</div>' +
+      '</form></article>';
   }).join("");
 
+  $("reg-list").querySelectorAll("[data-edit-reg]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var form = $("reg-list").querySelector('[data-edit-form="' + btn.getAttribute("data-edit-reg") + '"]');
+      if(form) form.classList.toggle("hidden");
+    });
+  });
+  $("reg-list").querySelectorAll("[data-cancel-edit]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var form = $("reg-list").querySelector('[data-edit-form="' + btn.getAttribute("data-cancel-edit") + '"]');
+      if(form) form.classList.add("hidden");
+    });
+  });
+  $("reg-list").querySelectorAll("[data-edit-form]").forEach(function(form){
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var r = db.regs.filter(function(x){ return x.id === form.getAttribute("data-edit-form"); })[0];
+      if(!r) return;
+      function val(f){ var el = form.querySelector('[data-ef="' + f + '"]'); return el ? el.value.trim() : ""; }
+      if(!val("parentName") || !val("childFirst") || !val("childLast")){
+        toast("Le parent, le prénom et le nom de l'enfant ne peuvent pas être vides."); return;
+      }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email"))){
+        toast("Entrez un courriel valide pour le parent."); return;
+      }
+      r.parentName = val("parentName"); r.email = val("email"); r.phone = val("phone");
+      r.childFirst = val("childFirst"); r.childLast = val("childLast");
+      r.group = val("group") || "—"; r.level = val("level") || "Non précisé";
+      var sc = schoolById(val("schoolId"));
+      if(sc){ r.schoolId = sc.id; r.schoolName = sc.name; r.price = sc.price; }
+      r.status = val("status") === "paid" ? "paid" : "waiting";
+      r.example = false;
+      /* Le compte parent suit l'inscription modifiée */
+      var acc = accountForReg(r.id);
+      if(acc){ acc.username = r.childFirst + " " + r.childLast; acc.email = r.email; }
+      save(); renderAdmin();
+      toast("Inscription de " + r.childFirst + " " + r.childLast + " modifiée.");
+    });
+  });
   $("reg-list").querySelectorAll("[data-toggle-status]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var r = db.regs.filter(function(x){ return x.id === btn.getAttribute("data-toggle-status"); })[0];
@@ -1550,7 +1805,9 @@ function renderRegs(){
         }, 3500);
         return;
       }
-      db.regs = db.regs.filter(function(x){ return x.id !== btn.getAttribute("data-delete-reg"); });
+      var delId = btn.getAttribute("data-delete-reg");
+      db.regs = db.regs.filter(function(x){ return x.id !== delId; });
+      db.accounts = db.accounts.filter(function(a){ return a.regId !== delId; });
       save(); renderAdmin();
       toast("Inscription supprimée.");
     });
@@ -1877,6 +2134,132 @@ $("btn-sim-reset").addEventListener("click", function(){
   toast("Simulations réinitialisées pour cette école.");
 });
 
+/* ---- Statistiques (admin) ---- */
+function pct(part, total){ return total > 0 ? Math.round(part / total * 100) : 0; }
+function barRow(label, value, max, cls){
+  var w = max > 0 ? Math.max(2, Math.round(value / max * 100)) : 0;
+  return '<div class="bar-row"><span>' + esc(label) + '</span>' +
+    '<div class="bar-track"><div class="bar-fill ' + (cls || "") + '" style="width:' + w + '%"></div></div>' +
+    '<span class="bar-val">' + value + '</span></div>';
+}
+function renderAnalytics(){
+  var a = db.analytics;
+  var convVisit = pct(a.registrations, a.pageViews);
+  var convPay = pct(a.payments, a.registrations);
+  $("analytics-stats").innerHTML =
+    '<div class="stat cyan"><div class="num">' + a.pageViews + '</div><div class="lbl">Visites de la page inscription</div></div>' +
+    '<div class="stat green"><div class="num">' + convVisit + ' %</div><div class="lbl">Conversion visite → inscription</div></div>' +
+    '<div class="stat gold"><div class="num">' + convPay + ' %</div><div class="lbl">Conversion inscription → paiement</div></div>';
+  var funnel = [
+    ["Visites de la page", a.pageViews, ""],
+    ["Formulaires commencés", a.formStarts, ""],
+    ["Inscriptions complétées", a.registrations, "gold"],
+    ["Paiements", a.payments, "green"],
+    ["Ouvertures du portail parent", a.portalOpens, ""],
+    ["Clics « Télécharger le portail »", a.downloadClicks, "gold"],
+    ["Jeu ouvert dans le portail", a.gameOpens, "green"],
+    ["Sondages de fin de session", a.surveys, ""]
+  ];
+  var maxF = Math.max.apply(null, funnel.map(function(x){ return x[1]; }).concat([1]));
+  $("analytics-funnel").innerHTML = funnel.map(function(x){ return barRow(x[0], x[1], maxF, x[2]); }).join("");
+  $("analytics-funnel-note").textContent =
+    "Sur " + a.pageViews + " visite(s), " + a.formStarts + " formulaire(s) commencé(s), " +
+    a.registrations + " inscription(s) et " + a.payments + " paiement(s).";
+  var maxT = Math.max.apply(null, PORTAL_TABS.map(function(t){ return a.tabs[t]; }).concat([1]));
+  $("analytics-tabs").innerHTML = PORTAL_TABS.map(function(t){
+    return barRow(PORTAL_TAB_LABELS[t], a.tabs[t], maxT, t === "jeux" ? "green" : "");
+  }).join("");
+  $("analytics-schools").innerHTML = db.schools.map(function(sc){
+    var regs = regsOfSchool(sc.id).filter(function(r){ return !r.example; });
+    var paid = regs.filter(function(r){ return r.status === "paid"; }).length;
+    var sel = (a.bySchool[sc.id] && a.bySchool[sc.id].selections) || 0;
+    return '<tr><td>' + esc(sc.name) + '</td><td>' + sel + '</td><td>' + regs.length + '</td><td>' + paid + '</td><td>' + pct(paid, regs.length) + ' %</td></tr>';
+  }).join("");
+}
+$("btn-analytics-reset").addEventListener("click", function(){
+  var btn = $("btn-analytics-reset");
+  if(!btn.classList.contains("confirming")){
+    btn.classList.add("confirming");
+    btn.textContent = "Confirmer la remise à zéro des statistiques ?";
+    setTimeout(function(){ if(btn.isConnected){ btn.classList.remove("confirming"); btn.textContent = "Remettre les statistiques à zéro"; } }, 4000);
+    return;
+  }
+  db.analytics = blankAnalytics(); save();
+  btn.classList.remove("confirming"); btn.textContent = "Remettre les statistiques à zéro";
+  renderAnalytics();
+  toast("Statistiques remises à zéro.");
+});
+
+/* ---- Formulaire (admin) ---- */
+var SETTING_FIELDS = [
+  ["kicker","set-kicker"],["title","set-title"],["intro","set-intro"],
+  ["parentTitle","set-parent-title"],["parentSub","set-parent-sub"],
+  ["childTitle","set-child-title"],["childSub","set-child-sub"],
+  ["schoolTitle","set-school-title"],["schoolSub","set-school-sub"],
+  ["summaryTitle","set-summary-title"],["continueLabel","set-continue-label"]
+];
+var SETTING_CHECKS = [
+  ["showPhone","set-show-phone"],["showGroup","set-show-group"],["showLevel","set-show-level"],
+  ["showSearch","set-show-search"],["showSummary","set-show-summary"]
+];
+function renderFormSettings(){
+  SETTING_FIELDS.forEach(function(pair){ $(pair[1]).value = db.settings[pair[0]]; });
+  SETTING_CHECKS.forEach(function(pair){ $(pair[1]).checked = !!db.settings[pair[0]]; });
+}
+$("form-settings-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  SETTING_FIELDS.forEach(function(pair){
+    var v = $(pair[1]).value.trim();
+    db.settings[pair[0]] = v || DEFAULT_SETTINGS[pair[0]];
+  });
+  SETTING_CHECKS.forEach(function(pair){ db.settings[pair[0]] = $(pair[1]).checked; });
+  save(); applySettings(); renderFormSettings();
+  toast("Formulaire des parents mis à jour.");
+});
+$("btn-form-settings-reset").addEventListener("click", function(){
+  db.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+  save(); applySettings(); renderFormSettings();
+  toast("Textes du formulaire remis par défaut.");
+});
+
+/* ---- Télécharger la gestion (application) ---- */
+function setupAdminManifest(){
+  try{
+    var start = window.location.pathname + "?gestion=1";
+    var manifest = {
+      name: "Gestion Astronaute Jeunesse",
+      short_name: "Gestion AJ",
+      description: "Gestion des inscriptions Astronaute Jeunesse",
+      start_url: start,
+      scope: window.location.pathname,
+      display: "standalone",
+      background_color: "#050f2c",
+      theme_color: "#050f2c",
+      icons: []
+    };
+    var blob = new Blob([JSON.stringify(manifest)], {type: "application/manifest+json"});
+    var link = document.createElement("link");
+    link.rel = "manifest"; link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+    [["apple-mobile-web-app-capable","yes"],["apple-mobile-web-app-title","Gestion AJ"],
+     ["apple-mobile-web-app-status-bar-style","black-translucent"],["mobile-web-app-capable","yes"],
+     ["theme-color","#050f2c"]].forEach(function(pair){
+      var m = document.createElement("meta"); m.name = pair[0]; m.content = pair[1];
+      document.head.appendChild(m);
+    });
+  }catch(e){ /* prototype : les instructions d'installation restent affichées */ }
+}
+$("btn-dl-admin").addEventListener("click", function(){
+  var prompt = window.__ajInstallPrompt;
+  if(prompt && prompt.prompt){
+    prompt.prompt();
+    if(prompt.userChoice) prompt.userChoice.then(function(){ window.__ajInstallPrompt = null; });
+  } else {
+    toast("Sur iPhone : Partager → Sur l'écran d'accueil. Sur Android : trois points → Installer l'application.");
+    $("admin-download-card").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+});
+
 function renderAdmin(){
   if(!adminUnlocked) return;
   renderStats();
@@ -1891,6 +2274,8 @@ function renderAdmin(){
   renderAdminSchools();
   renderParents();
   renderNotifications();
+  renderAnalytics();
+  renderFormSettings();
 }
 
 /* ============ Démarrage ============ */
@@ -1898,9 +2283,18 @@ var today = new Date();
 $("pres-date").value = today.getFullYear() + "-" +
   String(today.getMonth() + 1).padStart(2, "0") + "-" +
   String(today.getDate()).padStart(2, "0");
+applySettings();
+setupAdminManifest();
 renderSchoolGrid();
 updateSummary();
 updateNotifBadge();
+if(!/[?&]gestion=1(&|$)/.test(window.location.search)) track("pageViews");
+var formStarted = false;
+$("reg-form").addEventListener("input", function(){
+  if(formStarted) return;
+  formStarted = true;
+  track("formStarts");
+});
 setSteps(1, 0);
 if(/[?&]gestion=1(&|$)/.test(window.location.search)) showView("admin");
 })();
