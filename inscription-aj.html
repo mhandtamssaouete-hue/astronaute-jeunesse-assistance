@@ -426,9 +426,9 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 
   <div class="portal-banner" aria-label="Le portail de votre enfant">
     <div>
-      <p class="pb-kicker">Inclus avec l'inscription</p>
-      <h2>Après l'inscription, vous aurez le portail de votre enfant</h2>
-      <p>Session, informations à venir et espace jeux et quiz, tout au même endroit. <b>Ajoutez-le à l'écran d'accueil de votre téléphone, comme une application</b> : un seul clic pour y entrer, sans chercher le site chaque fois.</p>
+      <p class="pb-kicker">Le portail de votre enfant, en 3 étapes</p>
+      <h2>1. Inscrivez votre enfant<br>2. Payez<br>3. Téléchargez le portail de votre enfant sur votre téléphone</h2>
+      <p>Le portail s'ouvre <b>après l'inscription et le paiement</b> : session, informations à venir et espace jeux et quiz, tout au même endroit. <b>Comment le télécharger :</b> après le paiement, ouvrez <b>parents.astronautejeunesse.ca</b> sur votre téléphone, puis <b>iPhone :</b> Partager → Sur l'écran d'accueil → Ajouter. <b>Android :</b> trois points → Installer l'application → Installer. Ensuite, un seul clic sur l'icône, comme une application.</p>
     </div>
     <div class="pb-phone" aria-hidden="true">
       <p class="pb-title">Portail de votre enfant</p>
@@ -690,7 +690,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v4</span>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v5</span>
 </footer>
 </main>
 
@@ -897,6 +897,8 @@ function dlCardHTML(btnId, first){
       '<div class="dl-os"><b>iPhone (Safari)</b><ol><li>Touchez <b>Partager</b> (le carré avec une flèche)</li><li>Choisissez <b>Sur l’écran d’accueil</b></li><li>Touchez <b>Ajouter</b></li></ol></div>' +
       '<div class="dl-os"><b>Android (Chrome)</b><ol><li>Touchez les <b>trois points</b> en haut à droite</li><li>Choisissez <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b></li><li>Touchez <b>Installer / Ajouter</b></li></ol></div>' +
     '</div>' +
+    '<p><b>L\'application du portail :</b> <a href="https://parents.astronautejeunesse.ca" target="_blank" rel="noopener">parents.astronautejeunesse.ca</a><br>Ouvrez ce lien sur votre téléphone, puis suivez les étapes ci-dessus pour l\'installer comme une application.</p>' +
+    '<a class="btn btn-primary" href="https://parents.astronautejeunesse.ca" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px">Ouvrir l\'application du portail</a>' +
     '<button class="btn btn-primary" id="' + btnId + '" type="button">Télécharger le portail</button>' +
   '</div>';
 }
