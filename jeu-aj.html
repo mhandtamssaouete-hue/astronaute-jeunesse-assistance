@@ -201,6 +201,8 @@
 #aj-academy .answer.wrong{border-color:var(--red);background:linear-gradient(155deg,rgba(255,107,122,.25),rgba(13,33,71,.95))}
 #aj-academy .answer.wrong .letter{background:var(--red);color:#3d0a10;border-color:var(--red)}
 #aj-academy .answer:disabled{cursor:default;opacity:.92}
+#aj-academy .quiz-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+#aj-academy .quiz-actions .btn.primary{flex:1 1 100%;padding:16px 18px;font-size:18px;border-radius:16px}
 #aj-academy .feedback{margin-top:15px;padding:16px 18px;border-radius:15px;border:1px solid rgba(92,205,244,.55);background:rgba(10,40,71,.85);line-height:1.6;animation:aj-fade .35s ease}
 #aj-academy .feedback b.head{display:block;font-family:"Baloo 2",sans-serif;font-size:19px;margin-bottom:4px}
 #aj-academy .feedback.good b.head{color:#8ff5c8}
@@ -795,13 +797,13 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
         </div>
         <h2 id="question"></h2>
         <div id="answers"></div>
-        <div id="quiz-feedback" class="feedback hidden" aria-live="polite"></div>
-        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn primary hidden" id="next-question">Question suivante</button>
-          <button class="btn primary hidden" id="next-level">Niveau suivant</button>
+        <div class="quiz-actions">
+          <button class="btn primary big hidden" id="next-question">Question suivante</button>
+          <button class="btn primary big hidden" id="next-level">Niveau suivant</button>
           <button class="btn hidden" id="restart-quiz">Refaire ce niveau</button>
           <button class="btn hidden" id="quiz-back-levels">Choisir un niveau</button>
         </div>
+        <div id="quiz-feedback" class="feedback hidden" aria-live="polite"></div>
       </div>
     </div>
   </section>
