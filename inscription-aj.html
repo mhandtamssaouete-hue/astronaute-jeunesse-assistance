@@ -439,19 +439,6 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
   </div>
 
 
-  <div class="portal-banner" aria-label="Le portail de votre enfant">
-    <div>
-      <p class="pb-kicker">Le portail de votre enfant, en 3 étapes</p>
-      <h2>1. Inscrivez votre enfant<br>2. Payez<br>3. Téléchargez le portail de votre enfant sur votre téléphone</h2>
-      <p>Le portail s'ouvre <b>après l'inscription et le paiement</b> : session, informations à venir et espace jeux et quiz, tout au même endroit. <b>Comment le télécharger :</b> après le paiement, ouvrez <b>parents.astronautejeunesse.ca</b> sur votre téléphone, puis <b>iPhone :</b> Partager → Sur l'écran d'accueil → Ajouter. <b>Android :</b> trois points → Installer l'application → Installer. Ensuite, un seul clic sur l'icône, comme une application.</p>
-    </div>
-    <div class="pb-phone" aria-hidden="true">
-      <p class="pb-title">Portail de votre enfant</p>
-      <div class="pb-tabs"><span>Accueil</span><span>Session</span><span>Informations</span><span>Jeux</span></div>
-      <p class="pb-home">Sur votre téléphone, comme une application</p>
-    </div>
-  </div>
-
   <div id="parent-flow" class="layout">
     <div>
       <form id="reg-form" novalidate>
@@ -729,7 +716,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v6</span>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v7</span>
 </footer>
 </main>
 
@@ -1027,6 +1014,24 @@ function bindDlButton(btn, reg){
     }
   });
 }
+
+function loadAJGame(slot){
+  if(!slot || slot.dataset.loaded) return;
+  slot.dataset.loaded = "1";
+  slot.innerHTML = '<p style="padding:28px;text-align:center;font-weight:800">Chargement du jeu…</p>';
+  fetch("https://raw.githubusercontent.com/mhandtamssaouete-hue/astronaute-jeunesse-assistance/main/jeu-aj.html?v=" + Date.now(), {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function(html){
+      slot.innerHTML = html;
+      slot.querySelectorAll("script").forEach(function(old){
+        var sc = document.createElement("script");
+        if(old.src) sc.src = old.src; else sc.textContent = old.textContent;
+        old.replaceWith(sc);
+      });
+    })
+    .catch(function(){ slot.dataset.loaded=""; slot.innerHTML = '<p style="padding:28px;text-align:center;font-weight:800">Le jeu n\'a pas pu charger. Vérifiez votre connexion puis rouvrez l\'onglet Jeux.</p>'; });
+}
+
 function renderAccount(){
   var acc = currentAccount();
   $("account-login").classList.toggle("hidden", !!acc);
@@ -1087,7 +1092,7 @@ function renderAccount(){
       page("jeux",
         '<h3 style="margin:0 0 6px;font-size:21px">Jeux</h3>' +
         '<p class="sub2" style="margin-bottom:12px">L\u2019espace jeux et quiz, directement dans ton portail.</p>' +
-        '<iframe class="game-frame" src="https://www.astronautejeunesse.ca/espace-jeux-et-quiz" title="Espace jeux et quiz Astronaute Jeunesse" loading="lazy" allow="fullscreen"></iframe>') +
+        '<div id="aj-game-slot" class="game-frame" style="height:auto;min-height:520px;overflow:hidden"></div>') +
       page("compte",
         '<h3 style="margin:0 0 14px;font-size:21px">Compte</h3>' +
         '<div class="recap" style="margin-top:0">' +
@@ -1111,6 +1116,7 @@ function renderAccount(){
   space.querySelectorAll("[data-pnav]").forEach(function(btn){
     btn.addEventListener("click", function(){ portalPage = btn.getAttribute("data-pnav"); recordTabVisit(portalPage); renderAccount(); window.scrollTo({top:0, behavior:"smooth"}); });
   });
+  if(portalPage === "jeux") loadAJGame($("aj-game-slot"));
   space.querySelectorAll("[data-goto]").forEach(function(btn){
     btn.addEventListener("click", function(){ portalPage = btn.getAttribute("data-goto"); recordTabVisit(portalPage); renderAccount(); window.scrollTo({top:0, behavior:"smooth"}); });
   });
@@ -1318,7 +1324,7 @@ function showConfirmation(reg, paid){
   var box = $("confirm-box");
   box.innerHTML =
     '<div class="big-check">' + CHECK_SVG + "</div>" +
-    "<h2>" + (paid ? "Inscription confirmée !" : "Inscription enregistrée") + "</h2>" +
+    "<h2>" + (paid ? "Paiement réussi !" : "Inscription enregistrée") + "</h2>" +
     "<p>" + (paid
       ? "<b>" + esc(reg.childFirst) + "</b> est inscrit à Astronaute Jeunesse à l'école <b>" + esc(reg.schoolName) + "</b>. " +
         "Son nom est maintenant dans la liste de présence. Votre code de confirmation de session vous a été envoyé par courriel à <b>" + esc(reg.email) + "</b>. (Simulation prototype)"
@@ -1331,7 +1337,15 @@ function showConfirmation(reg, paid){
       '<div class="sum-row"><span>Statut</span><b>' + (paid ? "Payé" : "En attente de paiement") + "</b></div>" +
       '<div class="sum-row" style="border-bottom:0"><span>Code de confirmation</span><b class="confirm-code">' + esc(confirmCodeOf(reg)) + '</b></div>' +
     "</div>" +
-    (paid ? dlCardHTML("btn-dl-portal-confirm", true) : "") +
+    (paid ?
+      '<div class="recap" style="text-align:left">' +
+        '<h3 style="margin:0 0 10px">Votre portail de parent, en 3 étapes</h3>' +
+        '<p style="margin:6px 0">✅ <b>1. Inscrivez votre enfant</b> — fait</p>' +
+        '<p style="margin:6px 0">✅ <b>2. Payez</b> — fait, paiement réussi</p>' +
+        '<p style="margin:6px 0">📱 <b>3. Téléchargez le portail de votre enfant sur votre téléphone</b> — à faire maintenant, juste en dessous</p>' +
+        '<p style="margin:10px 0 0">Session, informations à venir et espace jeux et quiz, tout au même endroit, comme une application.</p>' +
+      '</div>' +
+      dlCardHTML("btn-dl-portal-confirm", true) : "") +
     (paid && !accountForReg(reg.id) ?
       '<div class="account-box">' +
         "<h3>Créez votre compte parent</h3>" +
