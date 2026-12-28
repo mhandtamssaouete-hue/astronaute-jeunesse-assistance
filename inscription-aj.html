@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Inscription — Astronaute Jeunesse (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050b20; --bg2:#081331; --panel:#0c1a40; --panel2:#101f4d;
+  --line:rgba(125,170,255,.22); --line2:rgba(125,170,255,.38);
+  --text:#eef3ff; --muted:#a9bce4; --faint:#7e93c4;
+  --cyan:#3ec6ff; --blue:#2f7bff; --gold:#ffc94d; --gold2:#ffb020;
+  --green:#2fd68f; --red:#ff7a7a; --paypal:#ffc439; --paypal-ink:#003087;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text);
+  font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 8%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 32% 22%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 58% 6%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 76% 18%, rgba(255,255,255,.65) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 90% 30%, rgba(255,255,255,.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 42%, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 44% 38%, rgba(255,255,255,.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 68% 52%, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(900px 520px at 85% -10%, rgba(47,123,255,.34), transparent 62%),
+    radial-gradient(760px 480px at -10% 22%, rgba(62,198,255,.16), transparent 60%),
+    linear-gradient(180deg, var(--bg2), var(--bg) 340px);
+  background-attachment:fixed;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  min-height:100vh;
+}
+h1,h2,h3,.display{font-family:"Outfit","Public Sans",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan); outline-offset:2px; border-radius:8px}
+.wrap{max-width:1180px; margin:0 auto; padding:0 18px 72px}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  background:rgba(5,11,32,.86); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1180px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:11px; min-height:44px}
+.brand-mark{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#1746b8,#0a2566); border:1px solid var(--line2)}
+.brand-mark svg{width:24px;height:24px}
+.brand b{font-family:"Outfit",sans-serif; font-size:17px; letter-spacing:.01em; display:block; line-height:1.1}
+.brand span{font-size:12px; color:var(--muted)}
+.brand .proto-tag{margin-left:2px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  color:#2a1a00; background:var(--gold); border-radius:999px; padding:4px 10px}
+.tabs{margin-left:auto; display:flex; gap:6px; background:rgba(12,26,64,.8); border:1px solid var(--line); border-radius:999px; padding:5px}
+.tabs button{
+  border:0; background:transparent; color:var(--muted); font-weight:600; font-size:14.5px;
+  padding:10px 18px; border-radius:999px; min-height:44px; display:inline-flex; align-items:center; gap:8px;
+}
+.tabs button svg{width:17px;height:17px}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--blue),#1a5ce0); color:#fff; box-shadow:0 6px 18px rgba(47,123,255,.4)}
+
+/* ---------- Hero ---------- */
+.hero{padding:44px 0 8px; max-width:760px}
+.hero .kicker{color:var(--cyan); font-weight:700; font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin:0 0 12px}
+.hero h1{font-size:clamp(34px,6vw,56px); line-height:1.04; margin:0 0 14px; font-weight:800}
+.hero h1 em{font-style:normal; color:var(--gold)}
+.hero p{color:var(--muted); font-size:17px; line-height:1.6; margin:0}
+.steps{display:flex; gap:8px; flex-wrap:wrap; margin:26px 0 30px; padding:0; list-style:none}
+.steps li{display:flex; align-items:center; gap:9px; color:var(--faint); font-weight:600; font-size:14px;
+  border:1px solid var(--line); border-radius:999px; padding:8px 15px 8px 9px; background:rgba(12,26,64,.55)}
+.steps .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#16295e;color:var(--muted);font-size:13px;font-weight:700}
+.steps li.on{color:var(--text); border-color:var(--line2)}
+.steps li.on .n{background:var(--blue); color:#fff}
+.steps li.done{color:var(--green)}
+.steps li.done .n{background:rgba(47,214,143,.18); color:var(--green)}
+
+/* ---------- Layout / panels ---------- */
+.layout{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:22px; align-items:start}
+.panel{background:linear-gradient(180deg,rgba(16,31,77,.92),rgba(10,22,56,.94));
+  border:1px solid var(--line); border-radius:var(--radius); padding:26px}
+.panel + .panel{margin-top:22px}
+.panel h2{margin:0 0 4px; font-size:21px; font-weight:700; display:flex; align-items:center; gap:10px}
+.panel h2 .step-n{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--blue);color:#fff;
+  display:grid;place-items:center;font-size:15px;font-weight:700}
+.panel .sub{color:var(--muted); font-size:14.5px; margin:0 0 20px 40px; line-height:1.55}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.field{display:flex; flex-direction:column; gap:7px}
+.field.full{grid-column:1/-1}
+label{font-weight:600; font-size:14px}
+label .req{color:var(--gold)}
+.hint{font-size:12.5px; color:var(--faint)}
+input,select,textarea{
+  background:#081636; border:1px solid var(--line2); color:var(--text);
+  border-radius:12px; padding:13px 14px; min-height:50px; width:100%; font-size:16px;
+}
+input::placeholder{color:#5f76a8}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan); outline:2px solid rgba(62,198,255,.35); outline-offset:0}
+input.err,select.err{border-color:var(--red)}
+.err-msg{color:var(--red); font-size:13px; font-weight:600; display:none}
+.err-msg.show{display:block}
+
+/* ---------- School picker ---------- */
+.school-search{margin-bottom:14px}
+.schools{display:grid; grid-template-columns:repeat(auto-fill,minmax(205px,1fr)); gap:11px}
+.school{
+  text-align:left; background:#081636; border:1.5px solid var(--line); color:var(--text);
+  border-radius:14px; padding:15px 16px; min-height:76px; display:flex; flex-direction:column; gap:5px;
+  transition:border-color .15s, background .15s, transform .15s;
+}
+.school:hover{border-color:var(--line2)}
+.school .sname{font-weight:700; font-size:15.5px; line-height:1.3; display:flex; justify-content:space-between; gap:8px; align-items:flex-start}
+.school .sprice{color:var(--gold); font-weight:700; font-size:14.5px}
+.school .sprice.tbc{color:var(--faint); font-weight:600}
+.school .check{width:22px;height:22px;flex:0 0 22px;border-radius:50%;border:2px solid var(--line2);
+  display:grid;place-items:center;color:transparent}
+.school .check svg{width:13px;height:13px}
+.school[aria-checked="true"]{border-color:var(--cyan); background:linear-gradient(160deg,rgba(47,123,255,.28),rgba(8,22,54,.9));
+  box-shadow:0 0 0 1px var(--cyan), 0 10px 26px rgba(47,123,255,.28)}
+.school[aria-checked="true"] .check{background:var(--cyan); border-color:var(--cyan); color:#04263b}
+.no-result{color:var(--muted); padding:14px 2px; display:none}
+.school[disabled]{opacity:.55; cursor:not-allowed}
+.school[disabled]:hover{border-color:var(--line)}
+.school .badge{display:inline-block; align-self:flex-start; font-size:12px; font-weight:700;
+  padding:3px 9px; border-radius:999px; background:rgba(255,90,90,.16); color:#ff9a9a;
+  border:1px solid rgba(255,90,90,.45)}
+.school .badge.soon{background:rgba(255,201,77,.13); color:var(--gold); border-color:rgba(255,201,77,.5)}
+
+/* ---------- Summary / buttons ---------- */
+.summary{position:sticky; top:86px}
+.summary h2{font-size:18px}
+.sum-row{display:flex; justify-content:space-between; gap:14px; padding:11px 0; border-bottom:1px dashed var(--line); font-size:14.5px}
+.sum-row span:first-child{color:var(--muted)}
+.sum-row b{text-align:right}
+.sum-total{display:flex; justify-content:space-between; align-items:baseline; padding:16px 0 4px}
+.sum-total span{color:var(--muted); font-weight:600}
+.sum-total .amount{font-family:"Outfit",sans-serif; font-size:34px; font-weight:800; color:var(--gold)}
+.sum-total .amount.tbc{font-size:19px; color:var(--faint)}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  border:0; border-radius:13px; padding:15px 22px; min-height:54px;
+  font-weight:700; font-size:16px; text-decoration:none; width:100%;
+  transition:filter .15s, transform .1s;
+}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:19px;height:19px;flex:0 0 19px}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#2a1a00; box-shadow:0 10px 26px rgba(255,176,32,.28)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-blue{background:linear-gradient(135deg,var(--blue),#1a5ce0); color:#fff; box-shadow:0 10px 26px rgba(47,123,255,.35)}
+.btn-ghost{background:transparent; border:1.5px solid var(--line2); color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan)}
+.btn-paypal{background:var(--paypal); color:var(--paypal-ink); font-size:17px}
+.btn-paypal .pp{font-style:italic; font-weight:800; letter-spacing:-.01em}
+.btn-paypal .pp i{font-style:italic; color:#0070ba}
+.btn[disabled]{opacity:.45; cursor:not-allowed; box-shadow:none}
+.btn.small{width:auto; min-height:44px; padding:10px 16px; font-size:14px; border-radius:11px}
+.secure-note{display:flex; gap:8px; color:var(--faint); font-size:12.5px; line-height:1.5; margin-top:14px}
+.secure-note svg{width:15px;height:15px;flex:0 0 15px;margin-top:2px}
+
+/* ---------- Payment / confirmation ---------- */
+.pay-box{border:1.5px solid rgba(255,196,57,.45); background:rgba(255,196,57,.07);
+  border-radius:var(--radius); padding:24px; margin-top:22px}
+.pay-box h3{margin:0 0 8px; font-size:19px}
+.pay-box p{color:var(--muted); line-height:1.6; margin:0 0 18px; font-size:15px}
+.pay-actions{display:flex; flex-direction:column; gap:11px}
+.sim-note{font-size:13px; color:var(--gold); background:rgba(255,201,77,.1); border:1px dashed rgba(255,201,77,.5);
+  border-radius:11px; padding:11px 14px; line-height:1.55}
+.confirm{text-align:center; padding:52px 26px}
+.confirm .big-check{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;
+  background:rgba(47,214,143,.15); border:2px solid var(--green); display:grid; place-items:center; color:var(--green)}
+.confirm .big-check svg{width:42px;height:42px}
+.confirm h2{justify-content:center; font-size:28px; margin-bottom:10px}
+.confirm p{color:var(--muted); line-height:1.65; max-width:520px; margin:0 auto 8px; font-size:16px}
+.recap{max-width:460px; margin:24px auto 28px; text-align:left; background:#081636; border:1px solid var(--line);
+  border-radius:14px; padding:6px 20px}
+.confirm .actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+.confirm .actions .btn{width:auto}
+
+/* ---------- Admin ---------- */
+.lock-card{max-width:440px; margin:56px auto 0; text-align:center; padding:38px 30px}
+.lock-card .lock-ic{width:66px;height:66px;margin:0 auto 18px;border-radius:50%;
+  background:rgba(47,123,255,.16); border:1.5px solid var(--line2); display:grid;place-items:center;color:var(--cyan)}
+.lock-card .lock-ic svg{width:30px;height:30px}
+.lock-card h2{justify-content:center; font-size:24px; margin-bottom:8px}
+.lock-card p{color:var(--muted); line-height:1.6; margin:0 0 20px}
+.demo-pass{display:inline-block; background:rgba(255,201,77,.12); border:1px dashed rgba(255,201,77,.55);
+  color:var(--gold); border-radius:10px; padding:9px 16px; font-weight:700; margin-bottom:20px; font-size:15px}
+.lock-card form{display:flex; flex-direction:column; gap:12px}
+
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:6px 0 22px}
+.stat{background:linear-gradient(180deg,rgba(16,31,77,.92),rgba(10,22,56,.94)); border:1px solid var(--line);
+  border-radius:var(--radius); padding:20px}
+.stat .num{font-family:"Outfit",sans-serif; font-size:36px; font-weight:800; line-height:1}
+.stat .lbl{color:var(--muted); font-size:13.5px; font-weight:600; margin-top:7px}
+.stat.gold .num{color:var(--gold)} .stat.green .num{color:var(--green)} .stat.cyan .num{color:var(--cyan)}
+
+.admin-tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px}
+.admin-tabs button{border:1.5px solid var(--line); background:rgba(12,26,64,.7); color:var(--muted);
+  font-weight:700; font-size:14.5px; padding:11px 18px; border-radius:999px; min-height:46px}
+.admin-tabs button[aria-selected="true"]{background:var(--blue); border-color:var(--blue); color:#fff}
+
+.counters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px}
+.counter{border:1.5px solid var(--line); background:#081636; color:var(--text); border-radius:999px;
+  padding:9px 15px; min-height:42px; font-size:13.5px; font-weight:600; display:inline-flex; gap:8px; align-items:center}
+.counter b{background:#16295e; color:var(--cyan); border-radius:999px; padding:1px 9px; font-size:12.5px}
+.counter[aria-pressed="true"]{border-color:var(--cyan); background:rgba(47,123,255,.25)}
+.counter[aria-pressed="true"] b{background:var(--cyan); color:#04263b}
+
+.toolbar{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:12px; margin-bottom:18px}
+.toolbar label{font-size:12.5px; color:var(--muted); display:block; margin-bottom:6px}
+
+.reg-list{display:flex; flex-direction:column; gap:12px}
+.reg{background:#081636; border:1px solid var(--line); border-radius:15px; padding:18px}
+.reg-head{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap}
+.reg-head .who{flex:1; min-width:180px}
+.reg-head .who b{font-size:17px; display:block}
+.reg-head .who span{color:var(--muted); font-size:13.5px}
+.badge{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; letter-spacing:.03em;
+  border-radius:999px; padding:5px 12px; text-transform:uppercase}
+.badge.paid{background:rgba(47,214,143,.16); color:var(--green); border:1px solid rgba(47,214,143,.5)}
+.badge.wait{background:rgba(255,201,77,.13); color:var(--gold); border:1px solid rgba(255,201,77,.5)}
+.badge.example{background:rgba(125,170,255,.14); color:var(--muted); border:1px dashed var(--line2)}
+.reg-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px 20px; margin-top:14px; font-size:14px}
+.reg-grid div span{display:block; color:var(--faint); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; margin-bottom:2px}
+.reg-grid a{color:var(--cyan); text-decoration:none; word-break:break-all}
+.reg-actions{display:flex; gap:9px; flex-wrap:wrap; margin-top:16px}
+.btn-danger{background:transparent; border:1.5px solid rgba(255,122,122,.55); color:var(--red)}
+.btn-danger.confirming{background:rgba(255,122,122,.16)}
+.empty{color:var(--muted); text-align:center; padding:38px 18px; border:1.5px dashed var(--line); border-radius:15px; line-height:1.6}
+
+/* presence */
+.presence-head{display:grid; grid-template-columns:1.3fr 1fr auto auto; gap:12px; align-items:end; margin-bottom:16px}
+.presence-head label{font-size:12.5px; color:var(--muted); display:block; margin-bottom:6px}
+.pres-summary{display:flex; gap:16px; flex-wrap:wrap; color:var(--muted); font-size:14px; font-weight:600; margin-bottom:14px}
+.pres-summary b{color:var(--text)}
+.pres-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center;
+  background:#081636; border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px}
+.pres-row .pwho b{font-size:16px; display:block}
+.pres-row .pwho span{color:var(--muted); font-size:13.5px}
+.seg{display:flex; background:#050f2c; border:1px solid var(--line2); border-radius:999px; padding:4px; gap:4px}
+.seg button{border:0; background:transparent; color:var(--muted); font-weight:700; font-size:13.5px;
+  padding:9px 16px; border-radius:999px; min-height:42px}
+.seg button.on-present{background:var(--green); color:#03240f}
+.seg button.on-absent{background:#e05252; color:#fff}
+
+/* schools admin */
+.school-row{background:#081636; border:1px solid var(--line); border-radius:15px; padding:18px; margin-bottom:12px}
+.school-row .row-grid{display:grid; grid-template-columns:1.2fr .55fr 1.5fr; gap:12px}
+.school-row label{font-size:12.5px; color:var(--muted); display:block; margin-bottom:6px}
+.school-row .row-foot{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px}
+.school-row .count-lbl{color:var(--muted); font-size:13.5px; font-weight:600; margin-right:auto}
+.saved-flash{color:var(--green); font-weight:700; font-size:13.5px; opacity:0; transition:opacity .2s}
+.saved-flash.show{opacity:1}
+
+.toast{position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  transform:translate(-50%,16px); background:#0e2a1c; border:1px solid var(--green);
+  color:#dcfff0; font-weight:600; font-size:14.5px; border-radius:13px; padding:14px 20px;
+  opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:80; max-width:min(92vw,480px); text-align:center;
+  box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+footer{color:var(--faint); font-size:13px; text-align:center; line-height:1.7; padding:34px 18px 8px}
+footer b{color:var(--muted)}
+.hidden{display:none !important}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .summary{position:static; order:2}
+  .stats{grid-template-columns:1fr 1fr}
+  .toolbar{grid-template-columns:1fr}
+  .presence-head{grid-template-columns:1fr 1fr}
+  .school-row .row-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 14px 56px}
+  .hero{padding-top:30px}
+  .panel{padding:20px 16px}
+  .panel .sub{margin-left:0}
+  .grid2{grid-template-columns:1fr}
+  .schools{grid-template-columns:1fr 1fr}
+  .brand span{display:none}
+  .tabs{margin-left:0; width:100%}
+  .tabs button{flex:1; justify-content:center}
+  .pres-row{grid-template-columns:1fr}
+  .seg{width:100%} .seg button{flex:1}
+  .presence-head{grid-template-columns:1fr}
+  .presence-head .btn{width:100%}
+  .confirm .actions .btn{width:100%}
+}
+@media (max-width:380px){ .schools{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ *{transition:none !important; scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffc94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c2.8 2 4.5 5.6 4.5 10l-4.5 3-4.5-3c0-4.4 1.7-8 4.5-10z"/><circle cx="12" cy="9" r="2.1"/><path d="M7.5 12.5 4.5 17l3.4-.6M16.5 12.5l3 4.5-3.4-.6M10 18.5c.4 1.2 1.1 2.2 2 3 .9-.8 1.6-1.8 2-3"/></svg>
+      </div>
+      <div><b>Astronaute Jeunesse</b><span>Inscriptions hiver 2027</span></div>
+      <span class="proto-tag">Prototype</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Vues">
+      <button id="tab-parent" role="tab" aria-selected="true" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Inscription parent
+      </button>
+      <button id="tab-admin" role="tab" aria-selected="false" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Gestion
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= PARENT ================= -->
+<section id="view-parent">
+  <div class="hero">
+    <p class="kicker">Programme d'astronomie parascolaire</p>
+    <h1>Inscrivez votre enfant, <em>vise les étoiles.</em></h1>
+    <p>Remplissez le formulaire, choisissez votre école, puis payez en ligne avec PayPal. L'inscription arrive directement dans notre liste de présence — rien d'autre à faire.</p>
+    <ol class="steps" id="steps">
+      <li class="on" data-step="1"><span class="n">1</span> Informations</li>
+      <li data-step="2"><span class="n">2</span> École</li>
+      <li data-step="3"><span class="n">3</span> Paiement PayPal</li>
+      <li data-step="4"><span class="n">4</span> Confirmation</li>
+    </ol>
+  </div>
+
+  <div id="parent-flow" class="layout">
+    <div>
+      <form id="reg-form" novalidate>
+        <div class="panel">
+          <h2><span class="step-n">1</span> Informations du parent</h2>
+          <p class="sub">Dans la vraie version, la confirmation sera envoyée à cette adresse courriel.</p>
+          <div class="grid2">
+            <div class="field full">
+              <label for="p-name">Nom complet du parent <span class="req">*</span></label>
+              <input id="p-name" name="parentName" type="text" autocomplete="name" placeholder="Ex. : Marie Tremblay" required>
+              <span class="err-msg" id="e-p-name">Entrez le nom du parent.</span>
+            </div>
+            <div class="field">
+              <label for="p-email">Courriel <span class="req">*</span></label>
+              <input id="p-email" name="parentEmail" type="email" autocomplete="email" inputmode="email" placeholder="parent@exemple.ca" required>
+              <span class="err-msg" id="e-p-email">Entrez un courriel valide.</span>
+            </div>
+            <div class="field">
+              <label for="p-phone">Téléphone <span class="req">*</span></label>
+              <input id="p-phone" name="parentPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="514 555-1234" required>
+              <span class="err-msg" id="e-p-phone">Entrez un numéro de téléphone.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="step-n">2</span> Informations de l'élève</h2>
+          <p class="sub">Ces informations servent à la liste de présence de l'école.</p>
+          <div class="grid2">
+            <div class="field">
+              <label for="c-first">Prénom de l'élève <span class="req">*</span></label>
+              <input id="c-first" name="childFirst" type="text" placeholder="Ex. : Léa" required>
+              <span class="err-msg" id="e-c-first">Entrez le prénom de l'élève.</span>
+            </div>
+            <div class="field">
+              <label for="c-last">Nom de famille <span class="req">*</span></label>
+              <input id="c-last" name="childLast" type="text" placeholder="Ex. : Tremblay" required>
+              <span class="err-msg" id="e-c-last">Entrez le nom de l'élève.</span>
+            </div>
+            <div class="field">
+              <label for="c-group">Groupe / classe <span class="req">*</span></label>
+              <input id="c-group" name="childGroup" type="text" placeholder="Ex. : 302" required>
+              <span class="hint">Le numéro de groupe de la classe, demandé pour la liste de présence.</span>
+              <span class="err-msg" id="e-c-group">Entrez le groupe de l'élève.</span>
+            </div>
+            <div class="field">
+              <label for="c-level">Niveau scolaire <span class="req">*</span></label>
+              <select id="c-level" name="childLevel" required>
+                <option value="">Choisir le niveau…</option>
+                <option>Maternelle</option>
+                <option>1re année</option>
+                <option>2e année</option>
+                <option>3e année</option>
+                <option>4e année</option>
+                <option>5e année</option>
+                <option>6e année</option>
+              </select>
+              <span class="err-msg" id="e-c-level">Choisissez le niveau scolaire.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="step-n">3</span> Choisissez votre école</h2>
+          <p class="sub">Le prix affiché est celui de la session d'hiver pour cette école. Le paiement PayPal correspondra à l'école choisie.</p>
+          <div class="school-search">
+            <label for="school-search" class="hint" style="display:block;margin-bottom:7px;font-weight:600">Rechercher une école</label>
+            <input id="school-search" type="search" placeholder="Tapez le nom de l'école…">
+          </div>
+          <div class="schools" id="school-grid" role="radiogroup" aria-label="Choix de l'école"></div>
+          <p class="no-result" id="school-none">Aucune école ne correspond à cette recherche.</p>
+          <span class="err-msg" id="e-school" style="margin-top:12px">Choisissez une école pour continuer.</span>
+        </div>
+      </form>
+
+      <div id="pay-box" class="pay-box hidden" aria-live="polite"></div>
+    </div>
+
+    <aside class="panel summary" aria-label="Résumé de l'inscription">
+      <h2>Résumé</h2>
+      <div class="sum-row"><span>Élève</span><b id="sum-child">—</b></div>
+      <div class="sum-row"><span>École</span><b id="sum-school">À choisir</b></div>
+      <div class="sum-row"><span>Session</span><b>Hiver 2027</b></div>
+      <div class="sum-total"><span>Total à payer</span><span class="amount tbc" id="sum-amount">—</span></div>
+      <div style="height:16px"></div>
+      <button class="btn btn-primary" id="btn-continue" type="button">
+        Continuer vers le paiement
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <div class="secure-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span>Paiement par PayPal, simulé dans ce prototype. Aucune information de carte n'est demandée sur cette page.</span>
+      </div>
+    </aside>
+  </div>
+
+  <div id="confirm-box" class="panel confirm hidden" aria-live="polite"></div>
+</section>
+
+<!-- ================= ADMIN ================= -->
+<section id="view-admin" class="hidden">
+  <div id="admin-lock" class="panel lock-card">
+    <div class="lock-ic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg>
+    </div>
+    <h2>Portail de gestion</h2>
+    <p>Inscriptions, listes de présence et écoles. Accès réservé à l'administration d'Astronaute Jeunesse.</p>
+    <div><span class="demo-pass">Mot de passe démo du prototype : aj2027</span></div>
+    <form id="lock-form">
+      <label for="admin-pass" style="text-align:left">Mot de passe</label>
+      <input id="admin-pass" type="password" autocomplete="current-password" placeholder="Entrez le mot de passe">
+      <span class="err-msg" id="e-pass" style="text-align:left">Mot de passe incorrect. Pour le prototype, utilisez aj2027.</span>
+      <button class="btn btn-blue" type="button" id="btn-unlock">Ouvrir la gestion</button>
+    </form>
+  </div>
+
+  <div id="admin-main" class="hidden">
+    <div class="hero" style="padding-top:36px">
+      <p class="kicker">Gestion des inscriptions</p>
+      <h1 style="font-size:clamp(30px,5vw,44px)">Bonjour, Mhand.</h1>
+      <p>Chaque inscription payée entre automatiquement dans la liste de présence de son école.</p>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="admin-tabs" role="tablist" aria-label="Sections de gestion">
+      <button type="button" data-atab="regs" aria-selected="true">Inscriptions</button>
+      <button type="button" data-atab="presence" aria-selected="false">Listes de présence</button>
+      <button type="button" data-atab="schools" aria-selected="false">Écoles et liens PayPal</button>
+    </div>
+
+    <!-- Inscriptions -->
+    <div id="atab-regs">
+      <div class="counters" id="counters" aria-label="Compteurs par école"></div>
+      <div class="toolbar">
+        <div><label for="f-search">Rechercher (élève, parent, courriel)</label>
+          <input id="f-search" type="search" placeholder="Rechercher…"></div>
+        <div><label for="f-school">École</label><select id="f-school"></select></div>
+        <div><label for="f-status">Statut de paiement</label>
+          <select id="f-status">
+            <option value="">Tous les statuts</option>
+            <option value="paid">Payé</option>
+            <option value="waiting">En attente</option>
+          </select></div>
+      </div>
+      <div class="reg-list" id="reg-list"></div>
+    </div>
+
+    <!-- Présence -->
+    <div id="atab-presence" class="hidden">
+      <div class="panel" style="margin-top:0">
+        <h2>Liste de présence</h2>
+        <p class="sub" style="margin-left:0">Générée automatiquement à partir des inscriptions : nom, prénom et groupe. Cochez présent ou absent pour la date choisie, puis exportez la liste pour l'école.</p>
+        <div class="presence-head">
+          <div><label for="pres-school">École</label><select id="pres-school"></select></div>
+          <div><label for="pres-date">Date du cours</label><input id="pres-date" type="date"></div>
+          <button class="btn btn-blue small" id="btn-csv" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+            Exporter CSV
+          </button>
+          <button class="btn btn-ghost small" id="btn-xls" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+            Exporter Excel
+          </button>
+        </div>
+        <div class="pres-summary" id="pres-summary"></div>
+        <div id="pres-list"></div>
+      </div>
+    </div>
+
+    <!-- Écoles -->
+    <div id="atab-schools" class="hidden">
+      <div class="panel" style="margin-top:0">
+        <h2>Ajouter une école</h2>
+        <p class="sub" style="margin-left:0">La nouvelle école apparaîtra immédiatement dans le formulaire des parents, avec son lien de paiement PayPal et sa période d'inscription.</p>
+        <form id="add-school-form">
+          <div class="school-row" style="margin-bottom:0">
+            <div class="row-grid">
+              <div><label for="new-school-name">Nom de l'école *</label>
+                <input id="new-school-name" type="text" placeholder="Ex. : École des Pins"></div>
+              <div><label for="new-school-price">Prix ($)</label>
+                <input id="new-school-price" type="number" min="0" step="1" inputmode="numeric" placeholder="150">
+                <span class="hint">Vide = prix à confirmer</span></div>
+              <div><label for="new-school-paypal">Lien de paiement PayPal</label>
+                <input id="new-school-paypal" type="url" placeholder="https://www.paypal.com/…"></div>
+              <div><label for="new-school-start">Début des inscriptions</label>
+                <input id="new-school-start" type="date">
+                <span class="hint">Vide = ouvert tout de suite</span></div>
+              <div><label for="new-school-end">Fin des inscriptions</label>
+                <input id="new-school-end" type="date">
+                <span class="hint">Vide = ouvert jusqu'à nouvel ordre</span></div>
+              <div><label for="new-school-grace">Jours de grâce après la fin</label>
+                <select id="new-school-grace"><option value="0">0 jour</option><option value="1">1 jour</option><option value="2" selected>2 jours</option></select></div>
+            </div>
+            <div class="row-foot">
+              <span class="err-msg" id="e-new-school">Entrez le nom de l'école.</span>
+              <button class="btn btn-primary small" type="submit" style="margin-left:auto">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                Ajouter l'école
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Écoles de la session&nbsp;(<span id="school-count">0</span>)</h2>
+        <p class="sub" style="margin-left:0">Modifiez le nom, le prix, le lien PayPal ou la période d'inscription, puis cliquez Enregistrer. Après la fin + les jours de grâce, l'école reste visible mais les parents ne peuvent plus la choisir.</p>
+        <div id="admin-schools"></div>
+        <div style="margin-top:22px; border-top:1px dashed var(--line); padding-top:20px">
+          <button class="btn btn-danger small" id="btn-reset" type="button">Réinitialiser les données démo du prototype</button>
+          <p class="hint" style="margin-top:10px">Remet les 15 écoles d'hiver et les 3 inscriptions exemples, et efface les essais faits dans ce navigateur.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
+  Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.
+</footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ Données démo (prototype : localStorage de ce navigateur) ============ */
+var STORE_KEY = "aj-prototype-inscription-v2";
+var DEMO_PASSWORD = "aj2027";
+
+var SEED_SCHOOLS = [
+  {name:"Académie Lafontaine", price:300, regStart:"2026-12-01", regEnd:"2026-12-19", grace:2},
+  {name:"Collège Beaubois", price:210, regStart:"2027-01-11", regEnd:"2027-01-15", grace:2},
+  {name:"Collège Sainte-Anne", price:220, regStart:"2026-12-01", regEnd:"2026-12-19", grace:2},
+  {name:"École les Mélèzes", price:150},
+  {name:"Académie François-Labelle", price:150, regStart:"2027-01-20", regEnd:"2027-02-04", grace:2},
+  {name:"École primaire des Mille-Fleurs", price:150, regStart:"2027-01-11", regEnd:"2027-01-22", grace:2},
+  {name:"École primaire Île-des-Sœurs", price:null},
+  {name:"École des Marguerites", price:null},
+  {name:"École primaire Alpha", price:215},
+  {name:"École primaire Perce-Neige", price:120, regStart:"2027-01-11", regEnd:"2027-01-15", grace:2},
+  {name:"École primaire de la Volière", price:135, regStart:"2026-12-07", regEnd:"2026-12-19", grace:2},
+  {name:"École des Coquelicots", price:135, regStart:"2027-01-11", regEnd:"2027-01-15", grace:2},
+  {name:"Collège Jacques-Prévert", price:180, regStart:"2026-12-07", regEnd:"2026-12-16", grace:2},
+  {name:"École primaire de la Renaissance", price:150, regStart:"2027-01-04", regEnd:"2027-01-15", grace:2},
+  {name:"École primaire Notre-Dame-des-Sept-Douleurs", price:null}
+];
+
+function uid(){ return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8); }
+
+function seed(){
+  var schools = SEED_SCHOOLS.map(function(s){
+    return {id: uid(), name: s.name, price: s.price, paypal: "", regStart: s.regStart || "", regEnd: s.regEnd || "", grace: (s.grace == null ? 2 : s.grace)};
+  });
+  function byName(n){ return schools.filter(function(s){return s.name===n;})[0]; }
+  var regs = [
+    {school:"Académie Lafontaine", parentName:"Parent Exemple A", email:"exemple.a@exemple.ca", phone:"514 555-0101",
+     childFirst:"Léa", childLast:"Exemple", group:"302", level:"3e année", status:"paid"},
+    {school:"Collège Beaubois", parentName:"Parent Exemple B", email:"exemple.b@exemple.ca", phone:"450 555-0102",
+     childFirst:"Noah", childLast:"Exemple", group:"105", level:"1re année", status:"paid"},
+    {school:"École primaire de la Volière", parentName:"Parent Exemple C", email:"exemple.c@exemple.ca", phone:"438 555-0103",
+     childFirst:"Emma", childLast:"Exemple", group:"Maternelle B", level:"Maternelle", status:"waiting"}
+  ].map(function(r){
+    var sc = byName(r.school);
+    return {
+      id: uid(), schoolId: sc.id, schoolName: sc.name, price: sc.price,
+      parentName: r.parentName, email: r.email, phone: r.phone,
+      childFirst: r.childFirst, childLast: r.childLast, group: r.group, level: r.level,
+      status: r.status, example: true, createdAt: new Date().toISOString(), presence: {}
+    };
+  });
+  return {schools: schools, regs: regs};
+}
+
+function load(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      var data = JSON.parse(raw);
+      if(data && Array.isArray(data.schools) && Array.isArray(data.regs)) return data;
+    }
+  }catch(e){ /* stockage indisponible : on repart de la démo en mémoire */ }
+  return seed();
+}
+var db = load();
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(db)); }catch(e){}
+}
+save();
+
+/* ============ Utilitaires ============ */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function fmtPrice(p){ return p == null ? "Prix à confirmer" : p + " $"; }
+function schoolById(id){ return db.schools.filter(function(s){return s.id===id;})[0] || null; }
+function regsOfSchool(id){ return db.regs.filter(function(r){return r.schoolId===id;}); }
+/* Période d'inscription : avant le début = bientôt, après fin + jours de grâce = terminées,
+   sans dates = ouverte jusqu'à ce que l'admin mette des dates. */
+function todayISO(){
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function addDaysISO(iso, days){
+  var p = iso.split("-"), d = new Date(Date.UTC(+p[0], +p[1]-1, +p[2] + days));
+  return d.toISOString().slice(0,10);
+}
+function schoolStatus(s, today){
+  today = today || todayISO();
+  if(s.regStart && today < s.regStart) return {state:"soon", label:"Inscriptions bientôt"};
+  if(s.regEnd){
+    var grace = (s.grace == null ? 2 : s.grace);
+    if(today > addDaysISO(s.regEnd, grace)) return {state:"closed", label:"Inscriptions terminées"};
+  }
+  return {state:"open", label:""};
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3400);
+}
+var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+
+/* ============ Navigation parent / gestion ============ */
+var adminUnlocked = false;
+function showView(which){
+  var parent = which === "parent";
+  $("view-parent").classList.toggle("hidden", !parent);
+  $("view-admin").classList.toggle("hidden", parent);
+  $("tab-parent").setAttribute("aria-selected", parent ? "true" : "false");
+  $("tab-admin").setAttribute("aria-selected", parent ? "false" : "true");
+  if(!parent && adminUnlocked) renderAdmin();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$("tab-parent").addEventListener("click", function(){ showView("parent"); });
+$("tab-admin").addEventListener("click", function(){ showView("admin"); });
+
+function setSteps(current, doneUpTo){
+  var items = $("steps").querySelectorAll("li");
+  items.forEach(function(li){
+    var n = parseInt(li.getAttribute("data-step"), 10);
+    li.classList.toggle("on", n === current);
+    li.classList.toggle("done", n <= (doneUpTo || 0));
+    if(n <= (doneUpTo || 0)) li.querySelector(".n").innerHTML = CHECK_SVG;
+    else li.querySelector(".n").textContent = n;
+  });
+}
+
+/* ============ Formulaire parent ============ */
+var selectedSchoolId = null;
+var pendingRegId = null;
+
+function renderSchoolGrid(){
+  var q = ($("school-search").value || "").trim().toLowerCase();
+  var grid = $("school-grid");
+  var visible = db.schools.filter(function(s){ return s.name.toLowerCase().indexOf(q) !== -1; });
+  if(selectedSchoolId){
+    var cur = schoolById(selectedSchoolId);
+    if(!cur || schoolStatus(cur).state !== "open") selectedSchoolId = null;
+  }
+  grid.innerHTML = visible.map(function(s){
+    var st = schoolStatus(s), open = st.state === "open";
+    var sel = open && s.id === selectedSchoolId;
+    return '<button type="button" class="school" role="radio" aria-checked="' + sel + '" data-school="' + s.id + '"' +
+      (open ? '' : ' disabled aria-disabled="true" title="' + st.label + '"') + '>' +
+      '<span class="sname"><span>' + esc(s.name) + '</span><span class="check">' + CHECK_SVG + '</span></span>' +
+      (open ? '' : '<span class="badge' + (st.state === "soon" ? ' soon' : '') + '">' + st.label + '</span>') +
+    '</button>';
+  }).join("");
+  $("school-none").style.display = visible.length ? "none" : "block";
+  grid.querySelectorAll("[data-school]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      selectedSchoolId = btn.getAttribute("data-school");
+      $("e-school").classList.remove("show");
+      renderSchoolGrid(); updateSummary();
+      setSteps(2, 1);
+    });
+  });
+}
+
+function updateSummary(){
+  var first = $("c-first").value.trim(), last = $("c-last").value.trim();
+  $("sum-child").textContent = (first || last) ? (first + " " + last).trim() : "—";
+  var sc = selectedSchoolId ? schoolById(selectedSchoolId) : null;
+  $("sum-school").textContent = sc ? sc.name : "À choisir";
+  var amt = $("sum-amount");
+  if(!sc){ amt.textContent = "—"; amt.className = "amount tbc"; }
+  else if(sc.price == null){ amt.textContent = "Paiement PayPal"; amt.className = "amount tbc"; }
+  else { amt.textContent = "Paiement PayPal"; amt.className = "amount"; }
+}
+["c-first","c-last"].forEach(function(id){ $(id).addEventListener("input", updateSummary); });
+$("school-search").addEventListener("input", renderSchoolGrid);
+
+function fieldOk(id, errId, test){
+  var el = $(id), ok = test(el.value.trim());
+  el.classList.toggle("err", !ok);
+  $(errId).classList.toggle("show", !ok);
+  return ok;
+}
+function validateForm(){
+  var results = [
+    fieldOk("p-name","e-p-name", function(v){ return v.length >= 2; }),
+    fieldOk("p-email","e-p-email", function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }),
+    fieldOk("p-phone","e-p-phone", function(v){ return v.replace(/\D/g,"").length >= 10; }),
+    fieldOk("c-first","e-c-first", function(v){ return v.length >= 1; }),
+    fieldOk("c-last","e-c-last", function(v){ return v.length >= 1; }),
+    fieldOk("c-group","e-c-group", function(v){ return v.length >= 1; }),
+    fieldOk("c-level","e-c-level", function(v){ return v.length >= 1; })
+  ];
+  var selSchool = selectedSchoolId ? schoolById(selectedSchoolId) : null;
+  var schoolOk = !!selSchool && schoolStatus(selSchool).state === "open";
+  $("e-school").classList.toggle("show", !schoolOk);
+  var allOk = results.every(Boolean) && schoolOk;
+  if(!allOk){
+    var firstErr = document.querySelector("#reg-form .err, #e-school.show");
+    if(firstErr) firstErr.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  return allOk;
+}
+
+$("btn-continue").addEventListener("click", function(){
+  if(!validateForm()) return;
+  var sc = schoolById(selectedSchoolId);
+  /* L'inscription est créée tout de suite, statut « en attente »,
+     puis passe à « payé » après le paiement. */
+  var reg = {
+    id: uid(), schoolId: sc.id, schoolName: sc.name, price: sc.price,
+    parentName: $("p-name").value.trim(),
+    email: $("p-email").value.trim(),
+    phone: $("p-phone").value.trim(),
+    childFirst: $("c-first").value.trim(),
+    childLast: $("c-last").value.trim(),
+    group: $("c-group").value.trim(),
+    level: $("c-level").value,
+    status: "waiting", example: false,
+    createdAt: new Date().toISOString(), presence: {}
+  };
+  db.regs.unshift(reg); save();
+  pendingRegId = reg.id;
+  showPayment(sc, reg);
+});
+
+function showPayment(sc, reg){
+  setSteps(3, 2);
+  var box = $("pay-box");
+  var html = "";
+  if(sc.price == null){
+    html =
+      "<h3>Dernière étape — " + esc(sc.name) + "</h3>" +
+      "<p>Le prix de la session pour cette école est <b>à confirmer</b>. Aucun paiement n'est demandé maintenant : " +
+      "votre inscription est enregistrée en attente et nous vous écrirons à <b>" + esc(reg.email) + "</b> dès que le prix et le lien de paiement seront prêts.</p>" +
+      '<div class="pay-actions">' +
+        '<button class="btn btn-primary" id="btn-confirm-waiting" type="button">Confirmer l\'inscription</button>' +
+      "</div>";
+  } else {
+    var hasLink = sc.paypal && /^https?:\/\//i.test(sc.paypal.trim());
+    html =
+      "<h3>Paiement — " + esc(sc.name) + "</h3>" +
+      "<p>Payez avec PayPal pour confirmer la place de <b>" + esc(reg.childFirst) + " " + esc(reg.childLast) + "</b>. " +
+      "Dès le paiement reçu, l'élève entre dans la liste de présence de l'école.</p>" +
+      '<div class="pay-actions">' +
+        (hasLink
+          ? '<a class="btn btn-paypal" href="' + esc(sc.paypal.trim()) + '" target="_blank" rel="noopener">Payer avec <span class="pp">Pay<i>Pal</i></span></a>'
+          : '<button class="btn btn-paypal" id="btn-paypal-placeholder" type="button">Payer avec <span class="pp">Pay<i>Pal</i></span></button>') +
+        '<div class="sim-note">Prototype : ' + (hasLink
+            ? "le bouton ouvre le vrai lien PayPal de cette école. Revenez ensuite ici et cliquez « J'ai payé » pour simuler la confirmation automatique que PayPal enverra dans la vraie version."
+            : "aucun lien PayPal n'est encore branché pour cette école (il se met dans Gestion → Écoles et liens PayPal). Cliquez « J'ai payé » pour simuler le paiement et voir la suite du parcours.") +
+        "</div>" +
+        '<button class="btn btn-blue" id="btn-paid" type="button">' + CHECK_SVG.replace('stroke-width="3.2"','stroke-width="2.6"') + " J'ai payé — confirmer mon inscription</button>" +
+        '<button class="btn btn-ghost" id="btn-later" type="button">Payer plus tard (inscription en attente)</button>' +
+      "</div>";
+  }
+  box.innerHTML = html;
+  box.classList.remove("hidden");
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+
+  var ph = $("btn-paypal-placeholder");
+  if(ph) ph.addEventListener("click", function(){
+    toast("Prototype : le lien PayPal de cette école n'est pas encore branché. Utilisez « J'ai payé » pour simuler.");
+  });
+  var paid = $("btn-paid");
+  if(paid) paid.addEventListener("click", function(){
+    reg.status = "paid"; save();
+    showConfirmation(reg, true);
+  });
+  var later = $("btn-later");
+  if(later) later.addEventListener("click", function(){ showConfirmation(reg, false); });
+  var cw = $("btn-confirm-waiting");
+  if(cw) cw.addEventListener("click", function(){ showConfirmation(reg, false); });
+}
+
+function showConfirmation(reg, paid){
+  setSteps(4, 3);
+  $("parent-flow").classList.add("hidden");
+  var box = $("confirm-box");
+  box.innerHTML =
+    '<div class="big-check">' + CHECK_SVG + "</div>" +
+    "<h2>" + (paid ? "Inscription confirmée !" : "Inscription enregistrée") + "</h2>" +
+    "<p>" + (paid
+      ? "<b>" + esc(reg.childFirst) + "</b> est inscrit à Astronaute Jeunesse à l'école <b>" + esc(reg.schoolName) + "</b>. " +
+        "Son nom est maintenant dans la liste de présence. Un courriel de confirmation serait envoyé à <b>" + esc(reg.email) + "</b> dans la vraie version."
+      : "L'inscription de <b>" + esc(reg.childFirst) + "</b> à l'école <b>" + esc(reg.schoolName) + "</b> est enregistrée, " +
+        "en attente de paiement. Elle apparaîtra comme « en attente » dans la gestion jusqu'au paiement.") + "</p>" +
+    '<div class="recap">' +
+      '<div class="sum-row"><span>Élève</span><b>' + esc(reg.childFirst) + " " + esc(reg.childLast) + "</b></div>" +
+      '<div class="sum-row"><span>Groupe / niveau</span><b>' + esc(reg.group) + " — " + esc(reg.level) + "</b></div>" +
+      '<div class="sum-row"><span>École</span><b>' + esc(reg.schoolName) + "</b></div>" +
+      '' +
+      '<div class="sum-row" style="border-bottom:0"><span>Statut</span><b>' + (paid ? "Payé" : "En attente de paiement") + "</b></div>" +
+    "</div>" +
+    '<div class="actions">' +
+      '<button class="btn btn-primary" id="btn-again" type="button">Inscrire un autre enfant</button>' +
+      '<button class="btn btn-ghost" id="btn-see-admin" type="button">Voir dans la gestion</button>' +
+    "</div>";
+  box.classList.remove("hidden");
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+  $("btn-again").addEventListener("click", resetParentFlow);
+  $("btn-see-admin").addEventListener("click", function(){ showView("admin"); });
+}
+
+function resetParentFlow(){
+  $("reg-form").reset();
+  selectedSchoolId = null; pendingRegId = null;
+  $("pay-box").classList.add("hidden"); $("pay-box").innerHTML = "";
+  $("confirm-box").classList.add("hidden");
+  $("parent-flow").classList.remove("hidden");
+  document.querySelectorAll("#reg-form .err").forEach(function(el){ el.classList.remove("err"); });
+  document.querySelectorAll("#reg-form .err-msg.show, #e-school.show").forEach(function(el){ el.classList.remove("show"); });
+  renderSchoolGrid(); updateSummary(); setSteps(1, 0);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ============ Admin : connexion démo ============ */
+function unlockAdmin(ev){ if(ev) ev.preventDefault();
+  if($("admin-pass").value.trim() === DEMO_PASSWORD){
+    adminUnlocked = true;
+    $("admin-lock").classList.add("hidden");
+    $("admin-main").classList.remove("hidden");
+    $("e-pass").classList.remove("show");
+    renderAdmin();
+    toast("Bienvenue dans la gestion (prototype).");
+  } else {
+    $("e-pass").classList.add("show");
+    $("admin-pass").classList.add("err");
+  }
+}
+$("lock-form").addEventListener("submit", unlockAdmin);
+$("btn-unlock").addEventListener("click", unlockAdmin);
+
+document.querySelectorAll("[data-atab]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-atab]").forEach(function(b){
+      b.setAttribute("aria-selected", b === btn ? "true" : "false");
+    });
+    ["regs","presence","schools"].forEach(function(name){
+      $("atab-" + name).classList.toggle("hidden", name !== btn.getAttribute("data-atab"));
+    });
+    renderAdmin();
+  });
+});
+
+/* ============ Admin : rendu ============ */
+function renderStats(){
+  var paid = db.regs.filter(function(r){ return r.status === "paid"; }).length;
+  var waiting = db.regs.length - paid;
+  $("stats").innerHTML =
+    '<div class="stat cyan"><div class="num">' + db.regs.length + '</div><div class="lbl">Inscriptions au total</div></div>' +
+    '<div class="stat green"><div class="num">' + paid + '</div><div class="lbl">Payées</div></div>' +
+    '<div class="stat gold"><div class="num">' + waiting + '</div><div class="lbl">En attente de paiement</div></div>' +
+    '<div class="stat"><div class="num">' + db.schools.length + '</div><div class="lbl">Écoles dans le formulaire</div></div>';
+}
+
+function renderCounters(){
+  var current = $("f-school").value;
+  var html = '<button type="button" class="counter" data-counter="" aria-pressed="' + (current === "") + '">Toutes les écoles <b>' + db.regs.length + "</b></button>";
+  html += db.schools.map(function(s){
+    var n = regsOfSchool(s.id).length;
+    return '<button type="button" class="counter" data-counter="' + s.id + '" aria-pressed="' + (current === s.id) + '">' +
+      esc(s.name) + " <b>" + n + "</b></button>";
+  }).join("");
+  $("counters").innerHTML = html;
+  $("counters").querySelectorAll("[data-counter]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $("f-school").value = btn.getAttribute("data-counter");
+      renderRegs();
+    });
+  });
+}
+
+function schoolOptions(includeAll){
+  var opts = includeAll ? '<option value="">Toutes les écoles</option>' : "";
+  opts += db.schools.map(function(s){
+    return '<option value="' + s.id + '">' + esc(s.name) + " (" + regsOfSchool(s.id).length + ")</option>";
+  }).join("");
+  /* Écoles supprimées qui ont encore des inscriptions */
+  var orphanIds = {};
+  db.regs.forEach(function(r){ if(!schoolById(r.schoolId)) orphanIds[r.schoolId] = r.schoolName; });
+  Object.keys(orphanIds).forEach(function(id){
+    opts += '<option value="' + id + '">' + esc(orphanIds[id]) + " (école supprimée)</option>";
+  });
+  return opts;
+}
+
+function renderRegs(){
+  renderCounters();
+  var q = ($("f-search").value || "").trim().toLowerCase();
+  var fSchool = $("f-school").value;
+  var fStatus = $("f-status").value;
+  var list = db.regs.filter(function(r){
+    if(fSchool && r.schoolId !== fSchool) return false;
+    if(fStatus && r.status !== fStatus) return false;
+    if(q){
+      var hay = (r.childFirst + " " + r.childLast + " " + r.parentName + " " + r.email + " " + r.schoolName).toLowerCase();
+      if(hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  if(!list.length){
+    $("reg-list").innerHTML = '<div class="empty">Aucune inscription ne correspond.<br>Les nouvelles inscriptions des parents apparaîtront ici automatiquement.</div>';
+    return;
+  }
+  $("reg-list").innerHTML = list.map(function(r){
+    var paid = r.status === "paid";
+    var date = new Date(r.createdAt).toLocaleDateString("fr-CA", {day:"numeric", month:"short", year:"numeric"});
+    return '<article class="reg">' +
+      '<div class="reg-head"><div class="who"><b>' + esc(r.childFirst) + " " + esc(r.childLast) + "</b>" +
+      "<span>" + esc(r.schoolName) + " — groupe " + esc(r.group) + ", " + esc(r.level) + "</span></div>" +
+      (r.example ? '<span class="badge example">Exemple fictif</span>' : "") +
+      '<span class="badge ' + (paid ? "paid" : "wait") + '">' + (paid ? "Payé" : "En attente") + "</span></div>" +
+      '<div class="reg-grid">' +
+        "<div><span>Parent</span>" + esc(r.parentName) + "</div>" +
+        '<div><span>Courriel</span><a href="mailto:' + esc(r.email) + '">' + esc(r.email) + "</a></div>" +
+        '<div><span>Téléphone</span><a href="tel:' + esc(r.phone.replace(/[^\d+]/g,"")) + '">' + esc(r.phone) + "</a></div>" +
+        "<div><span>Montant</span>" + fmtPrice(r.price) + "</div>" +
+        "<div><span>Inscrit le</span>" + date + "</div>" +
+      "</div>" +
+      '<div class="reg-actions">' +
+        '<button type="button" class="btn btn-ghost small" data-toggle-status="' + r.id + '">' +
+          (paid ? "Remettre en attente" : "Marquer comme payé") + "</button>" +
+        '<button type="button" class="btn btn-danger small" data-delete-reg="' + r.id + '">Supprimer l\'inscription</button>' +
+      "</div></article>";
+  }).join("");
+
+  $("reg-list").querySelectorAll("[data-toggle-status]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var r = db.regs.filter(function(x){ return x.id === btn.getAttribute("data-toggle-status"); })[0];
+      if(!r) return;
+      r.status = r.status === "paid" ? "waiting" : "paid";
+      save(); renderAdmin();
+      toast(r.childFirst + " " + r.childLast + " : " + (r.status === "paid" ? "marqué payé." : "remis en attente."));
+    });
+  });
+  $("reg-list").querySelectorAll("[data-delete-reg]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(!btn.classList.contains("confirming")){
+        btn.classList.add("confirming");
+        btn.textContent = "Confirmer la suppression ?";
+        setTimeout(function(){
+          if(btn.isConnected){ btn.classList.remove("confirming"); btn.textContent = "Supprimer l'inscription"; }
+        }, 3500);
+        return;
+      }
+      db.regs = db.regs.filter(function(x){ return x.id !== btn.getAttribute("data-delete-reg"); });
+      save(); renderAdmin();
+      toast("Inscription supprimée.");
+    });
+  });
+}
+["f-search","f-school","f-status"].forEach(function(id){
+  $(id).addEventListener("input", renderRegs);
+  $(id).addEventListener("change", renderRegs);
+});
+
+/* ---- Présence ---- */
+function presenceRegs(){
+  var sid = $("pres-school").value;
+  return db.regs
+    .filter(function(r){ return r.schoolId === sid; })
+    .sort(function(a,b){
+      return (a.childLast + a.childFirst).localeCompare(b.childLast + b.childFirst, "fr");
+    });
+}
+function renderPresence(){
+  var date = $("pres-date").value;
+  var list = presenceRegs();
+  var present = 0, absent = 0;
+  list.forEach(function(r){
+    if(r.presence && r.presence[date] === "present") present++;
+    if(r.presence && r.presence[date] === "absent") absent++;
+  });
+  $("pres-summary").innerHTML =
+    "<span>Élèves inscrits : <b>" + list.length + "</b></span>" +
+    "<span>Présents : <b>" + present + "</b></span>" +
+    "<span>Absents : <b>" + absent + "</b></span>" +
+    "<span>Non cochés : <b>" + (list.length - present - absent) + "</b></span>";
+  if(!list.length){
+    $("pres-list").innerHTML = '<div class="empty">Aucun élève inscrit dans cette école pour le moment.<br>La liste se remplira automatiquement à chaque inscription.</div>';
+    return;
+  }
+  $("pres-list").innerHTML = list.map(function(r){
+    var st = r.presence ? r.presence[date] : null;
+    return '<div class="pres-row"><div class="pwho"><b>' + esc(r.childLast) + ", " + esc(r.childFirst) + "</b>" +
+      "<span>Groupe " + esc(r.group) + " — " + esc(r.level) +
+      (r.status === "paid" ? "" : " — en attente de paiement") +
+      (r.example ? " — exemple fictif" : "") + "</span></div>" +
+      '<div class="seg" role="group" aria-label="Présence de ' + esc(r.childFirst) + " " + esc(r.childLast) + '">' +
+        '<button type="button" data-pres="' + r.id + ':present" class="' + (st === "present" ? "on-present" : "") + '" aria-pressed="' + (st === "present") + '">Présent</button>' +
+        '<button type="button" data-pres="' + r.id + ':absent" class="' + (st === "absent" ? "on-absent" : "") + '" aria-pressed="' + (st === "absent") + '">Absent</button>' +
+      "</div></div>";
+  }).join("");
+  $("pres-list").querySelectorAll("[data-pres]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var parts = btn.getAttribute("data-pres").split(":");
+      var r = db.regs.filter(function(x){ return x.id === parts[0]; })[0];
+      if(!r) return;
+      if(!r.presence) r.presence = {};
+      /* Recliquer le même choix décoche */
+      if(r.presence[date] === parts[1]) delete r.presence[date];
+      else r.presence[date] = parts[1];
+      save(); renderPresence();
+    });
+  });
+}
+$("pres-school").addEventListener("change", renderPresence);
+$("pres-date").addEventListener("change", renderPresence);
+
+function presenceRows(){
+  var date = $("pres-date").value;
+  var sid = $("pres-school").value;
+  var sc = schoolById(sid);
+  var schoolName = sc ? sc.name : (presenceRegs()[0] ? presenceRegs()[0].schoolName : "École");
+  return {
+    schoolName: schoolName, date: date,
+    rows: presenceRegs().map(function(r){
+      var st = r.presence ? r.presence[date] : null;
+      return [r.childLast, r.childFirst, r.group, r.level,
+        st === "present" ? "Présent" : st === "absent" ? "Absent" : "Non coché",
+        r.status === "paid" ? "Payé" : "En attente"];
+    })
+  };
+}
+function download(filename, content, type){
+  var blob = new Blob([content], {type: type});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+}
+function fileSlug(s){
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+}
+$("btn-csv").addEventListener("click", function(){
+  var d = presenceRows();
+  if(!d.rows.length){ toast("Aucun élève à exporter pour cette école."); return; }
+  var head = ["Nom","Prénom","Groupe","Niveau","Présence le " + d.date,"Paiement"];
+  function cell(v){ return '"' + String(v).replace(/"/g,'""') + '"'; }
+  var csv = "\uFEFF" + [head].concat(d.rows).map(function(row){
+    return row.map(cell).join(";");
+  }).join("\r\n");
+  download("presence-" + fileSlug(d.schoolName) + "-" + d.date + ".csv", csv, "text/csv;charset=utf-8");
+  toast("Liste de présence exportée en CSV (s'ouvre dans Excel).");
+});
+$("btn-xls").addEventListener("click", function(){
+  var d = presenceRows();
+  if(!d.rows.length){ toast("Aucun élève à exporter pour cette école."); return; }
+  var head = ["Nom","Prénom","Groupe","Niveau","Présence le " + d.date,"Paiement"];
+  var html = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>' +
+    "<h2>Liste de présence — " + esc(d.schoolName) + " — " + esc(d.date) + "</h2>" +
+    '<table border="1"><tr>' + head.map(function(h){ return "<th>" + esc(h) + "</th>"; }).join("") + "</tr>" +
+    d.rows.map(function(row){
+      return "<tr>" + row.map(function(c){ return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>";
+    }).join("") + "</table></body></html>";
+  download("presence-" + fileSlug(d.schoolName) + "-" + d.date + ".xls", html, "application/vnd.ms-excel;charset=utf-8");
+  toast("Liste de présence exportée en Excel.");
+});
+
+/* ---- Écoles (admin) ---- */
+function renderAdminSchools(){
+  $("school-count").textContent = db.schools.length;
+  $("admin-schools").innerHTML = db.schools.map(function(s){
+    var n = regsOfSchool(s.id).length;
+    return '<div class="school-row" data-row="' + s.id + '">' +
+      '<div class="row-grid">' +
+        '<div><label>Nom de l\'école</label><input type="text" data-f="name" aria-label="Nom de l\'école ' + esc(s.name) + '" value="' + esc(s.name) + '"></div>' +
+        '<div><label>Prix ($)</label><input type="number" min="0" step="1" inputmode="numeric" data-f="price" aria-label="Prix pour ' + esc(s.name) + '" ' +
+          'value="' + (s.price == null ? "" : s.price) + '" placeholder="À confirmer"></div>' +
+        '<div><label>Lien de paiement PayPal</label><input type="url" data-f="paypal" aria-label="Lien PayPal pour ' + esc(s.name) + '" value="' + esc(s.paypal) + '" ' +
+          'placeholder="https://www.paypal.com/… (à brancher)"></div>' +
+        '<div><label>Début des inscriptions</label><input type="date" data-f="regStart" aria-label="Début des inscriptions pour ' + esc(s.name) + '" value="' + esc(s.regStart || "") + '"></div>' +
+        '<div><label>Fin des inscriptions</label><input type="date" data-f="regEnd" aria-label="Fin des inscriptions pour ' + esc(s.name) + '" value="' + esc(s.regEnd || "") + '"></div>' +
+        '<div><label>Jours de grâce après la fin</label><select data-f="grace" aria-label="Jours de grâce pour ' + esc(s.name) + '">' +
+          [0,1,2].map(function(g){ return '<option value="' + g + '"' + ((s.grace == null ? 2 : s.grace) === g ? ' selected' : '') + '>' + g + (g > 1 ? ' jours' : ' jour') + '</option>'; }).join("") +
+        '</select></div>' +
+      "</div>" +
+      '<div class="row-foot">' +
+        '<span class="count-lbl">' + n + " inscription" + (n > 1 ? "s" : "") + " — " + fmtPrice(s.price) +
+          (s.paypal ? " — lien PayPal branché" : " — lien PayPal à ajouter") +
+          " — " + (schoolStatus(s).state === "open" ? "inscriptions ouvertes" : schoolStatus(s).label.toLowerCase()) + "</span>" +
+        '<span class="saved-flash">Enregistré</span>' +
+        '<button type="button" class="btn btn-blue small" data-save-school="' + s.id + '">Enregistrer</button>' +
+        '<button type="button" class="btn btn-danger small" data-delete-school="' + s.id + '">Supprimer</button>' +
+      "</div></div>";
+  }).join("");
+
+  $("admin-schools").querySelectorAll("[data-save-school]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var row = btn.closest("[data-row]");
+      var s = schoolById(btn.getAttribute("data-save-school"));
+      if(!s || !row) return;
+      var name = row.querySelector('[data-f="name"]').value.trim();
+      if(!name){ toast("Le nom de l'école ne peut pas être vide."); return; }
+      var priceRaw = row.querySelector('[data-f="price"]').value.trim();
+      s.name = name;
+      s.price = priceRaw === "" ? null : Math.max(0, Math.round(Number(priceRaw)) || 0);
+      s.paypal = row.querySelector('[data-f="paypal"]').value.trim();
+      var regStart = row.querySelector('[data-f="regStart"]').value;
+      var regEnd = row.querySelector('[data-f="regEnd"]').value;
+      if(regStart && regEnd && regEnd < regStart){ toast("La fin des inscriptions doit être après le début."); return; }
+      s.regStart = regStart; s.regEnd = regEnd;
+      s.grace = parseInt(row.querySelector('[data-f="grace"]').value, 10) || 0;
+      /* Les inscriptions existantes gardent le nom à jour */
+      db.regs.forEach(function(r){ if(r.schoolId === s.id) r.schoolName = s.name; });
+      save();
+      renderSchoolGrid(); updateSummary(); renderAdmin();
+      toast("École « " + s.name + " » enregistrée. Le formulaire parent est à jour.");
+    });
+  });
+  $("admin-schools").querySelectorAll("[data-delete-school]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var s = schoolById(btn.getAttribute("data-delete-school"));
+      if(!s) return;
+      if(!btn.classList.contains("confirming")){
+        btn.classList.add("confirming");
+        btn.textContent = "Confirmer ? Les inscriptions sont conservées";
+        setTimeout(function(){
+          if(btn.isConnected){ btn.classList.remove("confirming"); btn.textContent = "Supprimer"; }
+        }, 4000);
+        return;
+      }
+      db.schools = db.schools.filter(function(x){ return x.id !== s.id; });
+      if(selectedSchoolId === s.id) selectedSchoolId = null;
+      save();
+      renderSchoolGrid(); updateSummary(); renderAdmin();
+      toast("École « " + s.name + " » retirée du formulaire. Ses inscriptions restent dans la gestion.");
+    });
+  });
+}
+
+$("add-school-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var name = $("new-school-name").value.trim();
+  if(!name){ $("e-new-school").classList.add("show"); $("new-school-name").classList.add("err"); return; }
+  $("e-new-school").classList.remove("show"); $("new-school-name").classList.remove("err");
+  if($("new-school-start").value && $("new-school-end").value && $("new-school-end").value < $("new-school-start").value){
+    toast("La fin des inscriptions doit être après le début."); return;
+  }
+  var priceRaw = $("new-school-price").value.trim();
+  db.schools.push({
+    id: uid(), name: name,
+    price: priceRaw === "" ? null : Math.max(0, Math.round(Number(priceRaw)) || 0),
+    paypal: $("new-school-paypal").value.trim(),
+    regStart: $("new-school-start").value,
+    regEnd: $("new-school-end").value,
+    grace: parseInt($("new-school-grace").value, 10) || 0
+  });
+  save();
+  $("add-school-form").reset();
+  renderSchoolGrid(); renderAdmin();
+  toast("École « " + name + " » ajoutée au formulaire des parents.");
+});
+
+$("btn-reset").addEventListener("click", function(){
+  var btn = $("btn-reset");
+  if(!btn.classList.contains("confirming")){
+    btn.classList.add("confirming");
+    btn.textContent = "Confirmer la réinitialisation des données démo ?";
+    setTimeout(function(){
+      if(btn.isConnected){ btn.classList.remove("confirming"); btn.textContent = "Réinitialiser les données démo du prototype"; }
+    }, 4000);
+    return;
+  }
+  db = seed(); save();
+  selectedSchoolId = null;
+  btn.classList.remove("confirming");
+  btn.textContent = "Réinitialiser les données démo du prototype";
+  renderSchoolGrid(); updateSummary(); renderAdmin();
+  toast("Données démo réinitialisées : 15 écoles et 3 exemples fictifs.");
+});
+
+function renderAdmin(){
+  if(!adminUnlocked) return;
+  renderStats();
+  var fSchoolVal = $("f-school").value;
+  $("f-school").innerHTML = schoolOptions(true);
+  $("f-school").value = fSchoolVal;
+  var presVal = $("pres-school").value;
+  $("pres-school").innerHTML = schoolOptions(false);
+  if(presVal && $("pres-school").querySelector('option[value="' + presVal + '"]')) $("pres-school").value = presVal;
+  renderRegs();
+  renderPresence();
+  renderAdminSchools();
+}
+
+/* ============ Démarrage ============ */
+var today = new Date();
+$("pres-date").value = today.getFullYear() + "-" +
+  String(today.getMonth() + 1).padStart(2, "0") + "-" +
+  String(today.getDate()).padStart(2, "0");
+renderSchoolGrid();
+updateSummary();
+setSteps(1, 0);
+})();
+</script>
+</body>
+</html>
