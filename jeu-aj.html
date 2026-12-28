@@ -1335,8 +1335,12 @@ function showQuestion(){
   $('#next-level').classList.add('hidden');
   $('#restart-quiz').classList.add('hidden');
   $('#quiz-back-levels').classList.add('hidden');
-  $('#answers').innerHTML=q.a.map(function(ans,i){
-    return '<button class="answer" data-answer="'+i+'"><span class="letter">'+'ABC'[i]+'</span><span>'+ans+'</span></button>';
+  /* Mélange l'ordre des réponses à chaque affichage : la bonne réponse
+     se retrouve tantôt en A, tantôt en B, tantôt en C. */
+  var order=q.a.map(function(_,i){return i});
+  for(var s=order.length-1;s>0;s--){var r=Math.floor(Math.random()*(s+1)),tmp=order[s];order[s]=order[r];order[r]=tmp;}
+  $('#answers').innerHTML=order.map(function(orig,pos){
+    return '<button class="answer" data-answer="'+orig+'"><span class="letter">'+'ABC'[pos]+'</span><span>'+q.a[orig]+'</span></button>';
   }).join('');
   renderQuizDots();
   $$('#answers .answer').forEach(function(btn){
@@ -1345,10 +1349,11 @@ function showQuestion(){
       var chosen=Number(btn.dataset.answer),good=chosen===q.ok;
       if(good)quizScore++;
       quizResults[qi]=good;
-      $$('#answers .answer').forEach(function(b,i){
+      $$('#answers .answer').forEach(function(b){
         b.disabled=true;
-        if(i===q.ok)b.classList.add('correct');
-        else if(i===chosen)b.classList.add('wrong');
+        var orig=Number(b.dataset.answer);
+        if(orig===q.ok)b.classList.add('correct');
+        else if(orig===chosen)b.classList.add('wrong');
       });
       var fb=$('#quiz-feedback');
       fb.className='feedback '+(good?'good':'bad');
