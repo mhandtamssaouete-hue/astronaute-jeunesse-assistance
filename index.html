@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portail Astronaute Jeunesse</title>
+<meta name="theme-color" content="#050b20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Astronaute Jeunesse">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#050b20;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);--txt:#f5f8ff;--mut:#b9c6e8;--gold:#ffc94d;--cyan:#57d7ff;--green:#3ddc84}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d3a8a55,transparent),radial-gradient(700px 500px at 0 110%,#7a2ea055,transparent),var(--bg);color:var(--txt);min-height:100dvh}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 110px}
+.logo{width:84px;height:84px;border-radius:22px;display:block;margin:18px auto 10px;box-shadow:0 12px 40px #0008}
+h1{font-size:30px;text-align:center;margin:6px 0 4px}h2{font-size:22px;margin:0 0 10px}
+.sub{text-align:center;color:var(--mut);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;backdrop-filter:blur(10px)}
+label{display:block;font-weight:650;margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:#0a1430;color:var(--txt);font-size:16px}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--gold),#ff9d2e);color:#1a1200;font-weight:800;font-size:16px;margin-top:16px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--line)}
+.err{color:#ff8a8a;display:none;margin-top:10px}.err.on{display:block}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.k{color:var(--mut)}.v{font-weight:700;text-align:right}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#123d28;color:var(--green);font-weight:800;font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(5,11,32,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:10px 2px 8px;font-size:12px;font-weight:700;cursor:pointer}
+nav button svg{width:24px;height:24px;display:block;margin:0 auto 3px}
+nav button.on{color:var(--gold)}
+.hidden{display:none!important}
+.hero{font-size:26px;margin:8px 0 2px}.muted{color:var(--mut)}
+.install{border:2px solid var(--gold)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <!-- CONNEXION -->
+  <section id="view-login">
+    <div class="logo" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;font-weight:900;color:#f5b942">AJ</div>
+    <h1>Portail Astronaute Jeunesse</h1>
+    <p class="sub">Le portail de votre enfant, directement sur votre téléphone.</p>
+    <div class="card" style="border:2px solid var(--gold)">
+      <h2>Portail réservé aux parents inscrits</h2>
+      <p class="muted" style="font-size:16px;line-height:1.55"><b>1.</b> Inscrivez d'abord votre enfant sur <b>astronautejeunesse.ca</b>.<br><b>2.</b> Payez l'inscription.<br><b>3.</b> Après le paiement, vous créez votre accès ici, avec le nom complet de votre enfant et votre mot de passe.</p>
+      <p class="muted" style="font-size:16px;line-height:1.55"><b>Pour installer le portail comme une application :</b><br><b>iPhone :</b> touchez Partager → Sur l'écran d'accueil → Ajouter.<br><b>Android :</b> touchez les trois points → Installer l'application → Installer.</p>
+    </div>
+    <div class="card">
+      <h2>Connexion parent</h2>
+      <label for="user">Nom complet de l'enfant</label>
+      <input id="user" autocomplete="username" placeholder="Ex. : Léa Tremblay">
+      <label for="pass">Mot de passe</label>
+      <input id="pass" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
+      <p class="err" id="err"></p>
+      <button class="btn" id="btn-login" type="button">Entrer dans le portail</button>
+      <button class="btn ghost" id="btn-demo" type="button">Essayer la démonstration</button>
+      <p class="muted" style="font-size:14px">Première fois ? Entrez le nom complet de votre enfant et créez votre mot de passe (8 caractères minimum), puis touchez « Entrer dans le portail ».</p>
+    </div>
+    <div class="card install">
+      <h2>Télécharger le portail</h2>
+      <p class="muted"><b>iPhone :</b> Partager → Sur l'écran d'accueil → Ajouter.<br><b>Android :</b> trois points → Installer l'application → Installer.</p>
+      <button class="btn" id="btn-install" type="button">Télécharger le portail</button>
+    </div>
+  </section>
+
+  <!-- PORTAIL -->
+  <section id="view-app" class="hidden">
+    <p class="muted" style="margin:0">Portail Astronaute Jeunesse</p>
+    <h2 class="hero" id="hello">Bonjour</h2>
+
+    <div data-tab="accueil">
+      <div class="card install">
+        <h2>Télécharger le portail</h2>
+        <p class="muted"><b>iPhone :</b> Partager → Sur l'écran d'accueil → Ajouter.<br><b>Android :</b> trois points → Installer l'application → Installer.</p>
+        <button class="btn" id="btn-install2" type="button">Télécharger le portail</button>
+      </div>
+      <div class="card">
+        <div class="row"><span class="k">Élève</span><span class="v" id="a-child"></span></div>
+        <div class="row"><span class="k">École</span><span class="v" id="a-school"></span></div>
+        <div class="row"><span class="k">Session</span><span class="v">Hiver 2027</span></div>
+        <div class="row"><span class="k">Statut</span><span class="badge" id="a-status">Payé</span></div>
+      </div>
+    </div>
+
+    <div data-tab="session" class="hidden">
+      <div class="card"><h2>Informations de la session</h2>
+        <div class="row"><span class="k">Élève</span><span class="v" id="s-child"></span></div>
+        <div class="row"><span class="k">École</span><span class="v" id="s-school"></span></div>
+        <div class="row"><span class="k">Groupe / niveau</span><span class="v" id="s-group"></span></div>
+        <div class="row"><span class="k">Session</span><span class="v">Hiver 2027</span></div>
+        <div class="row"><span class="k">Statut</span><span class="badge">Payé</span></div>
+      </div>
+    </div>
+
+    <div data-tab="infos" class="hidden">
+      <div class="card"><h2>Informations à venir</h2>
+      <p class="muted">Les informations de la prochaine session seront ajoutées ici.</p></div>
+    </div>
+
+    <div data-tab="jeux" class="hidden">
+      <div class="card"><h2>Espace jeux et quiz</h2>
+      <p class="muted">Crée ton astronaute, accomplis tes missions et réponds aux quiz.</p>
+      <a class="btn" href="https://www.astronautejeunesse.ca/espace-jeux-et-quiz" target="_blank" rel="noopener">Entrer dans l'espace jeux et quiz</a></div>
+    </div>
+
+    <div data-tab="compte" class="hidden">
+      <div class="card"><h2>Mon compte</h2>
+        <div class="row"><span class="k">Nom d'utilisateur</span><span class="v" id="c-user"></span></div>
+        <div class="row"><span class="k">École</span><span class="v" id="c-school"></span></div>
+        <button class="btn ghost" id="btn-logout" type="button">Se déconnecter</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav id="nav" class="hidden" aria-label="Portail parent">
+  <button type="button" data-go="accueil" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</button>
+  <button type="button" data-go="session"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Session</button>
+  <button type="button" data-go="infos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Informations</button>
+  <button type="button" data-go="jeux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M7 5h10a5 5 0 0 1 5 5v3a4 4 0 0 1-7 2.6L13.6 14h-3.2L9 15.6A4 4 0 0 1 2 13V10a5 5 0 0 1 5-5Z"/></svg>Jeux</button>
+  <button type="button" data-go="compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Compte</button>
+</nav>
+
+<script>
+var KEY="aj-portail-parents-v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{accounts:{},session:null}}catch(e){return{accounts:{},session:null}}}
+function save(db){localStorage.setItem(KEY,JSON.stringify(db))}
+function $(id){return document.getElementById(id)}
+var db=load();
+function showApp(acc){
+  $("view-login").classList.add("hidden");$("view-app").classList.remove("hidden");$("nav").classList.remove("hidden");
+  $("hello").textContent="Bonjour, "+acc.child;
+  ["a-child","s-child"].forEach(function(id){$(id).textContent=acc.child});
+  ["a-school","s-school","c-school"].forEach(function(id){$(id).textContent=acc.school});
+  $("s-group").textContent=acc.group;$("c-user").textContent=acc.child;
+  go("accueil");
+}
+function go(tab){
+  document.querySelectorAll("[data-tab]").forEach(function(el){el.classList.toggle("hidden",el.getAttribute("data-tab")!==tab)});
+  document.querySelectorAll("[data-go]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-go")===tab)});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"))})});
+function fail(msg){var e=$("err");e.textContent=msg;e.classList.add("on")}
+$("btn-login").addEventListener("click",function(){
+  var child=$("user").value.trim(),pass=$("pass").value;
+  if(child.length<3)return fail("Entrez le nom complet de l'enfant.");
+  if(pass.length<8)return fail("Mot de passe : 8 caractères minimum.");
+  var id=child.toLowerCase(),acc=db.accounts[id];
+  if(acc&&acc.pass!==pass)return fail("Mot de passe incorrect pour ce nom d'enfant.");
+  if(!acc){acc={child:child,pass:pass,school:"École les Mélèzes",group:"À confirmer"};db.accounts[id]=acc}
+  db.session=id;save(db);showApp(acc);
+});
+$("btn-demo").addEventListener("click",function(){
+  var acc={child:"Léa Tremblay (démo)",pass:"demo1234",school:"École les Mélèzes",group:"2e année"};
+  db.accounts["demo"]=acc;db.session="demo";save(db);showApp(acc);
+});
+$("btn-logout").addEventListener("click",function(){
+  db.session=null;save(db);
+  $("view-app").classList.add("hidden");$("nav").classList.add("hidden");$("view-login").classList.remove("hidden");
+});
+var deferred=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e});
+function install(){
+  if(deferred){deferred.prompt();deferred=null}
+  else alert("iPhone : Partager → Sur l'écran d'accueil → Ajouter.\nAndroid : trois points → Installer l'application → Installer.");
+}
+$("btn-install").addEventListener("click",install);
+$("btn-install2").addEventListener("click",install);
+if(db.session&&db.accounts[db.session])showApp(db.accounts[db.session]);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
