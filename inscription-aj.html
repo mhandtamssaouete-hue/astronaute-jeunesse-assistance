@@ -294,6 +294,30 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 .game-card span{color:var(--muted);line-height:1.5;font-size:14.5px}
 .game-card .game-arrow{margin-left:auto;color:var(--gold);font-size:24px;font-weight:800}
 .status-paid{color:var(--green)}
+/* portail parent application */
+.portal-app{max-width:860px !important;margin:26px auto 0;padding:0 0 118px !important;overflow:hidden;text-align:left}
+.portal-head{background:linear-gradient(135deg,rgba(47,123,255,.34),rgba(8,22,54,.92) 58%);border-bottom:1px solid var(--line);padding:30px 30px 24px}
+.portal-head .kicker2{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
+.portal-head h2{justify-content:flex-start;text-align:left;font-size:clamp(27px,5vw,40px);line-height:1.12;margin:0}
+.portal-head .sub2{text-align:left;margin:10px 0 0}
+.portal-body{padding:24px 30px 6px}
+.portal-page{display:none}.portal-page.on{display:block;animation:portalIn .22s ease}
+@keyframes portalIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.portal-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.portal-stat{background:#081636;border:1px solid var(--line);border-radius:16px;padding:17px}
+.portal-stat span{display:block;color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px}
+.portal-stat b{font-size:17px;line-height:1.35}
+.portal-quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.portal-quick button{text-align:left;background:#0a1c44;border:1px solid var(--line2);color:var(--text);border-radius:16px;padding:18px;font:inherit;cursor:pointer}
+.portal-quick button:hover{border-color:var(--gold)}
+.portal-quick b{display:block;font-size:16.5px;margin-bottom:5px}.portal-quick span{color:var(--muted);font-size:14px;line-height:1.45}
+.portal-bottomnav{position:fixed;left:50%;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:70;width:min(700px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:rgba(5,15,44,.94);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:20px;padding:7px;box-shadow:0 18px 45px rgba(0,0,0,.5)}
+.portal-bottomnav button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:700;border-radius:14px;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-height:58px}
+.portal-bottomnav button svg{width:23px;height:23px}
+.portal-bottomnav button.on{background:linear-gradient(135deg,#1d4fa3,#10265e);color:#fff}
+.portal-bottomnav button.on svg{color:var(--gold)}
+@media(max-width:640px){.portal-head{padding:24px 20px 20px}.portal-body{padding:20px 18px 4px}.portal-cards{grid-template-columns:1fr}.portal-quick{grid-template-columns:1fr}.portal-bottomnav button{font-size:11px}}
+
 @media(max-width:560px){.game-card{align-items:flex-start}.game-card .game-arrow{display:none}}
 
 .hidden{display:none !important}
@@ -485,7 +509,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
       <button class="btn btn-ghost" type="button" id="btn-login-back">Retour à l'inscription</button>
     </form>
   </div>
-  <div id="account-space" class="panel account-card portal-card hidden"></div>
+  <div id="account-space" class="panel account-card portal-card portal-app hidden"></div>
 </section>
 
 <!-- ================= ADMIN ================= -->
@@ -749,6 +773,17 @@ function currentAccount(){
   }catch(e){}
   return null;
 }
+var portalPage = "accueil";
+function portalIcon(name){
+  var paths = {
+    accueil:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/>',
+    session:'<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8 3.5v4M16 3.5v4"/>',
+    infos:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/>',
+    jeux:'<path d="M12 2.5c2.8 2 4.5 5.6 4.5 10l-4.5 3-4.5-3c0-4.4 1.7-8 4.5-10z"/><circle cx="12" cy="9" r="2.1"/><path d="M7.5 12.5 4.5 17l3.4-.6M16.5 12.5l3 4.5-3.4-.6"/>',
+    compte:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/>'
+  };
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[name] + '</svg>';
+}
 function renderAccount(){
   var acc = currentAccount();
   $("account-login").classList.toggle("hidden", !!acc);
@@ -758,38 +793,84 @@ function renderAccount(){
   var reg = db.regs.filter(function(r){ return r.id === acc.regId; })[0] || null;
   var paid = reg && reg.status === "paid";
   var childName = reg ? reg.childFirst + " " + reg.childLast : acc.username;
+  var parentName = reg ? reg.parentName : "";
+  var schoolName = reg ? reg.schoolName : "—";
+  var groupLevel = reg ? reg.group + " — " + reg.level : "—";
+  var status = paid ? "Payé" : "En attente de paiement";
+  function page(name, inner){
+    return '<div class="portal-page' + (portalPage === name ? " on" : "") + '" data-ppage="' + name + '">' + inner + '</div>';
+  }
+  function navBtn(name, label){
+    return '<button type="button" data-pnav="' + name + '" class="' + (portalPage === name ? "on" : "") + '" aria-current="' + (portalPage === name ? "page" : "false") + '">' + portalIcon(name) + '<span>' + label + '</span></button>';
+  }
   space.innerHTML =
-    "<h2>Portail de " + esc(childName) + "</h2>" +
-    '<p class="sub2">Bonjour, ' + esc(reg ? reg.parentName : "") + '. Voici les informations de votre enfant à Astronaute Jeunesse.</p>' +
-    '<div class="portal-section">' +
-      '<h3>Informations de la session</h3>' +
-      '<div class="recap" style="margin-top:0">' +
-        '<div class="sum-row"><span>Élève</span><b>' + esc(childName) + "</b></div>" +
-        '<div class="sum-row"><span>École</span><b>' + esc(reg ? reg.schoolName : "—") + "</b></div>" +
-        '<div class="sum-row"><span>Groupe / niveau</span><b>' + esc(reg ? reg.group + " — " + reg.level : "—") + "</b></div>" +
-        '<div class="sum-row"><span>Session</span><b>Hiver 2027</b></div>' +
-        '<div class="sum-row"><span>Courriel</span><b>' + esc(acc.email) + "</b></div>" +
-        '<div class="sum-row" style="border-bottom:0"><span>Statut</span><b class="' + (paid ? "status-paid" : "") + '">' + (paid ? "Payé" : "En attente de paiement") + "</b></div>" +
-      "</div>" +
-    "</div>" +
-    '<div class="portal-section">' +
-      '<h3>Informations à venir</h3>' +
-      '<div class="portal-empty">Les informations de la prochaine session seront ajoutées ici.</div>' +
-    "</div>" +
-    '<div class="portal-section">' +
-      '<a class="game-card" href="https://www.astronautejeunesse.ca/espace-jeux-et-quiz" target="_blank" rel="noopener">' +
-        '<span class="game-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c2.8 2 4.5 5.6 4.5 10l-4.5 3-4.5-3c0-4.4 1.7-8 4.5-10z"/><circle cx="12" cy="9" r="2.1"/><path d="M7.5 12.5 4.5 17l3.4-.6M16.5 12.5l3 4.5-3.4-.6M10 18.5c.4 1.2 1.1 2.2 2 3 .9-.8 1.6-1.8 2-3"/></svg></span>' +
-        '<span><b>Espace jeux et quiz</b><span>Cliquez ici pour entrer dans l\'espace jeux et quiz d\'Astronaute Jeunesse.</span></span>' +
-        '<span class="game-arrow" aria-hidden="true">›</span>' +
-      "</a>" +
-    "</div>" +
-    '<div class="pay-actions">' +
-      '<button class="btn btn-primary" id="btn-account-again" type="button">Inscrire un autre enfant</button>' +
-      '<button class="btn btn-ghost" id="btn-account-logout" type="button">Se déconnecter</button>' +
-    "</div>";
-  $("btn-account-again").addEventListener("click", function(){ showView("parent"); resetParentFlow(); });
+    '<div class="portal-head">' +
+      '<p class="kicker2">Portail parent · Astronaute Jeunesse</p>' +
+      '<h2>Bonjour, ' + esc(childName) + '</h2>' +
+      '<p class="sub2">Bonjour ' + esc(parentName) + ', voici le portail de votre enfant.</p>' +
+    '</div>' +
+    '<div class="portal-body">' +
+      page("accueil",
+        '<h3 style="margin:0;font-size:21px">Accueil</h3>' +
+        '<div class="portal-cards">' +
+          '<div class="portal-stat"><span>École</span><b>' + esc(schoolName) + '</b></div>' +
+          '<div class="portal-stat"><span>Session</span><b>Hiver 2027</b></div>' +
+          '<div class="portal-stat"><span>Statut</span><b class="' + (paid ? "status-paid" : "") + '">' + status + '</b></div>' +
+        '</div>' +
+        '<div class="portal-quick">' +
+          '<button type="button" data-goto="session"><b>Ma session</b><span>École, groupe et statut de l\u2019inscription.</span></button>' +
+          '<button type="button" data-goto="informations"><b>Informations</b><span>Les informations à venir de la session.</span></button>' +
+          '<button type="button" data-goto="jeux"><b>Jeux</b><span>Entrer dans l\u2019espace jeux et quiz.</span></button>' +
+          '<button type="button" data-goto="compte"><b>Mon compte</b><span>Informations du parent et de l\u2019enfant.</span></button>' +
+        '</div>') +
+      page("session",
+        '<h3 style="margin:0 0 14px;font-size:21px">Session</h3>' +
+        '<div class="recap" style="margin-top:0">' +
+          '<div class="sum-row"><span>Élève</span><b>' + esc(childName) + '</b></div>' +
+          '<div class="sum-row"><span>École</span><b>' + esc(schoolName) + '</b></div>' +
+          '<div class="sum-row"><span>Groupe / niveau</span><b>' + esc(groupLevel) + '</b></div>' +
+          '<div class="sum-row"><span>Session</span><b>Hiver 2027</b></div>' +
+          '<div class="sum-row" style="border-bottom:0"><span>Statut</span><b class="' + (paid ? "status-paid" : "") + '">' + status + '</b></div>' +
+        '</div>') +
+      page("informations",
+        '<h3 style="margin:0 0 14px;font-size:21px">Informations</h3>' +
+        '<div class="portal-empty">Les informations de la prochaine session seront ajoutées ici.</div>') +
+      page("jeux",
+        '<h3 style="margin:0 0 14px;font-size:21px">Jeux</h3>' +
+        '<a class="game-card" href="https://www.astronautejeunesse.ca/espace-jeux-et-quiz" target="_blank" rel="noopener">' +
+          '<span class="game-ic" aria-hidden="true">' + portalIcon("jeux") + '</span>' +
+          '<span><b>Espace jeux et quiz</b><span>Cliquez ici pour entrer dans l\u2019espace jeux et quiz d\u2019Astronaute Jeunesse.</span></span>' +
+          '<span class="game-arrow" aria-hidden="true">›</span>' +
+        '</a>') +
+      page("compte",
+        '<h3 style="margin:0 0 14px;font-size:21px">Compte</h3>' +
+        '<div class="recap" style="margin-top:0">' +
+          '<div class="sum-row"><span>Parent</span><b>' + esc(parentName || "—") + '</b></div>' +
+          '<div class="sum-row"><span>Enfant</span><b>' + esc(childName) + '</b></div>' +
+          '<div class="sum-row"><span>Nom d\u2019utilisateur</span><b>' + esc(acc.username) + '</b></div>' +
+          '<div class="sum-row"><span>Courriel</span><b>' + esc(acc.email) + '</b></div>' +
+          '<div class="sum-row" style="border-bottom:0"><span>Téléphone</span><b>' + esc(reg ? reg.phone : "—") + '</b></div>' +
+        '</div>' +
+        '<div class="pay-actions">' +
+          '<button class="btn btn-primary" id="btn-account-again" type="button">Inscrire un autre enfant</button>' +
+          '<button class="btn btn-ghost" id="btn-account-logout" type="button">Se déconnecter</button>' +
+        '</div>') +
+    '</div>' +
+    '<nav class="portal-bottomnav" aria-label="Navigation du portail parent">' +
+      navBtn("accueil", "Accueil") + navBtn("session", "Session") +
+      navBtn("informations", "Informations") + navBtn("jeux", "Jeux") +
+      navBtn("compte", "Compte") +
+    '</nav>';
+  space.querySelectorAll("[data-pnav]").forEach(function(btn){
+    btn.addEventListener("click", function(){ portalPage = btn.getAttribute("data-pnav"); renderAccount(); window.scrollTo({top:0, behavior:"smooth"}); });
+  });
+  space.querySelectorAll("[data-goto]").forEach(function(btn){
+    btn.addEventListener("click", function(){ portalPage = btn.getAttribute("data-goto"); renderAccount(); window.scrollTo({top:0, behavior:"smooth"}); });
+  });
+  $("btn-account-again").addEventListener("click", function(){ portalPage = "accueil"; showView("parent"); resetParentFlow(); });
   $("btn-account-logout").addEventListener("click", function(){
     try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+    portalPage = "accueil";
     renderAccount();
     toast("Vous êtes déconnecté. À bientôt !");
   });
