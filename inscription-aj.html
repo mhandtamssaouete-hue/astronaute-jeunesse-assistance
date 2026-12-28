@@ -269,6 +269,17 @@ input.err,select.err{border-color:var(--red)}
 
 footer{color:var(--faint); font-size:13px; text-align:center; line-height:1.7; padding:34px 18px 8px}
 footer b{color:var(--muted)}
+.admin-secret{display:inline-block;margin-top:10px;color:#54699c;font-size:11.5px;text-decoration:none}
+.admin-secret:hover{color:var(--muted);text-decoration:underline}
+.account-card{max-width:520px;margin:44px auto 0;padding:36px 30px}
+.account-card h2{justify-content:center;font-size:25px;margin-bottom:8px;text-align:center}
+.account-card .sub2{color:var(--muted);line-height:1.6;text-align:center;margin:0 0 22px}
+.account-card form{display:flex;flex-direction:column;gap:14px}
+.account-box{max-width:560px;margin:26px auto 0;text-align:left;background:#081636;border:1px solid var(--line);border-radius:14px;padding:22px}
+.account-box h3{margin:0 0 4px;font-size:19px}
+.account-box p{color:var(--muted);line-height:1.6;margin:0 0 16px;font-size:14.5px}
+.account-box form{display:flex;flex-direction:column;gap:13px}
+input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 .hidden{display:none !important}
 
 @media (max-width:900px){
@@ -315,9 +326,9 @@ footer b{color:var(--muted)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         Inscription parent
       </button>
-      <button id="tab-admin" role="tab" aria-selected="false" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        Gestion
+      <button id="tab-account" role="tab" aria-selected="false" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        Mon compte
       </button>
     </nav>
   </div>
@@ -336,6 +347,7 @@ footer b{color:var(--muted)}
       <li data-step="2"><span class="n">2</span> École</li>
       <li data-step="3"><span class="n">3</span> Paiement PayPal</li>
       <li data-step="4"><span class="n">4</span> Confirmation</li>
+      <li data-step="5"><span class="n">5</span> Mon compte</li>
     </ol>
   </div>
 
@@ -403,7 +415,7 @@ footer b{color:var(--muted)}
 
         <div class="panel">
           <h2><span class="step-n">3</span> Choisissez votre école</h2>
-          <p class="sub">Le prix affiché est celui de la session d'hiver pour cette école. Le paiement PayPal correspondra à l'école choisie.</p>
+          <p class="sub">Choisissez l'école de votre enfant. Le paiement PayPal correspondra à l'école choisie.</p>
           <div class="school-search">
             <label for="school-search" class="hint" style="display:block;margin-bottom:7px;font-weight:600">Rechercher une école</label>
             <input id="school-search" type="search" placeholder="Tapez le nom de l'école…">
@@ -422,7 +434,7 @@ footer b{color:var(--muted)}
       <div class="sum-row"><span>Élève</span><b id="sum-child">—</b></div>
       <div class="sum-row"><span>École</span><b id="sum-school">À choisir</b></div>
       <div class="sum-row"><span>Session</span><b>Hiver 2027</b></div>
-      <div class="sum-total"><span>Total à payer</span><span class="amount tbc" id="sum-amount">—</span></div>
+      <div class="sum-total"><span>Paiement</span><span class="amount tbc" id="sum-amount">—</span></div>
       <div style="height:16px"></div>
       <button class="btn btn-primary" id="btn-continue" type="button">
         Continuer vers le paiement
@@ -436,6 +448,28 @@ footer b{color:var(--muted)}
   </div>
 
   <div id="confirm-box" class="panel confirm hidden" aria-live="polite"></div>
+</section>
+
+<!-- ================= COMPTE PARENT ================= -->
+<section id="view-account" class="hidden">
+  <div id="account-login" class="panel account-card">
+    <h2>Mon compte</h2>
+    <p class="sub2">Connectez-vous avec le nom d'utilisateur de votre enfant et votre mot de passe pour voir votre inscription.</p>
+    <form id="account-login-form" novalidate>
+      <div class="field">
+        <label for="login-username">Nom d'utilisateur (nom complet de l'enfant)</label>
+        <input id="login-username" type="text" autocomplete="username" placeholder="Ex. : Léa Tremblay">
+      </div>
+      <div class="field">
+        <label for="login-password">Mot de passe</label>
+        <input id="login-password" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
+        <span class="err-msg" id="e-login">Nom d'utilisateur ou mot de passe incorrect.</span>
+      </div>
+      <button class="btn btn-blue" type="submit">Se connecter</button>
+      <button class="btn btn-ghost" type="button" id="btn-login-back">Retour à l'inscription</button>
+    </form>
+  </div>
+  <div id="account-space" class="panel account-card hidden" style="max-width:620px"></div>
 </section>
 
 <!-- ================= ADMIN ================= -->
@@ -558,7 +592,8 @@ footer b{color:var(--muted)}
 
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
-  Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.
+  Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a>
 </footer>
 </main>
 
@@ -613,7 +648,7 @@ function seed(){
       status: r.status, example: true, createdAt: new Date().toISOString(), presence: {}
     };
   });
-  return {schools: schools, regs: regs};
+  return {schools: schools, regs: regs, accounts: []};
 }
 
 function load(){
@@ -621,7 +656,7 @@ function load(){
     var raw = localStorage.getItem(STORE_KEY);
     if(raw){
       var data = JSON.parse(raw);
-      if(data && Array.isArray(data.schools) && Array.isArray(data.regs)) return data;
+      if(data && Array.isArray(data.schools) && Array.isArray(data.regs)){ if(!Array.isArray(data.accounts)) data.accounts = []; return data; }
     }
   }catch(e){ /* stockage indisponible : on repart de la démo en mémoire */ }
   return seed();
@@ -671,17 +706,75 @@ var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 /* ============ Navigation parent / gestion ============ */
 var adminUnlocked = false;
+var SESSION_KEY = "aj-parent-session";
 function showView(which){
-  var parent = which === "parent";
-  $("view-parent").classList.toggle("hidden", !parent);
-  $("view-admin").classList.toggle("hidden", parent);
-  $("tab-parent").setAttribute("aria-selected", parent ? "true" : "false");
-  $("tab-admin").setAttribute("aria-selected", parent ? "false" : "true");
-  if(!parent && adminUnlocked) renderAdmin();
+  $("view-parent").classList.toggle("hidden", which !== "parent");
+  $("view-account").classList.toggle("hidden", which !== "account");
+  $("view-admin").classList.toggle("hidden", which !== "admin");
+  $("tab-parent").setAttribute("aria-selected", which === "parent" ? "true" : "false");
+  $("tab-account").setAttribute("aria-selected", which === "account" ? "true" : "false");
+  if(which === "admin" && adminUnlocked) renderAdmin();
+  if(which === "account") renderAccount();
   window.scrollTo({top:0, behavior:"smooth"});
 }
 $("tab-parent").addEventListener("click", function(){ showView("parent"); });
-$("tab-admin").addEventListener("click", function(){ showView("admin"); });
+$("tab-account").addEventListener("click", function(){ showView("account"); });
+$("link-admin-secret").addEventListener("click", function(ev){ ev.preventDefault(); showView("admin"); });
+$("btn-login-back").addEventListener("click", function(){ showView("parent"); });
+
+/* ============ Compte parent ============ */
+function normUser(u){ return String(u||"").trim().toLowerCase().replace(/\s+/g," "); }
+function accountByUsername(u){ return db.accounts.filter(function(a){ return normUser(a.username) === normUser(u); })[0] || null; }
+function accountForReg(regId){ return db.accounts.filter(function(a){ return a.regId === regId; })[0] || null; }
+function currentAccount(){
+  try{
+    var id = localStorage.getItem(SESSION_KEY);
+    if(id) return db.accounts.filter(function(a){ return a.id === id; })[0] || null;
+  }catch(e){}
+  return null;
+}
+function renderAccount(){
+  var acc = currentAccount();
+  $("account-login").classList.toggle("hidden", !!acc);
+  var space = $("account-space");
+  space.classList.toggle("hidden", !acc);
+  if(!acc) return;
+  var reg = db.regs.filter(function(r){ return r.id === acc.regId; })[0] || null;
+  var paid = reg && reg.status === "paid";
+  space.innerHTML =
+    "<h2>Bonjour, " + esc(reg ? reg.parentName : "") + "</h2>" +
+    '<p class="sub2">Voici l\'inscription de votre enfant à Astronaute Jeunesse.</p>' +
+    '<div class="recap" style="margin-top:0">' +
+      '<div class="sum-row"><span>Élève</span><b>' + esc(reg ? reg.childFirst + " " + reg.childLast : acc.username) + "</b></div>" +
+      '<div class="sum-row"><span>École</span><b>' + esc(reg ? reg.schoolName : "—") + "</b></div>" +
+      '<div class="sum-row"><span>Groupe / niveau</span><b>' + esc(reg ? reg.group + " — " + reg.level : "—") + "</b></div>" +
+      '<div class="sum-row"><span>Courriel</span><b>' + esc(acc.email) + "</b></div>" +
+      '<div class="sum-row" style="border-bottom:0"><span>Statut</span><b>' + (paid ? "Payé" : "En attente de paiement") + "</b></div>" +
+    "</div>" +
+    '<div class="pay-actions">' +
+      '<button class="btn btn-primary" id="btn-account-again" type="button">Inscrire un autre enfant</button>' +
+      '<button class="btn btn-ghost" id="btn-account-logout" type="button">Se déconnecter</button>' +
+    "</div>";
+  $("btn-account-again").addEventListener("click", function(){ showView("parent"); resetParentFlow(); });
+  $("btn-account-logout").addEventListener("click", function(){
+    try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+    renderAccount();
+    toast("Vous êtes déconnecté. À bientôt !");
+  });
+}
+$("account-login-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var acc = accountByUsername($("login-username").value);
+  if(acc && acc.password === $("login-password").value){
+    try{ localStorage.setItem(SESSION_KEY, acc.id); }catch(e){}
+    $("e-login").classList.remove("show");
+    $("login-password").value = "";
+    renderAccount();
+    toast("Bienvenue, " + acc.username + " !");
+  } else {
+    $("e-login").classList.add("show");
+  }
+});
 
 function setSteps(current, doneUpTo){
   var items = $("steps").querySelectorAll("li");
@@ -812,7 +905,7 @@ function showPayment(sc, reg){
           : '<button class="btn btn-paypal" id="btn-paypal-placeholder" type="button">Payer avec <span class="pp">Pay<i>Pal</i></span></button>') +
         '<div class="sim-note">Prototype : ' + (hasLink
             ? "le bouton ouvre le vrai lien PayPal de cette école. Revenez ensuite ici et cliquez « J'ai payé » pour simuler la confirmation automatique que PayPal enverra dans la vraie version."
-            : "aucun lien PayPal n'est encore branché pour cette école (il se met dans Gestion → Écoles et liens PayPal). Cliquez « J'ai payé » pour simuler le paiement et voir la suite du parcours.") +
+            : "aucun lien PayPal n'est encore branché pour cette école dans ce prototype. Cliquez « J'ai payé » pour simuler le paiement et voir la suite du parcours.") +
         "</div>" +
         '<button class="btn btn-blue" id="btn-paid" type="button">' + CHECK_SVG.replace('stroke-width="3.2"','stroke-width="2.6"') + " J'ai payé — confirmer mon inscription</button>" +
         '<button class="btn btn-ghost" id="btn-later" type="button">Payer plus tard (inscription en attente)</button>' +
@@ -848,7 +941,7 @@ function showConfirmation(reg, paid){
       ? "<b>" + esc(reg.childFirst) + "</b> est inscrit à Astronaute Jeunesse à l'école <b>" + esc(reg.schoolName) + "</b>. " +
         "Son nom est maintenant dans la liste de présence. Un courriel de confirmation serait envoyé à <b>" + esc(reg.email) + "</b> dans la vraie version."
       : "L'inscription de <b>" + esc(reg.childFirst) + "</b> à l'école <b>" + esc(reg.schoolName) + "</b> est enregistrée, " +
-        "en attente de paiement. Elle apparaîtra comme « en attente » dans la gestion jusqu'au paiement.") + "</p>" +
+        "en attente de paiement. Une fois le paiement fait, vous pourrez créer votre compte parent.") + "</p>" +
     '<div class="recap">' +
       '<div class="sum-row"><span>Élève</span><b>' + esc(reg.childFirst) + " " + esc(reg.childLast) + "</b></div>" +
       '<div class="sum-row"><span>Groupe / niveau</span><b>' + esc(reg.group) + " — " + esc(reg.level) + "</b></div>" +
@@ -856,14 +949,57 @@ function showConfirmation(reg, paid){
       '' +
       '<div class="sum-row" style="border-bottom:0"><span>Statut</span><b>' + (paid ? "Payé" : "En attente de paiement") + "</b></div>" +
     "</div>" +
-    '<div class="actions">' +
+    (paid && !accountForReg(reg.id) ?
+      '<div class="account-box">' +
+        "<h3>Créez votre compte parent</h3>" +
+        "<p>Votre nom d'utilisateur est le nom complet de votre enfant. Choisissez un mot de passe pour voir votre inscription en tout temps.</p>" +
+        '<form id="create-account-form" novalidate>' +
+          '<div class="field"><label for="acc-username">Nom d\'utilisateur</label>' +
+          '<input id="acc-username" type="text" readonly value="' + esc(reg.childFirst + " " + reg.childLast) + '"></div>' +
+          '<div class="field"><label for="acc-email">Courriel</label>' +
+          '<input id="acc-email" type="email" autocomplete="email" value="' + esc(reg.email) + '">' +
+          '<span class="err-msg" id="e-acc-email">Entrez un courriel valide.</span></div>' +
+          '<div class="field"><label for="acc-pass">Nouveau mot de passe</label>' +
+          '<input id="acc-pass" type="password" autocomplete="new-password" placeholder="8 caractères minimum">' +
+          '<span class="err-msg" id="e-acc-pass">Le mot de passe doit avoir au moins 8 caractères.</span></div>' +
+          '<div class="field"><label for="acc-pass2">Confirmer le mot de passe</label>' +
+          '<input id="acc-pass2" type="password" autocomplete="new-password" placeholder="Répétez le mot de passe">' +
+          '<span class="err-msg" id="e-acc-pass2">Les deux mots de passe ne sont pas identiques.</span></div>' +
+          '<span class="err-msg" id="e-acc-exists">Un compte existe déjà avec ce nom d\'utilisateur. Connectez-vous dans « Mon compte ».</span>' +
+          '<button class="btn btn-blue" type="submit">Créer mon compte</button>' +
+        "</form>" +
+      "</div>" : "") +
+    '<div class="actions" style="margin-top:22px">' +
       '<button class="btn btn-primary" id="btn-again" type="button">Inscrire un autre enfant</button>' +
-      '<button class="btn btn-ghost" id="btn-see-admin" type="button">Voir dans la gestion</button>' +
+      (paid ? '<button class="btn btn-ghost" id="btn-my-account" type="button">Mon compte</button>' : "") +
     "</div>";
   box.classList.remove("hidden");
   box.scrollIntoView({behavior:"smooth", block:"start"});
   $("btn-again").addEventListener("click", resetParentFlow);
-  $("btn-see-admin").addEventListener("click", function(){ showView("admin"); });
+  var myAcc = $("btn-my-account");
+  if(myAcc) myAcc.addEventListener("click", function(){ showView("account"); });
+  var caf = $("create-account-form");
+  if(caf) caf.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var username = $("acc-username").value.trim();
+    var email = $("acc-email").value.trim();
+    var pass = $("acc-pass").value, pass2 = $("acc-pass2").value;
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    var passOk = pass.length >= 8;
+    var pass2Ok = pass === pass2;
+    var exists = !!accountByUsername(username);
+    $("e-acc-email").classList.toggle("show", !emailOk);
+    $("e-acc-pass").classList.toggle("show", !passOk);
+    $("e-acc-pass2").classList.toggle("show", !pass2Ok);
+    $("e-acc-exists").classList.toggle("show", exists);
+    if(!emailOk || !passOk || !pass2Ok || exists) return;
+    var acc = {id: uid(), username: username, email: email, password: pass, regId: reg.id, createdAt: new Date().toISOString()};
+    db.accounts.push(acc); save();
+    try{ localStorage.setItem(SESSION_KEY, acc.id); }catch(e){}
+    setSteps(5, 4);
+    toast("Compte créé ! Bienvenue, " + username + ".");
+    showView("account");
+  });
 }
 
 function resetParentFlow(){
@@ -1229,7 +1365,7 @@ $("btn-reset").addEventListener("click", function(){
     }, 4000);
     return;
   }
-  db = seed(); save();
+  db = seed(); save(); try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
   selectedSchoolId = null;
   btn.classList.remove("confirming");
   btn.textContent = "Réinitialiser les données démo du prototype";
@@ -1259,6 +1395,7 @@ $("pres-date").value = today.getFullYear() + "-" +
 renderSchoolGrid();
 updateSummary();
 setSteps(1, 0);
+if(/[?&]gestion=1(&|$)/.test(window.location.search)) showView("admin");
 })();
 </script>
 </body>
