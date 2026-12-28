@@ -333,8 +333,11 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 .pb-tabs span{background:#0a1c44;border:1px solid var(--line);border-radius:12px;padding:10px 2px;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted)}
 .pb-tabs span:first-child{background:linear-gradient(135deg,#1d4fa3,#10265e);color:#fff;border-color:var(--line2)}
 .pb-home{text-align:center;color:var(--faint);font-size:12.5px;margin:12px 4px 2px;line-height:1.5}
-.dl-card{margin-top:16px;background:linear-gradient(135deg,rgba(245,184,65,.16),rgba(8,22,54,.96) 58%);border:1px solid rgba(245,184,65,.45);border-radius:18px;padding:22px}
-.dl-card h4{margin:0 0 8px;font-size:19px}
+.dl-card{margin-top:16px;background:linear-gradient(135deg,rgba(245,184,65,.22),rgba(8,22,54,.96) 58%);border:2px solid rgba(245,184,65,.75);border-radius:18px;padding:24px;box-shadow:0 14px 38px rgba(245,184,65,.16);text-align:left}
+.dl-card.first{margin-top:14px}
+.dl-badge{display:inline-block;background:var(--gold);color:#231600;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 11px;margin-bottom:12px}
+.version-tag{display:block;margin-top:8px;color:#42578a;font-size:11px}
+.dl-card h4{margin:0 0 8px;font-size:24px}
 .dl-card>p{color:var(--muted);line-height:1.6;margin:0 0 16px;font-size:15px}
 .dl-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
 .dl-os{background:#081636;border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -670,7 +673,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v3</span>
 </footer>
 </main>
 
@@ -822,6 +825,31 @@ function portalIcon(name){
   };
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[name] + '</svg>';
 }
+
+function dlCardHTML(btnId, first){
+  return '<div class="dl-card' + (first ? ' first' : '') + '" id="dl-card-' + btnId + '">' +
+    '<span class="dl-badge">À faire maintenant</span>' +
+    '<h4>Télécharger le portail</h4>' +
+    '<p>Mettez le portail de votre enfant sur l’écran d’accueil de votre téléphone, comme une application. Ensuite, un seul clic sur l’icône pour y entrer.</p>' +
+    '<div class="dl-steps">' +
+      '<div class="dl-os"><b>iPhone (Safari)</b><ol><li>Touchez <b>Partager</b> (le carré avec une flèche)</li><li>Choisissez <b>Sur l’écran d’accueil</b></li><li>Touchez <b>Ajouter</b></li></ol></div>' +
+      '<div class="dl-os"><b>Android (Chrome)</b><ol><li>Touchez les <b>trois points</b> en haut à droite</li><li>Choisissez <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b></li><li>Touchez <b>Installer / Ajouter</b></li></ol></div>' +
+    '</div>' +
+    '<button class="btn btn-primary" id="' + btnId + '" type="button">Télécharger le portail</button>' +
+  '</div>';
+}
+function bindDlButton(btn){
+  if(!btn) return;
+  btn.addEventListener("click", function(){
+    if(window.__ajInstallPrompt){
+      window.__ajInstallPrompt.prompt();
+      window.__ajInstallPrompt.userChoice.then(function(){ window.__ajInstallPrompt = null; });
+    } else {
+      toast("Suivez les étapes ci-dessus : Partager → Sur l’écran d’accueil (iPhone) ou trois points → Installer (Android).");
+      btn.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  });
+}
 function renderAccount(){
   var acc = currentAccount();
   $("account-login").classList.toggle("hidden", !!acc);
@@ -850,6 +878,7 @@ function renderAccount(){
     '<div class="portal-body">' +
       page("accueil",
         '<h3 style="margin:0;font-size:21px">Accueil</h3>' +
+        dlCardHTML("btn-dl-portal", true) +
         '<div class="portal-cards">' +
           '<div class="portal-stat"><span>École</span><b>' + esc(schoolName) + '</b></div>' +
           '<div class="portal-stat"><span>Session</span><b>Hiver 2027</b></div>' +
@@ -860,15 +889,6 @@ function renderAccount(){
           '<button type="button" data-goto="informations"><b>Informations</b><span>Les informations à venir de la session.</span></button>' +
           '<button type="button" data-goto="jeux"><b>Jeux</b><span>Entrer dans l\u2019espace jeux et quiz.</span></button>' +
           '<button type="button" data-goto="compte"><b>Mon compte</b><span>Informations du parent et de l\u2019enfant.</span></button>' +
-        '</div>' +
-        '<div class="dl-card">' +
-          '<h4>Télécharger le portail</h4>' +
-          '<p>Mettez le portail de votre enfant sur l\u2019écran d\u2019accueil de votre téléphone, comme une application. Ensuite, un seul clic sur l\u2019icône pour y entrer.</p>' +
-          '<div class="dl-steps">' +
-            '<div class="dl-os"><b>iPhone (Safari)</b><ol><li>Touchez <b>Partager</b> (le carré avec une flèche)</li><li>Choisissez <b>Sur l\u2019écran d\u2019accueil</b></li><li>Touchez <b>Ajouter</b></li></ol></div>' +
-            '<div class="dl-os"><b>Android (Chrome)</b><ol><li>Touchez les <b>trois points</b> en haut à droite</li><li>Choisissez <b>Installer l\u2019application</b> ou <b>Ajouter à l\u2019écran d\u2019accueil</b></li><li>Touchez <b>Installer / Ajouter</b></li></ol></div>' +
-          '</div>' +
-          '<button class="btn btn-primary" id="btn-dl-portal" type="button">Télécharger le portail</button>' +
         '</div>') +
       page("session",
         '<h3 style="margin:0 0 14px;font-size:21px">Session</h3>' +
@@ -914,16 +934,7 @@ function renderAccount(){
   space.querySelectorAll("[data-goto]").forEach(function(btn){
     btn.addEventListener("click", function(){ portalPage = btn.getAttribute("data-goto"); renderAccount(); window.scrollTo({top:0, behavior:"smooth"}); });
   });
-  var dlBtn = $("btn-dl-portal");
-  if(dlBtn) dlBtn.addEventListener("click", function(){
-    if(window.__ajInstallPrompt){
-      window.__ajInstallPrompt.prompt();
-      window.__ajInstallPrompt.userChoice.then(function(){ window.__ajInstallPrompt = null; });
-    } else {
-      toast("Suivez les étapes ci-dessus : Partager → Sur l\u2019écran d\u2019accueil (iPhone) ou trois points → Installer (Android).");
-      dlBtn.scrollIntoView({behavior:"smooth", block:"center"});
-    }
-  });
+  bindDlButton($("btn-dl-portal"));
   $("btn-account-again").addEventListener("click", function(){ portalPage = "accueil"; showView("parent"); resetParentFlow(); });
   $("btn-account-logout").addEventListener("click", function(){
     try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
@@ -939,6 +950,7 @@ $("account-login-form").addEventListener("submit", function(ev){
     try{ localStorage.setItem(SESSION_KEY, acc.id); }catch(e){}
     $("e-login").classList.remove("show");
     $("login-password").value = "";
+    portalPage = "accueil";
     renderAccount();
     toast("Bienvenue, " + acc.username + " !");
   } else {
@@ -1119,6 +1131,7 @@ function showConfirmation(reg, paid){
       '' +
       '<div class="sum-row" style="border-bottom:0"><span>Statut</span><b>' + (paid ? "Payé" : "En attente de paiement") + "</b></div>" +
     "</div>" +
+    (paid ? dlCardHTML("btn-dl-portal-confirm", true) : "") +
     (paid && !accountForReg(reg.id) ?
       '<div class="account-box">' +
         "<h3>Créez votre compte parent</h3>" +
@@ -1148,6 +1161,7 @@ function showConfirmation(reg, paid){
   $("btn-again").addEventListener("click", resetParentFlow);
   var myAcc = $("btn-my-account");
   if(myAcc) myAcc.addEventListener("click", function(){ showView("account"); });
+  bindDlButton($("btn-dl-portal-confirm"));
   var caf = $("create-account-form");
   if(caf) caf.addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -1167,8 +1181,10 @@ function showConfirmation(reg, paid){
     db.accounts.push(acc); save();
     try{ localStorage.setItem(SESSION_KEY, acc.id); }catch(e){}
     setSteps(5, 4);
+    portalPage = "accueil";
     toast("Compte créé ! Bienvenue, " + username + ".");
     showView("account");
+    setTimeout(function(){ var c = $("dl-card-btn-dl-portal"); if(c) c.scrollIntoView({behavior:"smooth", block:"start"}); }, 350);
   });
 }
 
