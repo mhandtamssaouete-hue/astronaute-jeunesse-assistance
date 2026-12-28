@@ -32,6 +32,13 @@ nav button.on{color:var(--gold)}
 .hidden{display:none!important}
 .hero{font-size:26px;margin:8px 0 2px}.muted{color:var(--mut)}
 .install{border:2px solid var(--gold)}
+.alert{border:2px solid var(--gold);background:rgba(80,58,8,.35)}
+.code{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--gold)}
+.game-frame{width:100%;height:min(76dvh,720px);min-height:500px;border:1px solid var(--line);border-radius:18px;background:#050b20}
+.survey-q{margin:16px 0}.survey-q b{display:block;margin-bottom:8px}
+.survey-opts{display:flex;flex-wrap:wrap;gap:8px}.survey-opts label{border:1px solid var(--line);border-radius:999px;padding:8px 13px;margin:0;cursor:pointer}
+.survey-opts input{width:auto;margin-right:6px;accent-color:var(--gold)}
+textarea{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:#0a1430;color:var(--txt);font-size:16px;font-family:inherit}
 </style>
 </head>
 <body>
@@ -70,6 +77,14 @@ nav button.on{color:var(--gold)}
     <h2 class="hero" id="hello">Bonjour</h2>
 
     <div data-tab="accueil">
+      <div class="card alert hidden" id="recollab-card">
+        <h2 id="recollab-title">Bonne nouvelle !</h2>
+        <p class="muted" id="recollab-text"></p>
+      </div>
+      <div class="card">
+        <h2>Rappel de cours</h2>
+        <p class="muted" id="reminder-text"></p>
+      </div>
       <div class="card install">
         <h2>Télécharger le portail</h2>
         <p class="muted"><b>iPhone :</b> Partager → Sur l'écran d'accueil → Ajouter.<br><b>Android :</b> trois points → Installer l'application → Installer.</p>
@@ -80,7 +95,9 @@ nav button.on{color:var(--gold)}
         <div class="row"><span class="k">École</span><span class="v" id="a-school"></span></div>
         <div class="row"><span class="k">Session</span><span class="v">Hiver 2027</span></div>
         <div class="row"><span class="k">Statut</span><span class="badge" id="a-status">Payé</span></div>
+        <div class="row"><span class="k">Code de confirmation</span><span class="code" id="a-code"></span></div>
       </div>
+      <p class="muted">Votre code de confirmation de session vous a aussi été envoyé par courriel. (Simulation prototype)</p>
     </div>
 
     <div data-tab="session" class="hidden">
@@ -90,25 +107,39 @@ nav button.on{color:var(--gold)}
         <div class="row"><span class="k">Groupe / niveau</span><span class="v" id="s-group"></span></div>
         <div class="row"><span class="k">Session</span><span class="v">Hiver 2027</span></div>
         <div class="row"><span class="k">Statut</span><span class="badge">Payé</span></div>
+        <div class="row"><span class="k">Code de confirmation</span><span class="code" id="s-code"></span></div>
       </div>
+      <div class="card"><h2>Rappel de cours</h2><p class="muted" id="reminder-text2"></p></div>
     </div>
 
     <div data-tab="infos" class="hidden">
+      <div class="card alert hidden" id="recollab-card2">
+        <h2 id="recollab-title2">Bonne nouvelle !</h2>
+        <p class="muted" id="recollab-text2"></p>
+      </div>
+      <div id="survey-box"></div>
       <div class="card"><h2>Informations à venir</h2>
       <p class="muted">Les informations de la prochaine session seront ajoutées ici.</p></div>
     </div>
 
     <div data-tab="jeux" class="hidden">
-      <div class="card"><h2>Espace jeux et quiz</h2>
-      <p class="muted">Crée ton astronaute, accomplis tes missions et réponds aux quiz.</p>
-      <a class="btn" href="https://www.astronautejeunesse.ca/espace-jeux-et-quiz" target="_blank" rel="noopener">Entrer dans l'espace jeux et quiz</a></div>
+      <h2>Espace jeux et quiz</h2>
+      <p class="muted">Crée ton astronaute, accomplis tes missions et réponds aux quiz, directement dans ton portail.</p>
+      <iframe class="game-frame" src="https://www.astronautejeunesse.ca/espace-jeux-et-quiz" title="Espace jeux et quiz Astronaute Jeunesse" loading="lazy" allow="fullscreen"></iframe>
     </div>
 
     <div data-tab="compte" class="hidden">
       <div class="card"><h2>Mon compte</h2>
         <div class="row"><span class="k">Nom d'utilisateur</span><span class="v" id="c-user"></span></div>
         <div class="row"><span class="k">École</span><span class="v" id="c-school"></span></div>
+        <div class="row"><span class="k">Code de confirmation</span><span class="code" id="c-code"></span></div>
         <button class="btn ghost" id="btn-logout" type="button">Se déconnecter</button>
+      </div>
+      <div class="card">
+        <h2>Simulation (prototype)</h2>
+        <p class="muted">Pour tester ce que le parent verra. Dans la vraie version, c'est l'administration qui déclenche ces envois par école.</p>
+        <button class="btn ghost" id="btn-sim-end" type="button">Simuler la fin de session (débloque le sondage)</button>
+        <button class="btn ghost" id="btn-sim-recollab" type="button">Simuler la notification de recollaboration</button>
       </div>
     </div>
   </section>
@@ -128,12 +159,64 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{accounts:{},s
 function save(db){localStorage.setItem(KEY,JSON.stringify(db))}
 function $(id){return document.getElementById(id)}
 var db=load();
+function makeCode(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";for(var i=0;i<6;i++)o+=c[Math.floor(Math.random()*c.length)];return "AJ-"+o}
+function firstName(acc){return acc.child.replace(/\s*\(démo\)/,"").split(" ")[0]}
+function nextMondayLabel(){
+  var d=new Date();d.setHours(0,0,0,0);
+  var add=(8-d.getDay())%7;
+  var m=new Date(d.getTime()+add*86400000);
+  var label=m.toLocaleDateString("fr-CA",{weekday:"long",day:"numeric",month:"long"});
+  return add===0?"Aujourd'hui, "+label:label.charAt(0).toUpperCase()+label.slice(1);
+}
+function escHtml(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var currentAcc=null;
+function renderSurvey(acc){
+  var box=$("survey-box");if(!box)return;
+  if(acc.surveyDone){box.innerHTML='<div class="card"><h2>Sondage de fin de session</h2><p class="muted">Merci ! Votre sondage a bien été reçu.</p></div>';return}
+  if(!acc.sessionEnded){box.innerHTML='<div class="card"><h2>Sondage de fin de session</h2><p class="muted">Il sera disponible ici après le dernier cours de la session. Merci de nous dire à ce moment-là comment ça s\u2019est passé.</p></div>';return}
+  function q(name,label,opts){
+    return '<div class="survey-q"><b>'+label+'</b><div class="survey-opts">'+
+      opts.map(function(o){return '<label><input type="radio" name="'+name+'" value="'+escHtml(o)+'">'+escHtml(o)+'</label>'}).join("")+'</div></div>';
+  }
+  box.innerHTML='<form class="card" id="survey-form"><h2>Sondage de fin de session</h2>'+
+    '<p class="muted">La session de '+escHtml(firstName(acc))+' est terminée. Dites-nous comment ça s\u2019est passé.</p>'+
+    q("sv-global","Globalement, comment s\u2019est passée la session ?",["Excellent","Très bien","Bien","Moyen","À améliorer"])+
+    q("sv-child","Votre enfant a-t-il aimé les cours ?",["Il a adoré","Il a aimé","Neutre","Il n\u2019a pas aimé"])+
+    q("sv-again","L\u2019inscririez-vous à une prochaine session ?",["Oui, certainement","Peut-être","Non"])+
+    '<div class="survey-q"><b>Un commentaire pour nous ?</b><textarea id="sv-comment" rows="3" placeholder="Écrivez ici…"></textarea></div>'+
+    '<p class="err" id="e-survey">Répondez aux trois questions, s\u2019il vous plaît.</p>'+
+    '<button class="btn" type="submit">Envoyer le sondage</button></form>';
+  $("survey-form").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    function val(n){var el=document.querySelector('input[name="'+n+'"]:checked');return el?el.value:""}
+    if(!val("sv-global")||!val("sv-child")||!val("sv-again")){$("e-survey").classList.add("on");return}
+    acc.surveyDone=true;
+    acc.survey={global:val("sv-global"),childLiked:val("sv-child"),again:val("sv-again"),comment:$("sv-comment").value.trim(),at:new Date().toISOString()};
+    save(db);renderSurvey(acc);
+    alert("Merci ! Sondage envoyé.");
+  });
+}
 function showApp(acc){
   $("view-login").classList.add("hidden");$("view-app").classList.remove("hidden");$("nav").classList.remove("hidden");
   $("hello").textContent="Bonjour, "+acc.child;
   ["a-child","s-child"].forEach(function(id){$(id).textContent=acc.child});
   ["a-school","s-school","c-school"].forEach(function(id){$(id).textContent=acc.school});
   $("s-group").textContent=acc.group;$("c-user").textContent=acc.child;
+  currentAcc=acc;
+  if(!acc.confirmCode){acc.confirmCode=makeCode();save(db)}
+  ["a-code","s-code","c-code"].forEach(function(id){$(id).textContent=acc.confirmCode});
+  var reminder="Prochain rappel : "+nextMondayLabel()+" matin. Chaque lundi matin, vous recevrez un rappel pour le cours de "+firstName(acc)+" à "+acc.school+". (Simulation prototype)";
+  $("reminder-text").textContent=reminder;
+  $("reminder-text2").textContent=reminder;
+  var showRecollab=!!acc.recollab;
+  ["recollab-card","recollab-card2"].forEach(function(id){$(id).classList.toggle("hidden",!showRecollab)});
+  if(showRecollab){
+    var title="Bonne nouvelle ! Nous reprenons avec "+firstName(acc);
+    var text="Astronaute Jeunesse collabore de nouveau avec "+acc.school+" pour la prochaine session. Nous serons heureux de reprendre l\u2019aventure avec "+firstName(acc)+". Inscrivez-le dès l\u2019ouverture des inscriptions pour garder sa place.";
+    $("recollab-title").textContent=title;$("recollab-title2").textContent=title;
+    $("recollab-text").textContent=text;$("recollab-text2").textContent=text;
+  }
+  renderSurvey(acc);
   go("accueil");
 }
 function go(tab){
@@ -149,16 +232,26 @@ $("btn-login").addEventListener("click",function(){
   if(pass.length<8)return fail("Mot de passe : 8 caractères minimum.");
   var id=child.toLowerCase(),acc=db.accounts[id];
   if(acc&&acc.pass!==pass)return fail("Mot de passe incorrect pour ce nom d'enfant.");
-  if(!acc){acc={child:child,pass:pass,school:"École les Mélèzes",group:"À confirmer"};db.accounts[id]=acc}
+  if(!acc){acc={child:child,pass:pass,school:"École les Mélèzes",group:"À confirmer",confirmCode:makeCode()};db.accounts[id]=acc}
   db.session=id;save(db);showApp(acc);
 });
 $("btn-demo").addEventListener("click",function(){
-  var acc={child:"Léa Tremblay (démo)",pass:"demo1234",school:"École les Mélèzes",group:"2e année"};
+  var acc={child:"Léa Tremblay (démo)",pass:"demo1234",school:"École les Mélèzes",group:"2e année",confirmCode:makeCode()};
   db.accounts["demo"]=acc;db.session="demo";save(db);showApp(acc);
 });
 $("btn-logout").addEventListener("click",function(){
   db.session=null;save(db);
   $("view-app").classList.add("hidden");$("nav").classList.add("hidden");$("view-login").classList.remove("hidden");
+});
+$("btn-sim-end").addEventListener("click",function(){
+  if(!currentAcc)return;
+  currentAcc.sessionEnded=true;save(db);showApp(currentAcc);go("infos");
+  alert("Fin de session simulée : le sondage est débloqué dans Informations.");
+});
+$("btn-sim-recollab").addEventListener("click",function(){
+  if(!currentAcc)return;
+  currentAcc.recollab=true;save(db);showApp(currentAcc);
+  alert("Notification de recollaboration simulée : elle est sur l\u2019Accueil et dans Informations.");
 });
 var deferred=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e});
