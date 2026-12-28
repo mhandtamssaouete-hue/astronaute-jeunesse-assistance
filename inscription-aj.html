@@ -275,6 +275,21 @@ input.err,select.err{border-color:var(--red)}
 
 footer{color:var(--faint); font-size:13px; text-align:center; line-height:1.7; padding:34px 18px 8px}
 footer b{color:var(--muted)}
+.notif-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;margin-left:7px;border-radius:999px;background:#e63946;color:#fff;font-size:12px;font-weight:900;vertical-align:middle}
+.notif-badge.zero{background:#33477a;color:#b9c6e8}
+.notif-list{display:grid;gap:10px;margin-top:14px}
+.notif-item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(12,26,64,.55)}
+.notif-item.unread{border-color:#ffc94d;background:rgba(80,58,8,.28)}
+.notif-item b{display:block;font-size:16px}.notif-item span{color:var(--muted);font-size:13.5px}
+.portal-alert{border:2px solid #ffc94d;border-radius:16px;padding:16px;margin:14px 0;background:rgba(80,58,8,.30)}
+.portal-alert h4{margin:0 0 6px;font-size:18px}.portal-alert p{margin:0;line-height:1.5}
+.reminder-card{border:1.5px solid var(--line2);border-radius:16px;padding:16px;margin:14px 0;background:rgba(12,26,64,.65)}
+.reminder-card h4{margin:0 0 6px;font-size:18px}.reminder-card p{margin:0;color:var(--muted);line-height:1.5}
+.confirm-code{font-size:22px;font-weight:900;letter-spacing:2px;color:#ffc94d}
+.game-frame{width:100%;height:min(78dvh,760px);min-height:520px;border:1.5px solid var(--line2);border-radius:18px;background:#050b20}
+.survey-q{margin:16px 0}.survey-q b{display:block;margin-bottom:8px}
+.survey-opts{display:flex;flex-wrap:wrap;gap:8px}.survey-opts label{border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}
+.survey-opts input{accent-color:#ffc94d;margin-right:6px}
 .admin-secret{display:inline-block;margin-top:10px;color:#54699c;font-size:11.5px;text-decoration:none}
 .admin-secret:hover{color:var(--muted);text-decoration:underline}
 .account-card{max-width:520px;margin:44px auto 0;padding:36px 30px}
@@ -589,6 +604,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
       <button type="button" data-atab="presence" aria-selected="false">Listes de présence</button>
       <button type="button" data-atab="schools" aria-selected="false">Écoles et liens PayPal</button>
       <button type="button" data-atab="parents" aria-selected="false">Parents et portail</button>
+      <button type="button" data-atab="notifications" aria-selected="false">Notifications<span class="notif-badge zero" id="notif-badge">0</span></button>
     </div>
 
     <!-- Inscriptions -->
@@ -637,6 +653,29 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
         <p class="sub" style="margin-left:0">Quels parents ont créé leur compte, quand ils se connectent, quels onglets du portail ils visitent et s'ils ont cliqué « Télécharger le portail ». Prototype : ces données restent dans ce navigateur.</p>
         <div class="parents-stats" id="parents-stats"></div>
         <div class="reg-list" id="parents-list"></div>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="atab-notifications" class="hidden">
+      <div class="panel" style="margin-top:0">
+        <h2>Notifications — gestion inscription</h2>
+        <p class="sub" style="margin-left:0">Chaque nouvelle inscription arrive ici, avec l'heure, l'enfant et l'école. Prototype : dans ce navigateur seulement.</p>
+        <button class="btn btn-ghost small" id="btn-notif-read" type="button">Tout marquer comme lu</button>
+        <div class="notif-list" id="notif-list"></div>
+      </div>
+      <div class="panel">
+        <h2>Portail parents — actions (simulation)</h2>
+        <p class="sub" style="margin-left:0">Choisissez une école, puis déclenchez ce que les parents de cette école verront dans leur portail.</p>
+        <label for="sim-school">École</label><select id="sim-school"></select>
+        <div class="pay-actions" style="margin-top:14px">
+          <button class="btn btn-blue small" id="btn-sim-end" type="button">Simuler la fin de session (débloque le sondage)</button>
+          <button class="btn btn-primary small" id="btn-sim-recollab" type="button">Envoyer la notification de recollaboration</button>
+          <button class="btn btn-ghost small" id="btn-sim-reset" type="button">Réinitialiser ces simulations</button>
+        </div>
+        <p class="hint" id="sim-state" style="margin-top:12px"></p>
+        <h3 style="margin:22px 0 8px">Réponses au sondage de fin de session</h3>
+        <div class="notif-list" id="survey-list"></div>
       </div>
     </div>
 
@@ -690,7 +729,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v5</span>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v6</span>
 </footer>
 </main>
 
@@ -745,7 +784,7 @@ function seed(){
       status: r.status, example: true, createdAt: new Date().toISOString(), presence: {}
     };
   });
-  return {schools: schools, regs: regs, accounts: []};
+  return {schools: schools, regs: regs, accounts: [], notifications: [], sessionEnded: {}, recollab: {}, surveys: []};
 }
 
 function load(){
@@ -753,7 +792,14 @@ function load(){
     var raw = localStorage.getItem(STORE_KEY);
     if(raw){
       var data = JSON.parse(raw);
-      if(data && Array.isArray(data.schools) && Array.isArray(data.regs)){ if(!Array.isArray(data.accounts)) data.accounts = []; return data; }
+      if(data && Array.isArray(data.schools) && Array.isArray(data.regs)){
+        if(!Array.isArray(data.accounts)) data.accounts = [];
+        if(!Array.isArray(data.notifications)) data.notifications = [];
+        if(!data.sessionEnded || typeof data.sessionEnded !== "object") data.sessionEnded = {};
+        if(!data.recollab || typeof data.recollab !== "object") data.recollab = {};
+        if(!Array.isArray(data.surveys)) data.surveys = [];
+        return data;
+      }
     }
   }catch(e){ /* stockage indisponible : on repart de la démo en mémoire */ }
   return seed();
@@ -800,6 +846,72 @@ function toast(msg){
   toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3400);
 }
 var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+
+function makeConfirmCode(){
+  var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", code = "";
+  for(var i=0;i<6;i++) code += chars[Math.floor(Math.random()*chars.length)];
+  return "AJ-" + code;
+}
+function confirmCodeOf(reg){
+  if(reg && !reg.confirmCode){ reg.confirmCode = makeConfirmCode(); save(); }
+  return reg ? reg.confirmCode : "—";
+}
+function notifyAdmin(title, body){
+  if(!Array.isArray(db.notifications)) db.notifications = [];
+  db.notifications.unshift({id: uid(), title: title, body: body, createdAt: new Date().toISOString(), read: false});
+  save();
+  updateNotifBadge();
+}
+function unreadNotifs(){ return (db.notifications || []).filter(function(n){ return !n.read; }).length; }
+function updateNotifBadge(){
+  var b = $("notif-badge"); if(!b) return;
+  var n = unreadNotifs();
+  b.textContent = n;
+  b.classList.toggle("zero", n === 0);
+}
+function nextMondayLabel(){
+  var d = new Date(); d.setHours(0,0,0,0);
+  var add = (8 - d.getDay()) % 7; /* lundi = 1 ; 0 si aujourd'hui lundi */
+  var m = new Date(d.getTime() + add*86400000);
+  var label = m.toLocaleDateString("fr-CA", {weekday:"long", day:"numeric", month:"long"});
+  return add === 0 ? "Aujourd'hui, " + label : label.charAt(0).toUpperCase() + label.slice(1);
+}
+function reminderCardHTML(childFirst, schoolName){
+  return '<div class="reminder-card"><h4>Rappel de cours</h4>' +
+    '<p>Prochain rappel : <b style="color:var(--text)">' + esc(nextMondayLabel()) + ' matin</b>. ' +
+    'Chaque lundi matin, vous recevrez un rappel pour le cours de <b style="color:var(--text)">' + esc(childFirst) + '</b> à <b style="color:var(--text)">' + esc(schoolName) + '</b>. (Simulation prototype)</p></div>';
+}
+function recollabHTML(reg){
+  if(!reg || !db.recollab || !db.recollab[reg.schoolId]) return "";
+  return '<div class="portal-alert"><h4>Bonne nouvelle ! Nous reprenons avec ' + esc(reg.childFirst) + '</h4>' +
+    '<p>Astronaute Jeunesse collabore de nouveau avec <b>' + esc(reg.schoolName) + '</b> pour la prochaine session. ' +
+    'Nous serons heureux de reprendre l\u2019aventure avec <b>' + esc(reg.childFirst) + '</b>. Inscrivez-le dès l\u2019ouverture des inscriptions pour garder sa place.</p>' +
+    '<button class="btn btn-primary small" type="button" data-recollab-signup style="margin-top:12px">Inscrire ' + esc(reg.childFirst) + ' à la prochaine session</button></div>';
+}
+function surveyHTML(reg, acc){
+  if(!reg) return "";
+  var done = (db.surveys || []).filter(function(x){ return x.regId === reg.id; })[0];
+  if(done){
+    return '<div class="portal-empty">Merci ! Votre sondage de fin de session a bien été reçu.</div>';
+  }
+  if(!db.sessionEnded || !db.sessionEnded[reg.schoolId]){
+    return '<div class="portal-empty"><b>Sondage de fin de session</b><br>Il sera disponible ici après le dernier cours de la session. Merci de nous dire à ce moment-là comment ça s\u2019est passé.</div>';
+  }
+  function q(name, label, opts){
+    return '<div class="survey-q"><b>' + label + '</b><div class="survey-opts">' +
+      opts.map(function(o){ return '<label><input type="radio" name="' + name + '" value="' + esc(o) + '">' + esc(o) + '</label>'; }).join("") +
+      '</div></div>';
+  }
+  return '<form id="survey-form" class="reminder-card" style="margin-top:0">' +
+    '<h4>Sondage de fin de session</h4><p>La session de ' + esc(reg.childFirst) + ' est terminée. Dites-nous comment ça s\u2019est passé, ça nous aide à nous améliorer.</p>' +
+    q("sv-global", "Globalement, comment s\u2019est passée la session ?", ["Excellent", "Très bien", "Bien", "Moyen", "À améliorer"]) +
+    q("sv-child", "Votre enfant a-t-il aimé les cours ?", ["Il a adoré", "Il a aimé", "Neutre", "Il n\u2019a pas aimé"]) +
+    q("sv-again", "L\u2019inscririez-vous à une prochaine session ?", ["Oui, certainement", "Peut-être", "Non"]) +
+    '<div class="survey-q"><b>Un commentaire pour nous ?</b>' +
+    '<textarea id="sv-comment" rows="3" style="width:100%" placeholder="Écrivez ici…"></textarea></div>' +
+    '<span class="err-msg" id="e-survey">Répondez aux trois questions, s\u2019il vous plaît.</span>' +
+    '<button class="btn btn-primary" type="submit">Envoyer le sondage</button></form>';
+}
 
 /* ============ Navigation parent / gestion ============ */
 var adminUnlocked = false;
@@ -928,6 +1040,7 @@ function renderAccount(){
   var schoolName = reg ? reg.schoolName : "—";
   var groupLevel = reg ? reg.group + " — " + reg.level : "—";
   var status = paid ? "Payé" : "En attente de paiement";
+  var childFirst = reg ? reg.childFirst : childName.split(" ")[0];
   function page(name, inner){
     return '<div class="portal-page' + (portalPage === name ? " on" : "") + '" data-ppage="' + name + '">' + inner + '</div>';
   }
@@ -943,7 +1056,7 @@ function renderAccount(){
     '<div class="portal-body">' +
       page("accueil",
         '<h3 style="margin:0;font-size:21px">Accueil</h3>' +
-        dlCardHTML("btn-dl-portal", true) +
+        dlCardHTML("btn-dl-portal", true) + recollabHTML(reg) + reminderCardHTML(childFirst, schoolName) +
         '<div class="portal-cards">' +
           '<div class="portal-stat"><span>École</span><b>' + esc(schoolName) + '</b></div>' +
           '<div class="portal-stat"><span>Session</span><b>Hiver 2027</b></div>' +
@@ -962,18 +1075,19 @@ function renderAccount(){
           '<div class="sum-row"><span>École</span><b>' + esc(schoolName) + '</b></div>' +
           '<div class="sum-row"><span>Groupe / niveau</span><b>' + esc(groupLevel) + '</b></div>' +
           '<div class="sum-row"><span>Session</span><b>Hiver 2027</b></div>' +
-          '<div class="sum-row" style="border-bottom:0"><span>Statut</span><b class="' + (paid ? "status-paid" : "") + '">' + status + '</b></div>' +
-        '</div>') +
+          '<div class="sum-row"><span>Statut</span><b class="' + (paid ? "status-paid" : "") + '">' + status + '</b></div>' +
+          '<div class="sum-row" style="border-bottom:0"><span>Code de confirmation</span><b class="confirm-code">' + esc(confirmCodeOf(reg)) + '</b></div>' +
+        '</div>' +
+        '<p class="sub2" style="margin-top:10px">Ce code de confirmation de session vous a aussi été envoyé par courriel à ' + esc(acc.email) + '. (Simulation prototype)</p>' +
+        reminderCardHTML(childFirst, schoolName)) +
       page("informations",
         '<h3 style="margin:0 0 14px;font-size:21px">Informations</h3>' +
-        '<div class="portal-empty">Les informations de la prochaine session seront ajoutées ici.</div>') +
+        recollabHTML(reg) + surveyHTML(reg, acc) +
+        '<div class="portal-empty" style="margin-top:14px">Les informations de la prochaine session seront ajoutées ici.</div>') +
       page("jeux",
-        '<h3 style="margin:0 0 14px;font-size:21px">Jeux</h3>' +
-        '<a class="game-card" href="https://www.astronautejeunesse.ca/espace-jeux-et-quiz" target="_blank" rel="noopener">' +
-          '<span class="game-ic" aria-hidden="true">' + portalIcon("jeux") + '</span>' +
-          '<span><b>Espace jeux et quiz</b><span>Cliquez ici pour entrer dans l\u2019espace jeux et quiz d\u2019Astronaute Jeunesse.</span></span>' +
-          '<span class="game-arrow" aria-hidden="true">›</span>' +
-        '</a>') +
+        '<h3 style="margin:0 0 6px;font-size:21px">Jeux</h3>' +
+        '<p class="sub2" style="margin-bottom:12px">L\u2019espace jeux et quiz, directement dans ton portail.</p>' +
+        '<iframe class="game-frame" src="https://www.astronautejeunesse.ca/espace-jeux-et-quiz" title="Espace jeux et quiz Astronaute Jeunesse" loading="lazy" allow="fullscreen"></iframe>') +
       page("compte",
         '<h3 style="margin:0 0 14px;font-size:21px">Compte</h3>' +
         '<div class="recap" style="margin-top:0">' +
@@ -981,7 +1095,8 @@ function renderAccount(){
           '<div class="sum-row"><span>Enfant</span><b>' + esc(childName) + '</b></div>' +
           '<div class="sum-row"><span>Nom d\u2019utilisateur</span><b>' + esc(acc.username) + '</b></div>' +
           '<div class="sum-row"><span>Courriel</span><b>' + esc(acc.email) + '</b></div>' +
-          '<div class="sum-row" style="border-bottom:0"><span>Téléphone</span><b>' + esc(reg ? reg.phone : "—") + '</b></div>' +
+          '<div class="sum-row"><span>Téléphone</span><b>' + esc(reg ? reg.phone : "—") + '</b></div>' +
+          '<div class="sum-row" style="border-bottom:0"><span>Code de confirmation</span><b class="confirm-code">' + esc(confirmCodeOf(reg)) + '</b></div>' +
         '</div>' +
         '<div class="pay-actions">' +
           '<button class="btn btn-primary" id="btn-account-again" type="button">Inscrire un autre enfant</button>' +
@@ -1000,6 +1115,23 @@ function renderAccount(){
     btn.addEventListener("click", function(){ portalPage = btn.getAttribute("data-goto"); recordTabVisit(portalPage); renderAccount(); window.scrollTo({top:0, behavior:"smooth"}); });
   });
   bindDlButton($("btn-dl-portal"));
+  space.querySelectorAll("[data-recollab-signup]").forEach(function(btn){
+    btn.addEventListener("click", function(){ portalPage = "accueil"; showView("parent"); resetParentFlow(); });
+  });
+  var svf = $("survey-form");
+  if(svf) svf.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    function val(name){ var el = svf.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ""; }
+    var g = val("sv-global"), c = val("sv-child"), a = val("sv-again");
+    if(!g || !c || !a){ $("e-survey").classList.add("show"); return; }
+    db.surveys.push({id: uid(), regId: reg.id, child: childName, schoolName: schoolName,
+      global: g, childLiked: c, again: a, comment: $("sv-comment").value.trim(),
+      createdAt: new Date().toISOString()});
+    save();
+    notifyAdmin("Sondage de fin de session reçu", childName + " — " + schoolName);
+    toast("Merci ! Sondage envoyé.");
+    renderAccount();
+  });
   $("btn-account-again").addEventListener("click", function(){ portalPage = "accueil"; showView("parent"); resetParentFlow(); });
   $("btn-account-logout").addEventListener("click", function(){
     try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
@@ -1121,10 +1253,11 @@ $("btn-continue").addEventListener("click", function(){
     childLast: $("c-last").value.trim(),
     group: $("c-group").value.trim(),
     level: $("c-level").value,
-    status: "waiting", example: false,
+    status: "waiting", example: false, confirmCode: makeConfirmCode(),
     createdAt: new Date().toISOString(), presence: {}
   };
   db.regs.unshift(reg); save();
+  notifyAdmin("Nouvelle inscription", reg.childFirst + " " + reg.childLast + " — " + reg.schoolName + " (groupe " + reg.group + ")");
   pendingRegId = reg.id;
   showPayment(sc, reg);
 });
@@ -1170,6 +1303,7 @@ function showPayment(sc, reg){
   var paid = $("btn-paid");
   if(paid) paid.addEventListener("click", function(){
     reg.status = "paid"; save();
+    notifyAdmin("Inscription payée", reg.childFirst + " " + reg.childLast + " — " + reg.schoolName);
     showConfirmation(reg, true);
   });
   var later = $("btn-later");
@@ -1187,15 +1321,15 @@ function showConfirmation(reg, paid){
     "<h2>" + (paid ? "Inscription confirmée !" : "Inscription enregistrée") + "</h2>" +
     "<p>" + (paid
       ? "<b>" + esc(reg.childFirst) + "</b> est inscrit à Astronaute Jeunesse à l'école <b>" + esc(reg.schoolName) + "</b>. " +
-        "Son nom est maintenant dans la liste de présence. Un courriel de confirmation serait envoyé à <b>" + esc(reg.email) + "</b> dans la vraie version."
+        "Son nom est maintenant dans la liste de présence. Votre code de confirmation de session vous a été envoyé par courriel à <b>" + esc(reg.email) + "</b>. (Simulation prototype)"
       : "L'inscription de <b>" + esc(reg.childFirst) + "</b> à l'école <b>" + esc(reg.schoolName) + "</b> est enregistrée, " +
         "en attente de paiement. Une fois le paiement fait, vous pourrez créer votre compte parent.") + "</p>" +
     '<div class="recap">' +
       '<div class="sum-row"><span>Élève</span><b>' + esc(reg.childFirst) + " " + esc(reg.childLast) + "</b></div>" +
       '<div class="sum-row"><span>Groupe / niveau</span><b>' + esc(reg.group) + " — " + esc(reg.level) + "</b></div>" +
       '<div class="sum-row"><span>École</span><b>' + esc(reg.schoolName) + "</b></div>" +
-      '' +
-      '<div class="sum-row" style="border-bottom:0"><span>Statut</span><b>' + (paid ? "Payé" : "En attente de paiement") + "</b></div>" +
+      '<div class="sum-row"><span>Statut</span><b>' + (paid ? "Payé" : "En attente de paiement") + "</b></div>" +
+      '<div class="sum-row" style="border-bottom:0"><span>Code de confirmation</span><b class="confirm-code">' + esc(confirmCodeOf(reg)) + '</b></div>' +
     "</div>" +
     (paid ? dlCardHTML("btn-dl-portal-confirm", true) : "") +
     (paid && !accountForReg(reg.id) ?
@@ -1294,7 +1428,7 @@ document.querySelectorAll("[data-atab]").forEach(function(btn){
     document.querySelectorAll("[data-atab]").forEach(function(b){
       b.setAttribute("aria-selected", b === btn ? "true" : "false");
     });
-    ["regs","presence","schools","parents"].forEach(function(name){
+    ["regs","presence","schools","parents","notifications"].forEach(function(name){
       $("atab-" + name).classList.toggle("hidden", name !== btn.getAttribute("data-atab"));
     });
     renderAdmin();
@@ -1683,6 +1817,52 @@ function renderParents(){
   }).join("");
 }
 
+function renderNotifications(){
+  updateNotifBadge();
+  var list = db.notifications || [];
+  $("notif-list").innerHTML = list.length ? list.map(function(n){
+    return '<div class="notif-item' + (n.read ? "" : " unread") + '"><b>' + esc(n.title) + '</b>' +
+      '<span>' + esc(n.body) + '<br>' + fmtDateTime(n.createdAt) + (n.read ? "" : " — nouveau") + '</span></div>';
+  }).join("") : '<div class="empty">Aucune notification pour le moment.<br>Chaque nouvelle inscription apparaîtra ici.</div>';
+  var simVal = $("sim-school").value;
+  $("sim-school").innerHTML = db.schools.map(function(s){
+    return '<option value="' + s.id + '">' + esc(s.name) + '</option>';
+  }).join("");
+  if(simVal && $("sim-school").querySelector('option[value="' + simVal + '"]')) $("sim-school").value = simVal;
+  var sid = $("sim-school").value;
+  var sc = schoolById(sid);
+  $("sim-state").textContent = sc ?
+    sc.name + " : fin de session " + (db.sessionEnded[sid] ? "simulée (sondage débloqué)" : "non simulée") +
+    " · recollaboration " + (db.recollab[sid] ? "envoyée aux parents" : "non envoyée") + "." : "";
+  var surveys = db.surveys || [];
+  $("survey-list").innerHTML = surveys.length ? surveys.slice().reverse().map(function(x){
+    return '<div class="notif-item"><b>' + esc(x.child) + ' — ' + esc(x.schoolName) + '</b><span>' +
+      'Session : ' + esc(x.global) + ' · Enfant : ' + esc(x.childLiked) + ' · Prochaine session : ' + esc(x.again) +
+      (x.comment ? '<br>« ' + esc(x.comment) + ' »' : "") + '<br>' + fmtDateTime(x.createdAt) + '</span></div>';
+  }).join("") : '<div class="empty">Aucune réponse au sondage pour le moment.</div>';
+}
+$("btn-notif-read").addEventListener("click", function(){
+  (db.notifications || []).forEach(function(n){ n.read = true; });
+  save(); renderNotifications();
+});
+$("sim-school").addEventListener("change", renderNotifications);
+$("btn-sim-end").addEventListener("click", function(){
+  var sid = $("sim-school").value, sc = schoolById(sid); if(!sc) return;
+  db.sessionEnded[sid] = true; save(); renderNotifications();
+  toast("Fin de session simulée pour " + sc.name + " : le sondage est débloqué dans le portail des parents.");
+});
+$("btn-sim-recollab").addEventListener("click", function(){
+  var sid = $("sim-school").value, sc = schoolById(sid); if(!sc) return;
+  db.recollab[sid] = true; save(); renderNotifications();
+  toast("Notification de recollaboration envoyée aux parents de " + sc.name + " (simulation).");
+});
+$("btn-sim-reset").addEventListener("click", function(){
+  var sid = $("sim-school").value;
+  delete db.sessionEnded[sid]; delete db.recollab[sid];
+  save(); renderNotifications();
+  toast("Simulations réinitialisées pour cette école.");
+});
+
 function renderAdmin(){
   if(!adminUnlocked) return;
   renderStats();
@@ -1696,6 +1876,7 @@ function renderAdmin(){
   renderPresence();
   renderAdminSchools();
   renderParents();
+  renderNotifications();
 }
 
 /* ============ Démarrage ============ */
@@ -1705,6 +1886,7 @@ $("pres-date").value = today.getFullYear() + "-" +
   String(today.getDate()).padStart(2, "0");
 renderSchoolGrid();
 updateSummary();
+updateNotifBadge();
 setSteps(1, 0);
 if(/[?&]gestion=1(&|$)/.test(window.location.search)) showView("admin");
 })();
