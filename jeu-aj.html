@@ -439,6 +439,15 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display
  #aj-academy.wiz-last .preview-panel .avatar-wrap svg{width:140px;height:auto}
  #aj-academy.wiz-last .avatar-name{display:block;font-size:17px;text-align:center;white-space:normal}
  #aj-academy.wiz-last #create-astronaut{display:block;width:100%;padding:15px 14px;font-size:17px}
+ /* Après création : toute la création disparaît, petite photo de profil + nom en haut */
+ #aj-academy.is-created:not(.editing) #creation,#aj-academy.is-created:not(.editing) #creation+.section-sub,#aj-academy.is-created:not(.editing) .wiz-bar,#aj-academy.is-created:not(.editing) .dress-grid,#aj-academy.is-created:not(.editing) .wiz-nav{display:none!important}
+ #aj-academy .buddy{height:68px;min-height:68px;max-height:68px;padding:6px 14px 6px 8px;overflow:hidden}
+ #aj-academy .buddy::before,#aj-academy .buddy::after{display:none}
+ #aj-academy .buddy .buddy-figure{display:flex;align-items:center;gap:8px;width:auto;text-align:left}
+ #aj-academy .buddy .buddy-svg{flex:0 0 52px;width:52px;height:52px;margin:0;overflow:hidden;border-radius:50%}
+ #aj-academy .buddy .buddy-svg svg{width:52px;height:64px;display:block}
+ #aj-academy .buddy .buddy-name{max-width:110px;margin:0;padding:3px 8px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #aj-academy .buddy .buddy-bubble{flex:1;min-width:0;max-width:none;font-size:12.5px;line-height:1.25}
 }
 </style>
 <canvas class="aj-sky" aria-hidden="true"></canvas>
@@ -1179,7 +1188,8 @@ function updateLock(){
   }
 }
 function goPage(name){
-  if(name==='dress'){name='home';setTimeout(function(){var c=$('#creation');if(c)c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})},60);}
+  if(name!=='dress')root.classList.remove('editing');
+  if(name==='dress'){if(typeof wizMobile==='function'&&wizMobile())root.classList.add('editing');name='home';setTimeout(function(){var c=$('#creation');if(c)c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})},60);}
   if(!astronautCreated()&&LOCKED_PAGES.indexOf(name)>=0){
     name='home';updateLock();setTimeout(function(){var c=$('#creation');if(c)c.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})},60);
     var msg=$('#avatar-message');if(msg)msg.textContent='Crée d\u2019abord ton astronaute pour débloquer les missions, les planètes et le quiz.';
@@ -1198,9 +1208,10 @@ if(createAstronautBtn)createAstronautBtn.addEventListener('click',function(){
   var wasCreated=!!profile.created;profile.name=n;profile.created=true;save();if(!wasCreated&&typeof gameStat==='function')gameStat('astronaut_created');refreshProfile();updateLock();playSound('win');burst(innerWidth/2,180);
   var ok=$('#avatar-message');if(ok)ok.textContent='Bravo, Capitaine '+n+' ! Ton astronaute est créé et les missions sont débloquées.';
   $$('nav button').forEach(function(b){if(LOCKED_PAGES.indexOf(b.dataset.page)>=0)b.classList.add('just-unlocked')});
-  window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+  root.classList.remove('editing');
+  if(typeof wizMobile==='function'&&wizMobile()){goPage('missions');}
+  else{window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});var ns=$('#next-step');if(ns)ns.focus({preventScroll:true});}
   avatarReact('good','Bravo, Capitaine '+n+' ! Tout est débloqué, on part en mission ensemble !');
-  var ns=$('#next-step');if(ns)ns.focus({preventScroll:true});
 });
 var dressNickname=$('#nickname-dress');
 if(dressNickname)dressNickname.addEventListener('keydown',function(e){if(e.key!=='Enter')return;if(typeof wizMobile==='function'&&wizMobile()){var wn=$('#wiz-next');if(wn)wn.click()}else if(createAstronautBtn)createAstronautBtn.click()});
@@ -1237,7 +1248,7 @@ function applyWizard(){
   }
   var back=$('#wiz-back'),next=$('#wiz-next');
   if(back)back.disabled=(wizStep===1);
-  if(next)next.style.display=(wizStep===9)?'none':'';
+  if(next){next.style.display=(wizStep===9)?'none':'';next.textContent=(wizStep===1)?'Soumettre':'Suivant';}
 }
 function wizGo(n){
   wizStep=Math.max(1,Math.min(9,n));applyWizard();playSound('click');
@@ -1658,7 +1669,7 @@ function renderBuddy(){
 }
 function updateBuddyVisibility(page){
   var buddy=$('#avatar-buddy');if(!buddy)return;
-  var show=astronautCreated()&&['missions','planets','quiz'].indexOf(page)>=0;
+  var show=astronautCreated()&&(['missions','planets','quiz'].indexOf(page)>=0||(page==='home'&&typeof wizMobile==='function'&&wizMobile()));
   buddy.classList.toggle('hidden-buddy',!show);
   if(show)renderBuddy();
 }
