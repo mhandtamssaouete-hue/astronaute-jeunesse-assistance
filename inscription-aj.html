@@ -280,6 +280,22 @@ footer b{color:var(--muted)}
 .account-box p{color:var(--muted);line-height:1.6;margin:0 0 16px;font-size:14.5px}
 .account-box form{display:flex;flex-direction:column;gap:13px}
 input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
+/* portail enfant */
+.portal-card{max-width:760px !important;text-align:left}
+.portal-card h2{justify-content:flex-start;text-align:left}
+.portal-card .sub2{text-align:left}
+.portal-section{margin-top:22px}
+.portal-section h3{margin:0 0 12px;font-size:18px}
+.portal-empty{background:#081636;border:1px dashed var(--line2);border-radius:14px;padding:20px;color:var(--muted);line-height:1.6;text-align:center}
+.game-card{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--text);background:linear-gradient(135deg,#10265e,#081636);border:1px solid var(--line2);border-radius:16px;padding:20px;transition:transform .18s,border-color .18s}
+.game-card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.game-card .game-ic{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:#050f2c;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+.game-card b{display:block;font-size:18px;margin-bottom:4px}
+.game-card span{color:var(--muted);line-height:1.5;font-size:14.5px}
+.game-card .game-arrow{margin-left:auto;color:var(--gold);font-size:24px;font-weight:800}
+.status-paid{color:var(--green)}
+@media(max-width:560px){.game-card{align-items:flex-start}.game-card .game-arrow{display:none}}
+
 .hidden{display:none !important}
 
 @media (max-width:900px){
@@ -469,7 +485,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
       <button class="btn btn-ghost" type="button" id="btn-login-back">Retour à l'inscription</button>
     </form>
   </div>
-  <div id="account-space" class="panel account-card hidden" style="max-width:620px"></div>
+  <div id="account-space" class="panel account-card portal-card hidden"></div>
 </section>
 
 <!-- ================= ADMIN ================= -->
@@ -741,15 +757,31 @@ function renderAccount(){
   if(!acc) return;
   var reg = db.regs.filter(function(r){ return r.id === acc.regId; })[0] || null;
   var paid = reg && reg.status === "paid";
+  var childName = reg ? reg.childFirst + " " + reg.childLast : acc.username;
   space.innerHTML =
-    "<h2>Bonjour, " + esc(reg ? reg.parentName : "") + "</h2>" +
-    '<p class="sub2">Voici l\'inscription de votre enfant à Astronaute Jeunesse.</p>' +
-    '<div class="recap" style="margin-top:0">' +
-      '<div class="sum-row"><span>Élève</span><b>' + esc(reg ? reg.childFirst + " " + reg.childLast : acc.username) + "</b></div>" +
-      '<div class="sum-row"><span>École</span><b>' + esc(reg ? reg.schoolName : "—") + "</b></div>" +
-      '<div class="sum-row"><span>Groupe / niveau</span><b>' + esc(reg ? reg.group + " — " + reg.level : "—") + "</b></div>" +
-      '<div class="sum-row"><span>Courriel</span><b>' + esc(acc.email) + "</b></div>" +
-      '<div class="sum-row" style="border-bottom:0"><span>Statut</span><b>' + (paid ? "Payé" : "En attente de paiement") + "</b></div>" +
+    "<h2>Portail de " + esc(childName) + "</h2>" +
+    '<p class="sub2">Bonjour, ' + esc(reg ? reg.parentName : "") + '. Voici les informations de votre enfant à Astronaute Jeunesse.</p>' +
+    '<div class="portal-section">' +
+      '<h3>Informations de la session</h3>' +
+      '<div class="recap" style="margin-top:0">' +
+        '<div class="sum-row"><span>Élève</span><b>' + esc(childName) + "</b></div>" +
+        '<div class="sum-row"><span>École</span><b>' + esc(reg ? reg.schoolName : "—") + "</b></div>" +
+        '<div class="sum-row"><span>Groupe / niveau</span><b>' + esc(reg ? reg.group + " — " + reg.level : "—") + "</b></div>" +
+        '<div class="sum-row"><span>Session</span><b>Hiver 2027</b></div>' +
+        '<div class="sum-row"><span>Courriel</span><b>' + esc(acc.email) + "</b></div>" +
+        '<div class="sum-row" style="border-bottom:0"><span>Statut</span><b class="' + (paid ? "status-paid" : "") + '">' + (paid ? "Payé" : "En attente de paiement") + "</b></div>" +
+      "</div>" +
+    "</div>" +
+    '<div class="portal-section">' +
+      '<h3>Informations à venir</h3>' +
+      '<div class="portal-empty">Les informations de la prochaine session seront ajoutées ici.</div>' +
+    "</div>" +
+    '<div class="portal-section">' +
+      '<a class="game-card" href="https://www.astronautejeunesse.ca/espace-jeux-et-quiz" target="_blank" rel="noopener">' +
+        '<span class="game-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c2.8 2 4.5 5.6 4.5 10l-4.5 3-4.5-3c0-4.4 1.7-8 4.5-10z"/><circle cx="12" cy="9" r="2.1"/><path d="M7.5 12.5 4.5 17l3.4-.6M16.5 12.5l3 4.5-3.4-.6M10 18.5c.4 1.2 1.1 2.2 2 3 .9-.8 1.6-1.8 2-3"/></svg></span>' +
+        '<span><b>Espace jeux et quiz</b><span>Cliquez ici pour entrer dans l\'espace jeux et quiz d\'Astronaute Jeunesse.</span></span>' +
+        '<span class="game-arrow" aria-hidden="true">›</span>' +
+      "</a>" +
     "</div>" +
     '<div class="pay-actions">' +
       '<button class="btn btn-primary" id="btn-account-again" type="button">Inscrire un autre enfant</button>' +
