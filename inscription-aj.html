@@ -831,7 +831,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v13</span>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v14</span>
 </footer>
 </main>
 
@@ -900,9 +900,27 @@ window.AJ_BACKEND = {
     await this.requete("inscriptions","PATCH",{statut:"paye"},"?id=eq."+encodeURIComponent(id));
     return id;
   },
-  inscription: function(email, pass){ return this.auth("signup", {email:String(email||"").trim().toLowerCase(), password:pass}); },
-  connexion: function(email, pass){ return this.auth("token?grant_type=password", {email:String(email||"").trim().toLowerCase(), password:pass}); },
-  recuperation: function(email){ return this.auth("recover", {email:String(email||"").trim().toLowerCase()}); },
+  /* Compte propre à chaque enfant : Supabase Auth lie un mot de passe à une adresse,
+     donc un parent qui réutilise son courriel (autre enfant, autre test) voyait son
+     nouveau mot de passe refusé. Identifiant interne = courriel parent + nom enfant
+     en sous-adresse « + » (la réinitialisation arrive quand même chez le parent). */
+  identifiantAuth: function(nomComplet, email){
+    var courriel=String(email||"").trim().toLowerCase();
+    var slug=this.normNom(nomComplet).replace(/[^a-z0-9]+/g,".").replace(/^\.+|\.+$/g,"");
+    var arobase=courriel.lastIndexOf("@");
+    if(!slug||arobase<1) return courriel;
+    var local=courriel.slice(0,arobase).split("+")[0];
+    return local+"+"+slug+courriel.slice(arobase);
+  },
+  inscription: function(nomComplet, email, pass){ return this.auth("signup", {email:this.identifiantAuth(nomComplet,email), password:pass}); },
+  async connexion(nomComplet, email, pass){
+    try{ return await this.auth("token?grant_type=password", {email:this.identifiantAuth(nomComplet,email), password:pass}); }
+    catch(e){
+      /* Comptes créés avant cette correction : adresse parent seule. */
+      return this.auth("token?grant_type=password", {email:String(email||"").trim().toLowerCase(), password:pass});
+    }
+  },
+  recuperation: function(nomComplet, email){ return this.auth("recover", {email:this.identifiantAuth(nomComplet,email)}); },
   async ecoleParNom(nom){
     var alias = {"École primaire de la Volière":"École de la Volière"};
     var cible = alias[nom]||nom;
@@ -1459,7 +1477,7 @@ $("account-login-form").addEventListener("submit", async function(ev){
     /* Connexion aussi verrouillée : inscription payée vérifiée à chaque fois. */
     var verif = await AJ_BACKEND.inscriptionPayee(acc.username, acc.email);
     if(!verif.ok) return refuse(verif.message);
-    try{ await AJ_BACKEND.connexion(acc.email, $("login-password").value); }
+    try{ await AJ_BACKEND.connexion(acc.username, acc.email, $("login-password").value); }
     catch(e){ return refuse("Mot de passe incorrect pour ce compte parent."); }
   }catch(e){
     return refuse("Vérification impossible pour le moment. Réessayez dans quelques instants.");
@@ -1816,8 +1834,8 @@ function showConfirmation(reg, paid){
         return;
       }
       try{
-        var cree = await AJ_BACKEND.inscription(email, pass);
-        if(!cree || !cree.access_token) await AJ_BACKEND.connexion(email, pass);
+        var cree = await AJ_BACKEND.inscription(username, email, pass);
+        if(!cree || !cree.access_token) await AJ_BACKEND.connexion(username, email, pass);
       }catch(e){
         if(/already|exists|registered|invalid login|invalid credentials/i.test(e.message||"")){
           $("e-acc-paid").textContent = "Un compte existe déjà pour ce courriel avec un autre mot de passe. Allez au portail parent et touchez « Mot de passe oublié ».";
