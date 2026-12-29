@@ -140,6 +140,7 @@ input.err,select.err{border-color:var(--red)}
 .sum-row{display:flex; justify-content:space-between; gap:14px; padding:11px 0; border-bottom:1px dashed var(--line); font-size:14.5px}
 .sum-row span:first-child{color:var(--muted)}
 .sum-row b{text-align:right}
+.sum-row:last-child{border-bottom:0}
 .sum-total{display:flex; justify-content:space-between; align-items:baseline; padding:16px 0 4px}
 .sum-total span{color:var(--muted); font-weight:600}
 .sum-total .amount{font-family:"Outfit",sans-serif; font-size:34px; font-weight:800; color:var(--gold)}
@@ -285,7 +286,6 @@ footer b{color:var(--muted)}
 .portal-alert h4{margin:0 0 6px;font-size:18px}.portal-alert p{margin:0;line-height:1.5}
 .reminder-card{border:1.5px solid var(--line2);border-radius:16px;padding:16px;margin:14px 0;background:rgba(12,26,64,.65)}
 .reminder-card h4{margin:0 0 6px;font-size:18px}.reminder-card p{margin:0;color:var(--muted);line-height:1.5}
-.confirm-code{font-size:22px;font-weight:900;letter-spacing:2px;color:#ffc94d}
 .game-frame{width:100%;height:min(78dvh,760px);min-height:520px;border:1.5px solid var(--line2);border-radius:18px;background:#050b20}
 .survey-q{margin:16px 0}.survey-q b{display:block;margin-bottom:8px}
 .survey-opts{display:flex;flex-wrap:wrap;gap:8px}.survey-opts label{border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}
@@ -816,7 +816,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v10</span>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v11</span>
 </footer>
 </main>
 
@@ -1066,15 +1066,6 @@ function toast(msg){
 }
 var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
-function makeConfirmCode(){
-  var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", code = "";
-  for(var i=0;i<6;i++) code += chars[Math.floor(Math.random()*chars.length)];
-  return "AJ-" + code;
-}
-function confirmCodeOf(reg){
-  if(reg && !reg.confirmCode){ reg.confirmCode = makeConfirmCode(); save(); }
-  return reg ? reg.confirmCode : "—";
-}
 function notifyAdmin(title, body){
   if(!Array.isArray(db.notifications)) db.notifications = [];
   db.notifications.unshift({id: uid(), title: title, body: body, createdAt: new Date().toISOString(), read: false});
@@ -1316,9 +1307,8 @@ function renderAccount(){
           '<div class="sum-row"><span>Groupe / niveau</span><b>' + esc(groupLevel) + '</b></div>' +
           '<div class="sum-row"><span>Session</span><b>Hiver 2027</b></div>' +
           '<div class="sum-row"><span>Statut</span><b class="' + (paid ? "status-paid" : "") + '">' + status + '</b></div>' +
-          '<div class="sum-row" style="border-bottom:0"><span>Code de confirmation</span><b class="confirm-code">' + esc(confirmCodeOf(reg)) + '</b></div>' +
         '</div>' +
-        '<p class="sub2" style="margin-top:10px">Ce code de confirmation de session vous a aussi été envoyé par courriel à ' + esc(acc.email) + '. (Simulation prototype)</p>' +
+        '<p class="sub2" style="margin-top:10px">Un courriel de confirmation avec les étapes à suivre vous est envoyé à ' + esc(acc.email) + '.</p>' +
         reminderCardHTML(childFirst, schoolName)) +
       page("informations",
         '<h3 style="margin:0 0 14px;font-size:21px">Informations</h3>' +
@@ -1336,7 +1326,6 @@ function renderAccount(){
           '<div class="sum-row"><span>Nom d\u2019utilisateur</span><b>' + esc(acc.username) + '</b></div>' +
           '<div class="sum-row"><span>Courriel</span><b>' + esc(acc.email) + '</b></div>' +
           '<div class="sum-row"><span>Téléphone</span><b>' + esc(reg ? reg.phone : "—") + '</b></div>' +
-          '<div class="sum-row" style="border-bottom:0"><span>Code de confirmation</span><b class="confirm-code">' + esc(confirmCodeOf(reg)) + '</b></div>' +
         '</div>' +
         '<div class="pay-actions">' +
           '<button class="btn btn-primary" id="btn-account-again" type="button">Inscrire un autre enfant</button>' +
@@ -1555,7 +1544,7 @@ $("btn-continue").addEventListener("click", function(){
     group: db.settings.showGroup ? $("c-group").value.trim() : "—",
     level: db.settings.showLevel ? $("c-level").value : "Non précisé",
     needNote: $("c-need") ? $("c-need").value.trim() : "",
-    status: "waiting", example: false, confirmCode: makeConfirmCode(),
+    status: "waiting", example: false,
     createdAt: new Date().toISOString(), presence: {}
   };
   db.regs.unshift(reg); save();
@@ -1568,7 +1557,7 @@ $("btn-continue").addEventListener("click", function(){
         parent_telephone: reg.phone||null, enfant_prenom: reg.childFirst, enfant_nom: reg.childLast,
         groupe: reg.group, niveau: reg.level, note_besoin: reg.needNote||null, statut: "en_attente"});
     }).then(function(rows){
-      if(rows && rows[0]){ reg.supabaseId = rows[0].id; if(rows[0].code_confirmation) reg.confirmCode = rows[0].code_confirmation; save(); }
+      if(rows && rows[0]){ reg.supabaseId = rows[0].id; save(); }
     }).catch(function(){ /* repli simulation locale, parcours inchangé */ });
   }
   track("registrations", sc.id);
@@ -1637,7 +1626,7 @@ function showConfirmation(reg, paid){
     "<h2>" + (paid ? "Paiement réussi !" : "Inscription enregistrée") + "</h2>" +
     "<p>" + (paid
       ? "<b>" + esc(reg.childFirst) + "</b> est inscrit à Astronaute Jeunesse à l'école <b>" + esc(reg.schoolName) + "</b>. " +
-        "Son nom est maintenant dans la liste de présence. Votre code de confirmation de session vous a été envoyé par courriel à <b>" + esc(reg.email) + "</b>. (Simulation prototype)"
+        "Son nom est maintenant dans la liste de présence. Un courriel de confirmation avec les étapes à suivre (créer votre compte parent et télécharger le portail) vous est envoyé à <b>" + esc(reg.email) + "</b>."
       : "L'inscription de <b>" + esc(reg.childFirst) + "</b> à l'école <b>" + esc(reg.schoolName) + "</b> est enregistrée, " +
         "en attente de paiement. Une fois le paiement fait, vous pourrez créer votre compte parent.") + "</p>" +
     '<div class="recap">' +
@@ -1645,7 +1634,6 @@ function showConfirmation(reg, paid){
       '<div class="sum-row"><span>Groupe / niveau</span><b>' + esc(reg.group) + " — " + esc(reg.level) + "</b></div>" +
       '<div class="sum-row"><span>École</span><b>' + esc(reg.schoolName) + "</b></div>" +
       '<div class="sum-row"><span>Statut</span><b>' + (paid ? "Payé" : "En attente de paiement") + "</b></div>" +
-      '<div class="sum-row" style="border-bottom:0"><span>Code de confirmation</span><b class="confirm-code">' + esc(confirmCodeOf(reg)) + '</b></div>' +
     "</div>" +
     (paid ?
       '<div class="recap" style="text-align:left">' +
