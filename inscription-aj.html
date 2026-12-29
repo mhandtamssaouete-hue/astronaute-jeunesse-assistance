@@ -900,8 +900,9 @@ window.AJ_BACKEND = {
     await this.requete("inscriptions","PATCH",{statut:"paye"},"?id=eq."+encodeURIComponent(id));
     return id;
   },
-  inscription: function(email, pass){ return this.auth("signup", {email:email, password:pass}); },
-  connexion: function(email, pass){ return this.auth("token?grant_type=password", {email:email, password:pass}); },
+  inscription: function(email, pass){ return this.auth("signup", {email:String(email||"").trim().toLowerCase(), password:pass}); },
+  connexion: function(email, pass){ return this.auth("token?grant_type=password", {email:String(email||"").trim().toLowerCase(), password:pass}); },
+  recuperation: function(email){ return this.auth("recover", {email:String(email||"").trim().toLowerCase()}); },
   async ecoleParNom(nom){
     var alias = {"École primaire de la Volière":"École de la Volière"};
     var cible = alias[nom]||nom;
@@ -1814,10 +1815,13 @@ function showConfirmation(reg, paid){
         $("e-acc-paid").classList.add("show");
         return;
       }
-      try{ await AJ_BACKEND.inscription(email, pass); }
-      catch(e){
-        if(/already|exists|registered/i.test(e.message||"")){
-          $("e-acc-exists").classList.add("show"); return;
+      try{
+        var cree = await AJ_BACKEND.inscription(email, pass);
+        if(!cree || !cree.access_token) await AJ_BACKEND.connexion(email, pass);
+      }catch(e){
+        if(/already|exists|registered|invalid login|invalid credentials/i.test(e.message||"")){
+          $("e-acc-paid").textContent = "Un compte existe déjà pour ce courriel avec un autre mot de passe. Allez au portail parent et touchez « Mot de passe oublié ».";
+          $("e-acc-paid").classList.add("show"); return;
         }
         throw e;
       }
