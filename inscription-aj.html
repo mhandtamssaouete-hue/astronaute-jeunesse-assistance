@@ -831,7 +831,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v14</span>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v15</span>
 </footer>
 </main>
 
@@ -870,6 +870,20 @@ window.AJ_BACKEND = {
     return data;
   },
 
+  /* Statistiques automatiques seulement : aucun envoi dans notifications, aucun push. */
+  stat: function(evenement, details){
+    if(!this.actif()) return;
+    try{
+      fetch(window.AJ_CONFIG.supabaseUrl+"/rest/v1/statistiques", {
+        method:"POST", keepalive:true,
+        headers:{apikey:window.AJ_CONFIG.supabaseAnonKey,
+          Authorization:"Bearer "+(this.token()||window.AJ_CONFIG.supabaseAnonKey),
+          "Content-Type":"application/json", Prefer:"return=minimal"},
+        body:JSON.stringify({evenement:evenement,
+          details:Object.assign({source:"inscription"}, details||{})})
+      }).catch(function(){});
+    }catch(e){}
+  },
   normNom: function(v){ return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[-'’]/g," ").replace(/\s+/g," ").trim(); },
   async inscriptionPayee(nomComplet, email){
     if(!this.actif()) return {ok:false, raison:"backend", message:"Vérification impossible pour le moment. Réessayez dans quelques instants."};
@@ -1065,8 +1079,16 @@ function save(){
 save();
 
 /* ============ Statistiques (prototype localStorage) ============ */
-function track(type, schoolId){
+var AJ_STAT_EVENTS={pageViews:"visite_page_inscription",formStarts:"formulaire_commence",
+  schoolSelections:"ecole_choisie",registrations:"inscription_completee",payments:"paiement",
+  portalOpens:"connexion_portail",downloadClicks:"telechargement_portail",gameOpens:"jeu_ouvert",
+  surveys:"sondage"};
+function track(type, schoolId, details){
   var a = db.analytics;
+  if(window.AJ_BACKEND && AJ_STAT_EVENTS[type]){
+    var sc=schoolId?db.schools.filter(function(x){return x.id===schoolId})[0]:null;
+    AJ_BACKEND.stat(AJ_STAT_EVENTS[type], Object.assign({ecole_nom:sc?sc.name:""},details||{}));
+  }
   if(type === "tab") return; /* les onglets passent par trackTab */
   if(typeof a[type] === "number") a[type]++;
   if(schoolId){
@@ -1077,8 +1099,14 @@ function track(type, schoolId){
   }
   save();
 }
-function trackTab(tab){
+function trackTab(tab, details){
   if(db.analytics.tabs[tab] == null) return;
+  if(window.AJ_BACKEND){
+    var acc=currentAccount();
+    AJ_BACKEND.stat("onglet_portail", Object.assign({onglet:tab,
+      enfant:acc?acc.username:"",courriel:acc?acc.email:""},details||{}));
+    if(tab==="jeux") AJ_BACKEND.stat("jeu_ouvert",{enfant:acc?acc.username:"",courriel:acc?acc.email:""});
+  }
   db.analytics.tabs[tab]++;
   if(tab === "jeux") db.analytics.gameOpens++;
   save();
@@ -1251,7 +1279,7 @@ function recordLogin(acc){
   u.logins++; u.lastLoginAt = new Date().toISOString();
   u.tabs.accueil++;
   save();
-  track("portalOpens"); trackTab("accueil");
+  track("portalOpens",null,{enfant:acc.username,courriel:acc.email}); trackTab("accueil");
 }
 function recordTabVisit(tab){
   var acc = currentAccount();
@@ -1261,7 +1289,11 @@ function recordTabVisit(tab){
   trackTab(tab);
 }
 function recordDownloadClick(reg){
-  track("downloadClicks");
+  var accDl=currentAccount();
+  track("downloadClicks", reg?reg.schoolId:null, {
+    enfant:reg?(reg.childFirst+" "+reg.childLast):(accDl?accDl.username:""),
+    courriel:reg?reg.email:(accDl?accDl.email:""),
+    ecole_nom:reg?reg.schoolName:"", inscription_id:reg?(reg.supabaseId||""):""});
   var acc = currentAccount();
   if(acc){
     var u = usageOf(acc);
@@ -1858,6 +1890,9 @@ function showConfirmation(reg, paid){
     try{ localStorage.setItem(SESSION_KEY, acc.id); }catch(e){}
     setSteps(5, 4);
     portalPage = "accueil";
+    if(window.AJ_BACKEND) AJ_BACKEND.stat("compte_parent_cree",{
+      enfant:username,courriel:email,ecole_nom:reg.schoolName,
+      inscription_id:reg.supabaseId||""});
     recordLogin(acc);
     toast("Compte créé ! Bienvenue, " + username + ".");
     showView("account");
