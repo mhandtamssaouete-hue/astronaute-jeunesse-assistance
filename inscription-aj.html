@@ -523,6 +523,11 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
               </select>
               <span class="err-msg" id="e-c-level">Choisissez le niveau scolaire.</span>
             </div>
+            <div class="field" id="field-need" style="grid-column:1/-1">
+              <label for="c-need">Votre enfant a-t-il un besoin particulier ou quelque chose à nous signaler pour bien l'accueillir ? <span class="hint">(optionnel)</span></label>
+              <textarea id="c-need" name="childNeed" rows="3" maxlength="1000" placeholder="Ex. : allergie, mobilité, anxiété, aide particulière… Écrivez seulement ce qui peut nous aider à bien l'accueillir."></textarea>
+              <span class="hint">Cette note reste confidentielle et sert seulement à l'équipe d'animation.</span>
+            </div>
           </div>
         </div>
 
@@ -811,12 +816,54 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v8</span>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v10</span>
 </footer>
 </main>
 
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+/* Configuration backend AJ — test caché Supabase (clé publishable publique, jamais service_role).
+   Hors ligne ou erreur réseau : repli simulation localStorage. Aucun prix côté parent. */
+window.AJ_CONFIG = {
+  supabaseUrl: "https://kiqzwrrxrmvtyduqnmdu.supabase.co",
+  supabaseAnonKey: "sb_publishable_t6SIkRJrzWiKime7LTAAjQ_btsUmfXx",
+  mode: "supabase"
+};
+window.AJ_BACKEND = {
+  actif: function(){ return window.AJ_CONFIG.mode==="supabase" && !!window.AJ_CONFIG.supabaseUrl && !!window.AJ_CONFIG.supabaseAnonKey; },
+  token: function(){ try{ return localStorage.getItem("aj-supabase-token")||""; }catch(e){ return ""; } },
+  async requete(table, methode, corps, requete){
+    if(!this.actif()) return {simulation:true};
+    var r = await fetch(window.AJ_CONFIG.supabaseUrl+"/rest/v1/"+table+(requete||""), {
+      method: methode||"GET",
+      headers:{apikey:window.AJ_CONFIG.supabaseAnonKey,
+        Authorization:"Bearer "+(this.token()||window.AJ_CONFIG.supabaseAnonKey),
+        "Content-Type":"application/json", Prefer:"return=representation"},
+      body: corps?JSON.stringify(corps):undefined});
+    if(!r.ok) throw new Error("Supabase "+r.status);
+    var t = await r.text(); return t ? JSON.parse(t) : [];
+  },
+  async auth(chemin, corps){
+    var r = await fetch(window.AJ_CONFIG.supabaseUrl+"/auth/v1/"+chemin, {
+      method:"POST",
+      headers:{apikey:window.AJ_CONFIG.supabaseAnonKey,"Content-Type":"application/json"},
+      body: JSON.stringify(corps)});
+    var data = await r.json().catch(function(){return {}});
+    if(!r.ok) throw new Error(data.msg||data.message||("Auth "+r.status));
+    if(data.access_token){ try{ localStorage.setItem("aj-supabase-token", data.access_token); }catch(e){} }
+    return data;
+  },
+  inscription: function(email, pass){ return this.auth("signup", {email:email, password:pass}); },
+  connexion: function(email, pass){ return this.auth("token?grant_type=password", {email:email, password:pass}); },
+  async ecoleParNom(nom){
+    var alias = {"École primaire de la Volière":"École de la Volière"};
+    var cible = alias[nom]||nom;
+    var rows = await this.requete("ecoles","GET",null,"?select=id,nom&nom=eq."+encodeURIComponent(cible));
+    return rows && rows[0] ? rows[0] : null;
+  }
+};
+</script>
 <script>
 (function(){
 "use strict";
@@ -1362,9 +1409,66 @@ function setSteps(current, doneUpTo){
   });
 }
 
+var AJ_ECOLE_ALIAS = {"Académie Lafontaine":"Collège Lafontaine","Collège Beaubois":"Collège Beaubois","Académie François-Labelle":"École Labelle","École primaire des Mille-Fleurs":"École des Mille-Fleurs","École primaire Île-des-Sœurs":"École primaire Île-des-Sœurs","École primaire Alpha":"École primaire Alpha","École primaire Perce-Neige":"École Perce-Neige","École primaire de la Volière":"École de la Volière","École primaire de la Renaissance":"École de la Renaissance","École primaire Notre-Dame-des-Sept-Douleurs":"École Notre-Dame-des-Sept-Douleurs"};
+function ajEcolePayload(s){ return {nom:s.name, prix:(s.price==null?null:s.price), lien_paypal:s.paypal||null, lien_drive:s.driveUrl||null, inscription_debut:s.regStart||null, inscription_fin:s.regEnd||null, jours_grace:(s.grace==null?2:s.grace), actif:true, updated_at:new Date().toISOString()}; }
+async function ajTrouverEcoleSupabase(s, ancienNom){
+  if(s && s.supabaseId) return {id:s.supabaseId};
+  var noms=[ancienNom,s&&s.name,AJ_ECOLE_ALIAS[ancienNom],AJ_ECOLE_ALIAS[s&&s.name]].filter(Boolean);
+  for(var i=0;i<noms.length;i++){
+    var rows=await AJ_BACKEND.requete("ecoles","GET",null,"?select=id,nom&nom=eq."+encodeURIComponent(noms[i]));
+    if(rows&&rows[0]) return rows[0];
+  }
+  return null;
+}
+function ajSyncEcoleSupabase(s, ancienNom){
+  if(!window.AJ_BACKEND||!AJ_BACKEND.actif()||!s) return;
+  ajTrouverEcoleSupabase(s,ancienNom).then(function(ec){
+    if(ec) return AJ_BACKEND.requete("ecoles","PATCH",ajEcolePayload(s),"?id=eq."+encodeURIComponent(ec.id));
+    return AJ_BACKEND.requete("ecoles","POST",ajEcolePayload(s));
+  }).then(function(rows){
+    if(rows&&rows[0]&&rows[0].id){ s.supabaseId=rows[0].id; save(); }
+    toast("École « "+s.name+" » synchronisée dans le backend et le formulaire.");
+  }).catch(function(){ toast("École gardée ici, mais backend non synchronisé (policy admin/anon à vérifier)."); });
+}
+function ajSupprimerEcoleSupabase(s){
+  if(!window.AJ_BACKEND||!AJ_BACKEND.actif()||!s) return;
+  ajTrouverEcoleSupabase(s,s.name).then(function(ec){
+    if(!ec) return [];
+    return AJ_BACKEND.requete("ecoles","DELETE",null,"?id=eq."+encodeURIComponent(ec.id)).catch(function(){
+      /* Inscriptions liées : désactivation, l'école disparaît du formulaire sans perdre l'historique. */
+      return AJ_BACKEND.requete("ecoles","PATCH",{actif:false,updated_at:new Date().toISOString()},"?id=eq."+encodeURIComponent(ec.id));
+    });
+  }).then(function(){ toast("École « "+s.name+" » retirée du backend et du formulaire."); })
+  .catch(function(){ toast("École retirée ici, mais backend non synchronisé (policy admin/anon à vérifier)."); });
+}
+
 /* ============ Formulaire parent ============ */
 var selectedSchoolId = null;
 var pendingRegId = null;
+
+
+/* Formulaire parent : écoles lues dynamiquement dans Supabase, SANS prix demandé ni affiché.
+   Échec/hors ligne : liste locale gardée telle quelle. */
+function chargerEcolesSupabase(){
+  if(!window.AJ_BACKEND||!AJ_BACKEND.actif()) return;
+  AJ_BACKEND.requete("ecoles","GET",null,"?select=id,nom,lien_paypal,inscription_debut,inscription_fin,jours_grace,horaire,niveau,actif&actif=eq.true&order=nom.asc")
+  .then(function(rows){
+    if(!Array.isArray(rows)||!rows.length) return;
+    var locales=db.schools.slice();
+    function localePour(row){
+      return locales.filter(function(x){ return x.supabaseId===row.id || x.name===row.nom || AJ_ECOLE_ALIAS[x.name]===row.nom; })[0] || null;
+    }
+    db.schools=rows.map(function(row){
+      var loc=localePour(row)||{};
+      return {id:loc.id||row.id, supabaseId:row.id, name:row.nom,
+        price:(loc.price==null?null:loc.price), paypal:row.lien_paypal||loc.paypal||"",
+        driveUrl:loc.driveUrl||"", regStart:row.inscription_debut||"", regEnd:row.inscription_fin||"",
+        grace:(row.jours_grace==null?2:row.jours_grace), horaire:row.horaire||loc.horaire||"", niveau:row.niveau||loc.niveau||""};
+    });
+    save(); renderSchoolGrid(); updateSummary();
+    if(adminUnlocked) renderAdmin();
+  }).catch(function(){ /* fallback liste locale */ });
+}
 
 function renderSchoolGrid(){
   var q = ($("school-search").value || "").trim().toLowerCase();
@@ -1450,10 +1554,23 @@ $("btn-continue").addEventListener("click", function(){
     childLast: $("c-last").value.trim(),
     group: db.settings.showGroup ? $("c-group").value.trim() : "—",
     level: db.settings.showLevel ? $("c-level").value : "Non précisé",
+    needNote: $("c-need") ? $("c-need").value.trim() : "",
     status: "waiting", example: false, confirmCode: makeConfirmCode(),
     createdAt: new Date().toISOString(), presence: {}
   };
   db.regs.unshift(reg); save();
+  /* Test caché Supabase : vraie inscription REST, repli local si hors ligne/école absente. Aucun prix envoyé côté parent. */
+  if(window.AJ_BACKEND && AJ_BACKEND.actif()){
+    AJ_BACKEND.ecoleParNom(sc.name).then(function(ec){
+      if(!ec) throw new Error("ecole absente");
+      return AJ_BACKEND.requete("inscriptions","POST",{
+        ecole_id: ec.id, parent_nom: reg.parentName, parent_courriel: reg.email,
+        parent_telephone: reg.phone||null, enfant_prenom: reg.childFirst, enfant_nom: reg.childLast,
+        groupe: reg.group, niveau: reg.level, note_besoin: reg.needNote||null, statut: "en_attente"});
+    }).then(function(rows){
+      if(rows && rows[0]){ reg.supabaseId = rows[0].id; if(rows[0].code_confirmation) reg.confirmCode = rows[0].code_confirmation; save(); }
+    }).catch(function(){ /* repli simulation locale, parcours inchangé */ });
+  }
   track("registrations", sc.id);
   notifyAdmin("Nouvelle inscription", reg.childFirst + " " + reg.childLast + " — " + reg.schoolName + " (groupe " + reg.group + ")");
   pendingRegId = reg.id;
@@ -1589,6 +1706,10 @@ function showConfirmation(reg, paid){
       acc.usage.downloadClicks = reg.portalDownloadClicks;
       acc.usage.downloaded = true;
       acc.usage.lastDownloadAt = reg.portalDownloadAt || "";
+    }
+    /* Compte parent Supabase Auth (courriel parent), repli local si hors ligne */
+    if(window.AJ_BACKEND && AJ_BACKEND.actif()){
+      AJ_BACKEND.inscription(email, pass).catch(function(){ return AJ_BACKEND.connexion(email, pass); }).catch(function(){});
     }
     db.accounts.push(acc); save();
     try{ localStorage.setItem(SESSION_KEY, acc.id); }catch(e){}
@@ -1959,6 +2080,7 @@ function renderAdminSchools(){
       var name = row.querySelector('[data-f="name"]').value.trim();
       if(!name){ toast("Le nom de l'école ne peut pas être vide."); return; }
       var priceRaw = row.querySelector('[data-f="price"]').value.trim();
+      var ancienNom = s.name;
       s.name = name;
       s.price = priceRaw === "" ? null : Math.max(0, Math.round(Number(priceRaw)) || 0);
       s.paypal = row.querySelector('[data-f="paypal"]').value.trim();
@@ -1971,7 +2093,8 @@ function renderAdminSchools(){
       db.regs.forEach(function(r){ if(r.schoolId === s.id) r.schoolName = s.name; });
       save();
       renderSchoolGrid(); updateSummary(); renderAdmin();
-      toast("École « " + s.name + " » enregistrée. Le formulaire parent est à jour.");
+      toast("École « " + s.name + " » enregistrée. Synchronisation backend…");
+      ajSyncEcoleSupabase(s, ancienNom);
     });
   });
   $("admin-schools").querySelectorAll("[data-delete-school]").forEach(function(btn){
@@ -1986,6 +2109,7 @@ function renderAdminSchools(){
         }, 4000);
         return;
       }
+      ajSupprimerEcoleSupabase(s);
       db.schools = db.schools.filter(function(x){ return x.id !== s.id; });
       if(selectedSchoolId === s.id) selectedSchoolId = null;
       save();
@@ -2004,18 +2128,20 @@ $("add-school-form").addEventListener("submit", function(ev){
     toast("La fin des inscriptions doit être après le début."); return;
   }
   var priceRaw = $("new-school-price").value.trim();
-  db.schools.push({
+  var nouvelleEcole = {
     id: uid(), name: name,
     price: priceRaw === "" ? null : Math.max(0, Math.round(Number(priceRaw)) || 0),
     paypal: $("new-school-paypal").value.trim(),
     regStart: $("new-school-start").value,
     regEnd: $("new-school-end").value,
     grace: parseInt($("new-school-grace").value, 10) || 0
-  });
+  };
+  db.schools.push(nouvelleEcole);
   save();
   $("add-school-form").reset();
   renderSchoolGrid(); renderAdmin();
-  toast("École « " + name + " » ajoutée au formulaire des parents.");
+  toast("École « " + name + " » ajoutée. Synchronisation backend…");
+  ajSyncEcoleSupabase(nouvelleEcole);
 });
 
 $("btn-reset").addEventListener("click", function(){
@@ -2287,6 +2413,7 @@ applySettings();
 setupAdminManifest();
 renderSchoolGrid();
 updateSummary();
+chargerEcolesSupabase();
 updateNotifBadge();
 if(!/[?&]gestion=1(&|$)/.test(window.location.search)) track("pageViews");
 var formStarted = false;
