@@ -816,7 +816,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v11</span>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v12</span>
 </footer>
 </main>
 
@@ -853,6 +853,37 @@ window.AJ_BACKEND = {
     if(!r.ok) throw new Error(data.msg||data.message||("Auth "+r.status));
     if(data.access_token){ try{ localStorage.setItem("aj-supabase-token", data.access_token); }catch(e){} }
     return data;
+  },
+
+  normNom: function(v){ return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[-'’]/g," ").replace(/\s+/g," ").trim(); },
+  async inscriptionPayee(nomComplet, email){
+    if(!this.actif()) return {ok:false, raison:"backend", message:"Vérification impossible pour le moment. Réessayez dans quelques instants."};
+    var cible=this.normNom(nomComplet), courriel=String(email||"").trim().toLowerCase();
+    if(!cible || cible.indexOf(" ")<0) return {ok:false, raison:"nom", message:"Entrez le nom complet de l'enfant, exactement comme sur l'inscription."};
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(courriel)) return {ok:false, raison:"courriel", message:"Entrez le courriel du parent utilisé lors de l'inscription."};
+    var rows;
+    try{
+      rows=await this.requete("inscriptions","GET",null,
+        "?select=id,enfant_prenom,enfant_nom,parent_courriel,groupe,niveau,statut,ecoles(nom)&parent_courriel=ilike."+encodeURIComponent(courriel));
+    }catch(e){ return {ok:false, raison:"backend", message:"Vérification impossible pour le moment. Réessayez dans quelques instants."}; }
+    var memes=(rows||[]).filter(function(r){ return AJ_BACKEND.normNom(r.enfant_prenom+" "+r.enfant_nom)===cible; });
+    if(!memes.length) return {ok:false, raison:"introuvable", message:"Aucune inscription trouvée pour ce nom d'enfant et ce courriel. Vérifiez l'orthographe, puis réessayez."};
+    var payee=memes.filter(function(r){ return r.statut==="paye"; })[0];
+    if(!payee) return {ok:false, raison:"non_paye", message:"L'inscription de cet enfant n'est pas encore payée. Le compte parent pourra être créé seulement après le paiement."};
+    return {ok:true, inscription:payee};
+  },
+  async marquerPayee(nomComplet, email, idConnu){
+    var cible=this.normNom(nomComplet), courriel=String(email||"").trim().toLowerCase();
+    var id=idConnu||null;
+    if(!id){
+      var rows=await this.requete("inscriptions","GET",null,
+        "?select=id,enfant_prenom,enfant_nom,statut&parent_courriel=ilike."+encodeURIComponent(courriel));
+      var row=(rows||[]).filter(function(r){return AJ_BACKEND.normNom(r.enfant_prenom+" "+r.enfant_nom)===cible})[0];
+      if(!row) throw new Error("inscription introuvable");
+      id=row.id;
+    }
+    await this.requete("inscriptions","PATCH",{statut:"paye"},"?id=eq."+encodeURIComponent(id));
+    return id;
   },
   inscription: function(email, pass){ return this.auth("signup", {email:email, password:pass}); },
   connexion: function(email, pass){ return this.auth("token?grant_type=password", {email:email, password:pass}); },
@@ -1258,8 +1289,27 @@ function loadAJGame(slot){
     .catch(function(){ slot.dataset.loaded=""; slot.innerHTML = '<p style="padding:28px;text-align:center;font-weight:800">Le jeu n\'a pas pu charger. Vérifiez votre connexion puis rouvrez l\'onglet Jeux.</p>'; });
 }
 
+var paidCheckPending = false;
 function renderAccount(){
   var acc = currentAccount();
+  if(acc && !acc.paidVerifiedAt){
+    /* Session ancienne/restaurée : revérifier inscription payée avant d'ouvrir le portail. */
+    $("account-login").classList.remove("hidden");
+    $("account-space").classList.add("hidden");
+    if(!paidCheckPending){
+      paidCheckPending = true;
+      AJ_BACKEND.inscriptionPayee(acc.username, acc.email).then(function(verif){
+        paidCheckPending = false;
+        if(verif.ok){ acc.paidVerifiedAt = new Date().toISOString(); save(); renderAccount(); }
+        else{
+          try{ localStorage.removeItem(SESSION_KEY); localStorage.removeItem("aj-supabase-token"); }catch(e){}
+          var err = $("e-login"); err.textContent = verif.message; err.classList.add("show");
+          renderAccount();
+        }
+      });
+    }
+    return;
+  }
   $("account-login").classList.toggle("hidden", !!acc);
   var space = $("account-space");
   space.classList.toggle("hidden", !acc);
@@ -1365,26 +1415,37 @@ function renderAccount(){
   });
   $("btn-account-again").addEventListener("click", function(){ portalPage = "accueil"; showView("parent"); resetParentFlow(); });
   $("btn-account-logout").addEventListener("click", function(){
-    try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+    delete acc.paidVerifiedAt; save();
+    try{ localStorage.removeItem(SESSION_KEY); localStorage.removeItem("aj-supabase-token"); }catch(e){}
     portalPage = "accueil";
     renderAccount();
     toast("Vous êtes déconnecté. À bientôt !");
   });
 }
-$("account-login-form").addEventListener("submit", function(ev){
+$("account-login-form").addEventListener("submit", async function(ev){
   ev.preventDefault();
   var acc = accountByUsername($("login-username").value);
-  if(acc && acc.password === $("login-password").value){
-    try{ localStorage.setItem(SESSION_KEY, acc.id); }catch(e){}
-    $("e-login").classList.remove("show");
-    $("login-password").value = "";
-    portalPage = "accueil";
-    recordLogin(acc);
-    renderAccount();
-    toast("Bienvenue, " + acc.username + " !");
-  } else {
-    $("e-login").classList.add("show");
-  }
+  var err = $("e-login");
+  function refuse(msg){ err.textContent = msg; err.classList.add("show"); }
+  if(!acc) return refuse("Aucun compte avec ce nom d'enfant sur cet appareil. Créez le compte après l'inscription payée, ou utilisez l'application du portail parent.");
+  var btn = ev.target.querySelector('button[type="submit"]'); if(btn) btn.disabled = true;
+  try{
+    /* Connexion aussi verrouillée : inscription payée vérifiée à chaque fois. */
+    var verif = await AJ_BACKEND.inscriptionPayee(acc.username, acc.email);
+    if(!verif.ok) return refuse(verif.message);
+    try{ await AJ_BACKEND.connexion(acc.email, $("login-password").value); }
+    catch(e){ return refuse("Mot de passe incorrect pour ce compte parent."); }
+  }catch(e){
+    return refuse("Vérification impossible pour le moment. Réessayez dans quelques instants.");
+  }finally{ if(btn) btn.disabled = false; }
+  acc.paidVerifiedAt = new Date().toISOString(); save();
+  try{ localStorage.setItem(SESSION_KEY, acc.id); }catch(e){}
+  err.classList.remove("show");
+  $("login-password").value = "";
+  portalPage = "accueil";
+  recordLogin(acc);
+  renderAccount();
+  toast("Bienvenue, " + acc.username + " !");
 });
 
 function setSteps(current, doneUpTo){
@@ -1605,8 +1666,19 @@ function showPayment(sc, reg){
     toast("Prototype : le lien PayPal de cette école n'est pas encore branché. Utilisez « J'ai payé » pour simuler.");
   });
   var paid = $("btn-paid");
-  if(paid) paid.addEventListener("click", function(){
+  if(paid) paid.addEventListener("click", async function(){
+    paid.disabled = true;
     reg.status = "paid"; save();
+    /* Le compte parent exige statut=paye dans Supabase : on l'écrit avant la confirmation.
+       Dans la vraie version, ce sera le webhook PayPal qui écrira ce statut. */
+    try{
+      if(window.AJ_BACKEND && AJ_BACKEND.actif()){
+        reg.supabaseId = await AJ_BACKEND.marquerPayee(reg.childFirst+" "+reg.childLast, reg.email, reg.supabaseId);
+        save();
+      }
+    }catch(e){
+      toast("Paiement noté ici, mais pas encore confirmé dans le système. Le compte parent s'ouvrira une fois le paiement confirmé.");
+    }
     track("payments", reg.schoolId);
     notifyAdmin("Inscription payée", reg.childFirst + " " + reg.childLast + " — " + reg.schoolName);
     showConfirmation(reg, true);
@@ -1661,6 +1733,7 @@ function showConfirmation(reg, paid){
           '<input id="acc-pass2" type="password" autocomplete="new-password" placeholder="Répétez le mot de passe">' +
           '<span class="err-msg" id="e-acc-pass2">Les deux mots de passe ne sont pas identiques.</span></div>' +
           '<span class="err-msg" id="e-acc-exists">Un compte existe déjà avec ce nom d\'utilisateur. Connectez-vous dans « Mon compte ».</span>' +
+          '<span class="err-msg" id="e-acc-paid"></span>' +
           '<button class="btn btn-blue" type="submit">Créer mon compte</button>' +
         "</form>" +
       "</div>" : "") +
@@ -1675,12 +1748,12 @@ function showConfirmation(reg, paid){
   if(myAcc) myAcc.addEventListener("click", function(){ showView("account"); });
   bindDlButton($("btn-dl-portal-confirm"), reg);
   var caf = $("create-account-form");
-  if(caf) caf.addEventListener("submit", function(ev){
+  if(caf) caf.addEventListener("submit", async function(ev){
     ev.preventDefault();
     var username = $("acc-username").value.trim();
     var email = $("acc-email").value.trim();
     var pass = $("acc-pass").value, pass2 = $("acc-pass2").value;
-    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    var emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email);
     var passOk = pass.length >= 8;
     var pass2Ok = pass === pass2;
     var exists = !!accountByUsername(username);
@@ -1688,16 +1761,34 @@ function showConfirmation(reg, paid){
     $("e-acc-pass").classList.toggle("show", !passOk);
     $("e-acc-pass2").classList.toggle("show", !pass2Ok);
     $("e-acc-exists").classList.toggle("show", exists);
+    $("e-acc-paid").classList.remove("show");
     if(!emailOk || !passOk || !pass2Ok || exists) return;
-    var acc = {id: uid(), username: username, email: email, password: pass, regId: reg.id, createdAt: new Date().toISOString(), usage: blankUsage()};
+    var btn = caf.querySelector('button[type="submit"]'); if(btn) btn.disabled = true;
+    try{
+      /* Verrou : identifiant = nom complet enfant, compte seulement si inscrit ET payé dans Supabase. */
+      var verif = await AJ_BACKEND.inscriptionPayee(username, email);
+      if(!verif.ok){
+        $("e-acc-paid").textContent = verif.message;
+        $("e-acc-paid").classList.add("show");
+        return;
+      }
+      try{ await AJ_BACKEND.inscription(email, pass); }
+      catch(e){
+        if(/already|exists|registered/i.test(e.message||"")){
+          $("e-acc-exists").classList.add("show"); return;
+        }
+        throw e;
+      }
+    }catch(e){
+      $("e-acc-paid").textContent = "Vérification impossible pour le moment. Réessayez dans quelques instants.";
+      $("e-acc-paid").classList.add("show");
+      return;
+    }finally{ if(btn) btn.disabled = false; }
+    var acc = {id: uid(), username: username, email: email, password: "", regId: reg.id, createdAt: new Date().toISOString(), usage: blankUsage(), paidVerifiedAt: new Date().toISOString()};
     if(reg.portalDownloadClicks){
       acc.usage.downloadClicks = reg.portalDownloadClicks;
       acc.usage.downloaded = true;
       acc.usage.lastDownloadAt = reg.portalDownloadAt || "";
-    }
-    /* Compte parent Supabase Auth (courriel parent), repli local si hors ligne */
-    if(window.AJ_BACKEND && AJ_BACKEND.actif()){
-      AJ_BACKEND.inscription(email, pass).catch(function(){ return AJ_BACKEND.connexion(email, pass); }).catch(function(){});
     }
     db.accounts.push(acc); save();
     try{ localStorage.setItem(SESSION_KEY, acc.id); }catch(e){}
