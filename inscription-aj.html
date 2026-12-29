@@ -104,7 +104,10 @@ input,select,textarea{
 }
 input::placeholder{color:#5f76a8}
 input:focus,select:focus,textarea:focus{border-color:var(--cyan); outline:2px solid rgba(62,198,255,.35); outline-offset:0}
-input.err,select.err{border-color:var(--red)}
+input.err,select.err,textarea.err{border-color:var(--red)}
+.confirm-check{display:flex;gap:12px;align-items:flex-start;background:#081636;border:1px solid var(--line);border-radius:13px;padding:15px 16px;font-weight:600;line-height:1.5;cursor:pointer}
+.confirm-check input{flex:0 0 22px;width:22px;height:22px;min-height:22px;margin:1px 0 0;accent-color:var(--gold)}
+.confirm-check.err{border-color:var(--red)}
 .err-msg{color:var(--red); font-size:13px; font-weight:600; display:none}
 .err-msg.show{display:block}
 
@@ -468,46 +471,24 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
     <div>
       <form id="reg-form" novalidate>
         <div class="panel">
-          <h2><span class="step-n">1</span> <span id="form-parent-title">Informations du parent</span></h2>
-          <p class="sub" id="form-parent-sub">Dans la vraie version, la confirmation sera envoyée à cette adresse courriel.</p>
-          <div class="grid2">
-            <div class="field full">
-              <label for="p-name">Nom complet du parent <span class="req">*</span></label>
-              <input id="p-name" name="parentName" type="text" autocomplete="name" placeholder="Ex. : Marie Tremblay" required>
-              <span class="err-msg" id="e-p-name">Entrez le nom du parent.</span>
-            </div>
-            <div class="field">
-              <label for="p-email">Courriel <span class="req">*</span></label>
-              <input id="p-email" name="parentEmail" type="email" autocomplete="email" inputmode="email" placeholder="parent@exemple.ca" required>
-              <span class="err-msg" id="e-p-email">Entrez un courriel valide.</span>
-            </div>
-            <div class="field" id="field-phone">
-              <label for="p-phone">Téléphone <span class="req">*</span></label>
-              <input id="p-phone" name="parentPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="514 555-1234" required>
-              <span class="err-msg" id="e-p-phone">Entrez un numéro de téléphone.</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h2><span class="step-n">2</span> <span id="form-child-title">Informations de l'élève</span></h2>
-          <p class="sub" id="form-child-sub">Ces informations servent à la liste de présence de l'école.</p>
+          <h2><span class="step-n">1</span> <span id="form-child-title">Informations de l'enfant</span></h2>
+          <p class="sub" id="form-child-sub">Ces informations servent à la liste de présence de l'école. Tous les champs sont obligatoires.</p>
           <div class="grid2">
             <div class="field">
-              <label for="c-first">Prénom de l'élève <span class="req">*</span></label>
+              <label for="c-first">Prénom de l'enfant <span class="req">*</span></label>
               <input id="c-first" name="childFirst" type="text" placeholder="Ex. : Léa" required>
-              <span class="err-msg" id="e-c-first">Entrez le prénom de l'élève.</span>
+              <span class="err-msg" id="e-c-first">Entrez le prénom de l'enfant.</span>
             </div>
             <div class="field">
-              <label for="c-last">Nom de famille <span class="req">*</span></label>
+              <label for="c-last">Nom de famille de l'enfant <span class="req">*</span></label>
               <input id="c-last" name="childLast" type="text" placeholder="Ex. : Tremblay" required>
-              <span class="err-msg" id="e-c-last">Entrez le nom de l'élève.</span>
+              <span class="err-msg" id="e-c-last">Entrez le nom de famille de l'enfant.</span>
             </div>
             <div class="field" id="field-group">
               <label for="c-group">Groupe / classe <span class="req">*</span></label>
               <input id="c-group" name="childGroup" type="text" placeholder="Ex. : 302" required>
               <span class="hint">Le numéro de groupe de la classe, demandé pour la liste de présence.</span>
-              <span class="err-msg" id="e-c-group">Entrez le groupe de l'élève.</span>
+              <span class="err-msg" id="e-c-group">Entrez le groupe de l'enfant.</span>
             </div>
             <div class="field" id="field-level">
               <label for="c-level">Niveau scolaire <span class="req">*</span></label>
@@ -524,23 +505,60 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
               <span class="err-msg" id="e-c-level">Choisissez le niveau scolaire.</span>
             </div>
             <div class="field" id="field-need" style="grid-column:1/-1">
-              <label for="c-need">Votre enfant a-t-il un besoin particulier ou quelque chose à nous signaler pour bien l'accueillir ? <span class="hint">(optionnel)</span></label>
-              <textarea id="c-need" name="childNeed" rows="3" maxlength="1000" placeholder="Ex. : allergie, mobilité, anxiété, aide particulière… Écrivez seulement ce qui peut nous aider à bien l'accueillir."></textarea>
+              <label for="c-need">Votre enfant a-t-il un besoin particulier ou quelque chose à nous signaler pour bien l'accueillir ? <span class="req">*</span></label>
+              <textarea id="c-need" name="childNeed" rows="3" maxlength="1000" placeholder="Ex. : allergie, mobilité, anxiété, aide particulière… Si aucun besoin particulier, écrivez « Aucun »." required></textarea>
               <span class="hint">Cette note reste confidentielle et sert seulement à l'équipe d'animation.</span>
+              <span class="err-msg" id="e-c-need">Répondez à cette question, ou écrivez « Aucun ».</span>
             </div>
           </div>
         </div>
 
         <div class="panel">
-          <h2><span class="step-n">3</span> <span id="form-school-title">Choisissez votre école</span></h2>
+          <h2><span class="step-n">2</span> <span id="form-school-title">Choisissez votre école</span></h2>
           <p class="sub" id="form-school-sub">Choisissez l'école de votre enfant. Le paiement PayPal correspondra à l'école choisie.</p>
           <div class="school-search" id="field-school-search">
-            <label for="school-search" class="hint" style="display:block;margin-bottom:7px;font-weight:600">Rechercher une école</label>
+            <label for="school-search" class="hint" style="display:block;margin-bottom:7px;font-weight:600">Rechercher une école <span>(optionnel)</span></label>
             <input id="school-search" type="search" placeholder="Tapez le nom de l'école…">
           </div>
           <div class="schools" id="school-grid" role="radiogroup" aria-label="Choix de l'école"></div>
           <p class="no-result" id="school-none">Aucune école ne correspond à cette recherche.</p>
           <span class="err-msg" id="e-school" style="margin-top:12px">Choisissez une école pour continuer.</span>
+        </div>
+
+        <div class="panel">
+          <h2><span class="step-n">3</span> <span id="form-parent-title">Contact parent</span></h2>
+          <p class="sub" id="form-parent-sub">Ces coordonnées servent à vous joindre et à vous envoyer la confirmation. Tous les champs sont obligatoires.</p>
+          <div class="grid2">
+            <div class="field full">
+              <label for="p-name">Nom complet du parent <span class="req">*</span></label>
+              <input id="p-name" name="parentName" type="text" autocomplete="name" placeholder="Ex. : Marie Tremblay" required>
+              <span class="err-msg" id="e-p-name">Entrez le nom du parent.</span>
+            </div>
+            <div class="field">
+              <label for="p-email">Courriel <span class="req">*</span></label>
+              <input id="p-email" name="parentEmail" type="email" autocomplete="email" inputmode="email" placeholder="parent@exemple.ca" required>
+              <span class="err-msg" id="e-p-email">Entrez un courriel valide.</span>
+            </div>
+            <div class="field" id="field-phone">
+              <label for="p-phone">Téléphone du parent <span class="req">*</span></label>
+              <input id="p-phone" name="parentPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="514 555-1234" required>
+              <span class="err-msg" id="e-p-phone">Entrez un numéro de téléphone.</span>
+            </div>
+            <div class="field full" id="field-emergency">
+              <label for="p-emergency">Numéro d'urgence <span class="req">*</span></label>
+              <input id="p-emergency" name="emergencyPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="514 555-1234" required>
+              <span class="hint">Numéro à joindre rapidement en cas d'urgence.</span>
+              <span class="err-msg" id="e-p-emergency">Entrez un numéro d'urgence.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <label class="confirm-check" id="confirm-exact-wrap" for="confirm-exact">
+            <input id="confirm-exact" name="confirmExact" type="checkbox" required>
+            <span>Je certifie que les informations fournies sont exactes et complètes, et je m'engage à signaler tout changement. <span class="req">*</span></span>
+          </label>
+          <span class="err-msg" id="e-confirm-exact" style="margin-top:10px">Veuillez certifier que les informations fournies sont exactes et complètes.</span>
         </div>
       </form>
 
@@ -740,10 +758,10 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
             <div><label for="set-kicker">Petit titre du haut</label><input id="set-kicker" type="text"></div>
             <div><label for="set-title">Grand titre</label><input id="set-title" type="text"></div>
             <div class="full"><label for="set-intro">Texte d'introduction</label><textarea id="set-intro" rows="3" style="width:100%"></textarea></div>
-            <div><label for="set-parent-title">Titre section parent</label><input id="set-parent-title" type="text"></div>
-            <div><label for="set-parent-sub">Texte section parent</label><input id="set-parent-sub" type="text"></div>
-            <div><label for="set-child-title">Titre section élève</label><input id="set-child-title" type="text"></div>
-            <div><label for="set-child-sub">Texte section élève</label><input id="set-child-sub" type="text"></div>
+            <div><label for="set-child-title">Titre section enfant</label><input id="set-child-title" type="text"></div>
+            <div><label for="set-child-sub">Texte section enfant</label><input id="set-child-sub" type="text"></div>
+            <div><label for="set-parent-title">Titre section contact parent</label><input id="set-parent-title" type="text"></div>
+            <div><label for="set-parent-sub">Texte section contact parent</label><input id="set-parent-sub" type="text"></div>
             <div><label for="set-school-title">Titre section école</label><input id="set-school-title" type="text"></div>
             <div><label for="set-school-sub">Texte section école</label><input id="set-school-sub" type="text"></div>
             <div><label for="set-summary-title">Titre du résumé</label><input id="set-summary-title" type="text"></div>
@@ -751,13 +769,10 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
           </div>
           <h3 style="margin:22px 0 4px">Champs visibles côté parent</h3>
           <div class="check-grid">
-            <label class="check-card"><input id="set-show-phone" type="checkbox"> Téléphone du parent</label>
-            <label class="check-card"><input id="set-show-group" type="checkbox"> Groupe / classe</label>
-            <label class="check-card"><input id="set-show-level" type="checkbox"> Niveau scolaire</label>
             <label class="check-card"><input id="set-show-search" type="checkbox"> Recherche d'école</label>
             <label class="check-card"><input id="set-show-summary" type="checkbox"> Résumé à droite</label>
           </div>
-          <p class="admin-note">Un champ caché n'est plus demandé au parent et ne bloque plus l'inscription. Le nom du parent, le courriel, le prénom et le nom de l'enfant restent toujours demandés.</p>
+          <p class="admin-note">Tous les champs d'inscription sont obligatoires, y compris le besoin particulier, le numéro d'urgence et la certification finale. Seuls la recherche d'école et le résumé peuvent être masqués.</p>
           <div class="pay-actions">
             <button class="btn btn-primary" type="submit">Enregistrer et appliquer au formulaire</button>
             <button class="btn btn-ghost" id="btn-form-settings-reset" type="button">Remettre les textes par défaut</button>
@@ -816,7 +831,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v12</span>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v13</span>
 </footer>
 </main>
 
@@ -927,10 +942,10 @@ var DEFAULT_SETTINGS = {
   kicker: "Programme d'astronomie parascolaire",
   title: "Inscrivez votre enfant, vise les étoiles.",
   intro: "Remplissez le formulaire, choisissez votre école, puis payez en ligne avec PayPal. L'inscription arrive directement dans notre liste de présence — rien d'autre à faire.",
-  parentTitle: "Informations du parent",
-  parentSub: "Dans la vraie version, la confirmation sera envoyée à cette adresse courriel.",
-  childTitle: "Informations de l'élève",
-  childSub: "Ces informations servent à la liste de présence de l'école.",
+  parentTitle: "Contact parent",
+  parentSub: "Ces coordonnées servent à vous joindre et à vous envoyer la confirmation. Tous les champs sont obligatoires.",
+  childTitle: "Informations de l'enfant",
+  childSub: "Ces informations servent à la liste de présence de l'école. Tous les champs sont obligatoires.",
   schoolTitle: "Choisissez votre école",
   schoolSub: "Choisissez l'école de votre enfant. Le paiement PayPal correspondra à l'école choisie.",
   summaryTitle: "Résumé",
@@ -952,6 +967,17 @@ function normalizeData(data){
   data.settings = {};
   Object.keys(DEFAULT_SETTINGS).forEach(function(k){
     data.settings[k] = (k in st) ? st[k] : DEFAULT_SETTINGS[k];
+  });
+  /* v13 : ordre enfant -> école -> contact parent; champs obligatoires non masquables. */
+  if(data.settings.parentTitle === "Informations du parent") data.settings.parentTitle = DEFAULT_SETTINGS.parentTitle;
+  if(data.settings.parentSub === "Dans la vraie version, la confirmation sera envoyée à cette adresse courriel.") data.settings.parentSub = DEFAULT_SETTINGS.parentSub;
+  if(data.settings.childTitle === "Informations de l'élève") data.settings.childTitle = DEFAULT_SETTINGS.childTitle;
+  if(data.settings.childSub === "Ces informations servent à la liste de présence de l'école.") data.settings.childSub = DEFAULT_SETTINGS.childSub;
+  data.settings.showPhone = true; data.settings.showGroup = true; data.settings.showLevel = true;
+  if(Array.isArray(data.regs)) data.regs.forEach(function(r){
+    if(typeof r.emergencyPhone !== "string") r.emergencyPhone = "";
+    if(typeof r.needNote !== "string") r.needNote = "";
+    if(typeof r.infoConfirmed !== "boolean") r.infoConfirmed = false;
   });
   if(!data.analytics || typeof data.analytics !== "object"){
     /* Première fois : partir de ce qui existe déjà dans le prototype */
@@ -983,17 +1009,17 @@ function seed(){
   });
   function byName(n){ return schools.filter(function(s){return s.name===n;})[0]; }
   var regs = [
-    {school:"Académie Lafontaine", parentName:"Parent Exemple A", email:"exemple.a@exemple.ca", phone:"514 555-0101",
+    {school:"Académie Lafontaine", parentName:"Parent Exemple A", email:"exemple.a@exemple.ca", phone:"514 555-0101", emergencyPhone:"514 555-0111", needNote:"Aucun", infoConfirmed:true,
      childFirst:"Léa", childLast:"Exemple", group:"302", level:"3e année", status:"paid"},
-    {school:"Collège Beaubois", parentName:"Parent Exemple B", email:"exemple.b@exemple.ca", phone:"450 555-0102",
+    {school:"Collège Beaubois", parentName:"Parent Exemple B", email:"exemple.b@exemple.ca", phone:"450 555-0102", emergencyPhone:"450 555-0112", needNote:"Aucun", infoConfirmed:true,
      childFirst:"Noah", childLast:"Exemple", group:"105", level:"1re année", status:"paid"},
-    {school:"École primaire de la Volière", parentName:"Parent Exemple C", email:"exemple.c@exemple.ca", phone:"438 555-0103",
+    {school:"École primaire de la Volière", parentName:"Parent Exemple C", email:"exemple.c@exemple.ca", phone:"438 555-0103", emergencyPhone:"438 555-0113", needNote:"Aucun", infoConfirmed:true,
      childFirst:"Emma", childLast:"Exemple", group:"Maternelle B", level:"Maternelle", status:"waiting"}
   ].map(function(r){
     var sc = byName(r.school);
     return {
       id: uid(), schoolId: sc.id, schoolName: sc.name, price: sc.price,
-      parentName: r.parentName, email: r.email, phone: r.phone,
+      parentName: r.parentName, email: r.email, phone: r.phone, emergencyPhone: r.emergencyPhone, needNote: r.needNote, infoConfirmed: r.infoConfirmed,
       childFirst: r.childFirst, childLast: r.childLast, group: r.group, level: r.level,
       status: r.status, example: true, createdAt: new Date().toISOString(), presence: {}
     };
@@ -1053,9 +1079,7 @@ function applySettings(){
   $("form-school-sub").textContent = st.schoolSub;
   $("form-summary-title").textContent = st.summaryTitle;
   $("form-continue-label").textContent = st.continueLabel;
-  $("field-phone").classList.toggle("hidden", !st.showPhone);
-  $("field-group").classList.toggle("hidden", !st.showGroup);
-  $("field-level").classList.toggle("hidden", !st.showLevel);
+  /* Téléphone, groupe, niveau, besoin particulier et urgence : toujours visibles et obligatoires. */
   $("field-school-search").classList.toggle("hidden", !st.showSearch);
   $("form-summary").classList.toggle("hidden", !st.showSummary);
 }
@@ -1375,7 +1399,8 @@ function renderAccount(){
           '<div class="sum-row"><span>Enfant</span><b>' + esc(childName) + '</b></div>' +
           '<div class="sum-row"><span>Nom d\u2019utilisateur</span><b>' + esc(acc.username) + '</b></div>' +
           '<div class="sum-row"><span>Courriel</span><b>' + esc(acc.email) + '</b></div>' +
-          '<div class="sum-row"><span>Téléphone</span><b>' + esc(reg ? reg.phone : "—") + '</b></div>' +
+          '<div class="sum-row"><span>Téléphone</span><b>' + esc(reg && reg.phone ? reg.phone : "—") + '</b></div>' +
+          '<div class="sum-row"><span>Numéro d\u2019urgence</span><b>' + esc(reg && reg.emergencyPhone ? reg.emergencyPhone : "—") + '</b></div>' +
         '</div>' +
         '<div class="pay-actions">' +
           '<button class="btn btn-primary" id="btn-account-again" type="button">Inscrire un autre enfant</button>' +
@@ -1569,20 +1594,26 @@ function fieldOk(id, errId, test){
   return ok;
 }
 function validateForm(){
-  var st = db.settings;
-  var results = [
-    fieldOk("p-name","e-p-name", function(v){ return v.length >= 2; }),
-    fieldOk("p-email","e-p-email", function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }),
-    !st.showPhone || fieldOk("p-phone","e-p-phone", function(v){ return v.replace(/\D/g,"").length >= 10; }),
+  var childResults = [
     fieldOk("c-first","e-c-first", function(v){ return v.length >= 1; }),
     fieldOk("c-last","e-c-last", function(v){ return v.length >= 1; }),
-    !st.showGroup || fieldOk("c-group","e-c-group", function(v){ return v.length >= 1; }),
-    !st.showLevel || fieldOk("c-level","e-c-level", function(v){ return v.length >= 1; })
+    fieldOk("c-group","e-c-group", function(v){ return v.length >= 1; }),
+    fieldOk("c-level","e-c-level", function(v){ return v.length >= 1; }),
+    fieldOk("c-need","e-c-need", function(v){ return v.length >= 1; })
   ];
   var selSchool = selectedSchoolId ? schoolById(selectedSchoolId) : null;
   var schoolOk = !!selSchool && schoolStatus(selSchool).state === "open";
   $("e-school").classList.toggle("show", !schoolOk);
-  var allOk = results.every(Boolean) && schoolOk;
+  var parentResults = [
+    fieldOk("p-name","e-p-name", function(v){ return v.length >= 2; }),
+    fieldOk("p-email","e-p-email", function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }),
+    fieldOk("p-phone","e-p-phone", function(v){ return v.replace(/\D/g,"").length >= 10; }),
+    fieldOk("p-emergency","e-p-emergency", function(v){ return v.replace(/\D/g,"").length >= 10; })
+  ];
+  var confirmOk = $("confirm-exact").checked;
+  $("confirm-exact-wrap").classList.toggle("err", !confirmOk);
+  $("e-confirm-exact").classList.toggle("show", !confirmOk);
+  var allOk = childResults.every(Boolean) && schoolOk && parentResults.every(Boolean) && confirmOk;
   if(!allOk){
     var firstErr = document.querySelector("#reg-form .err, #e-school.show");
     if(firstErr) firstErr.scrollIntoView({behavior:"smooth", block:"center"});
@@ -1599,12 +1630,14 @@ $("btn-continue").addEventListener("click", function(){
     id: uid(), schoolId: sc.id, schoolName: sc.name, price: sc.price,
     parentName: $("p-name").value.trim(),
     email: $("p-email").value.trim(),
-    phone: db.settings.showPhone ? $("p-phone").value.trim() : "",
+    phone: $("p-phone").value.trim(),
+    emergencyPhone: $("p-emergency").value.trim(),
     childFirst: $("c-first").value.trim(),
     childLast: $("c-last").value.trim(),
-    group: db.settings.showGroup ? $("c-group").value.trim() : "—",
-    level: db.settings.showLevel ? $("c-level").value : "Non précisé",
-    needNote: $("c-need") ? $("c-need").value.trim() : "",
+    group: $("c-group").value.trim(),
+    level: $("c-level").value,
+    needNote: $("c-need").value.trim(),
+    infoConfirmed: $("confirm-exact").checked,
     status: "waiting", example: false,
     createdAt: new Date().toISOString(), presence: {}
   };
@@ -1613,10 +1646,19 @@ $("btn-continue").addEventListener("click", function(){
   if(window.AJ_BACKEND && AJ_BACKEND.actif()){
     AJ_BACKEND.ecoleParNom(sc.name).then(function(ec){
       if(!ec) throw new Error("ecole absente");
-      return AJ_BACKEND.requete("inscriptions","POST",{
+      var payloadInscription = {
         ecole_id: ec.id, parent_nom: reg.parentName, parent_courriel: reg.email,
-        parent_telephone: reg.phone||null, enfant_prenom: reg.childFirst, enfant_nom: reg.childLast,
-        groupe: reg.group, niveau: reg.level, note_besoin: reg.needNote||null, statut: "en_attente"});
+        parent_telephone: reg.phone, parent_urgence: reg.emergencyPhone,
+        enfant_prenom: reg.childFirst, enfant_nom: reg.childLast,
+        groupe: reg.group, niveau: reg.level, note_besoin: reg.needNote, statut: "en_attente"};
+      return AJ_BACKEND.requete("inscriptions","POST",payloadInscription).catch(function(err){
+        /* Colonne parent_urgence pas encore ajoutée dans Supabase : réessayer sans elle
+           pour ne pas perdre l'inscription; le numéro reste dans la gestion locale. */
+        if(!/400/.test(String(err && err.message || err))) throw err;
+        var sansUrgence = Object.assign({}, payloadInscription);
+        delete sansUrgence.parent_urgence;
+        return AJ_BACKEND.requete("inscriptions","POST",sansUrgence);
+      });
     }).then(function(rows){
       if(rows && rows[0]){ reg.supabaseId = rows[0].id; save(); }
     }).catch(function(){ /* repli simulation locale, parcours inchangé */ });
@@ -1913,7 +1955,9 @@ function renderRegs(){
       '<div class="reg-grid">' +
         "<div><span>Parent</span>" + esc(r.parentName) + "</div>" +
         '<div><span>Courriel</span><a href="mailto:' + esc(r.email) + '">' + esc(r.email) + "</a></div>" +
-        '<div><span>Téléphone</span><a href="tel:' + esc(r.phone.replace(/[^\d+]/g,"")) + '">' + esc(r.phone) + "</a></div>" +
+        '<div><span>Téléphone</span><a href="tel:' + esc((r.phone||"").replace(/[^\d+]/g,"")) + '">' + esc(r.phone||"—") + "</a></div>" +
+        '<div><span>Numéro d\'urgence</span><a href="tel:' + esc((r.emergencyPhone||"").replace(/[^\d+]/g,"")) + '">' + esc(r.emergencyPhone||"—") + "</a></div>" +
+        '<div><span>Besoin particulier / à signaler</span>' + esc(r.needNote||"—") + "</div>" +
         "<div><span>Montant</span>" + fmtPrice(r.price) + "</div>" +
         "<div><span>Inscrit le</span>" + date + "</div>" +
       "</div>" +
@@ -1927,7 +1971,9 @@ function renderRegs(){
         '<div class="edit-grid">' +
           '<div><label>Nom du parent</label><input type="text" data-ef="parentName" value="' + esc(r.parentName) + '"></div>' +
           '<div><label>Courriel du parent</label><input type="email" data-ef="email" value="' + esc(r.email) + '"></div>' +
-          '<div><label>Téléphone</label><input type="tel" data-ef="phone" value="' + esc(r.phone) + '"></div>' +
+          '<div><label>Téléphone</label><input type="tel" data-ef="phone" value="' + esc(r.phone||"") + '"></div>' +
+          '<div><label>Numéro d\'urgence</label><input type="tel" data-ef="emergencyPhone" value="' + esc(r.emergencyPhone||"") + '"></div>' +
+          '<div><label>Besoin particulier / à signaler</label><input type="text" data-ef="needNote" value="' + esc(r.needNote||"") + '"></div>' +
           '<div><label>Prénom de l\'enfant</label><input type="text" data-ef="childFirst" value="' + esc(r.childFirst) + '"></div>' +
           '<div><label>Nom de l\'enfant</label><input type="text" data-ef="childLast" value="' + esc(r.childLast) + '"></div>' +
           '<div><label>Groupe / classe</label><input type="text" data-ef="group" value="' + esc(r.group) + '"></div>' +
@@ -1973,8 +2019,9 @@ function renderRegs(){
         toast("Entrez un courriel valide pour le parent."); return;
       }
       r.parentName = val("parentName"); r.email = val("email"); r.phone = val("phone");
+      r.emergencyPhone = val("emergencyPhone"); r.needNote = val("needNote");
       r.childFirst = val("childFirst"); r.childLast = val("childLast");
-      r.group = val("group") || "—"; r.level = val("level") || "Non précisé";
+      r.group = val("group"); r.level = val("level");
       var sc = schoolById(val("schoolId"));
       if(sc){ r.schoolId = sc.id; r.schoolName = sc.name; r.price = sc.price; }
       r.status = val("status") === "paid" ? "paid" : "waiting";
@@ -2398,13 +2445,12 @@ $("btn-analytics-reset").addEventListener("click", function(){
 /* ---- Formulaire (admin) ---- */
 var SETTING_FIELDS = [
   ["kicker","set-kicker"],["title","set-title"],["intro","set-intro"],
-  ["parentTitle","set-parent-title"],["parentSub","set-parent-sub"],
   ["childTitle","set-child-title"],["childSub","set-child-sub"],
+  ["parentTitle","set-parent-title"],["parentSub","set-parent-sub"],
   ["schoolTitle","set-school-title"],["schoolSub","set-school-sub"],
   ["summaryTitle","set-summary-title"],["continueLabel","set-continue-label"]
 ];
 var SETTING_CHECKS = [
-  ["showPhone","set-show-phone"],["showGroup","set-show-group"],["showLevel","set-show-level"],
   ["showSearch","set-show-search"],["showSummary","set-show-summary"]
 ];
 function renderFormSettings(){
