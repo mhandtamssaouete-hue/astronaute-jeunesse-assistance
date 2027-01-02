@@ -825,7 +825,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
-  <span class="version-tag">v18</span>
+  <span class="version-tag">v19</span>
 </footer>
 </main>
 
@@ -1233,7 +1233,7 @@ function showView(which){
 }
 $("tab-parent").addEventListener("click", function(){ showView("parent"); });
 $("tab-account").addEventListener("click", function(){ showView("account"); });
-$("link-admin-secret").addEventListener("click", function(ev){ ev.preventDefault(); showView("admin"); });
+var _las=$("link-admin-secret"); if(_las) _las.addEventListener("click", function(ev){ ev.preventDefault(); showView("admin"); });
 $("btn-login-back").addEventListener("click", function(){ showView("parent"); });
 
 /* ============ Compte parent ============ */
