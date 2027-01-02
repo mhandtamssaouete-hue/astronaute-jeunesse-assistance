@@ -475,17 +475,17 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
           <div class="grid2">
             <div class="field">
               <label for="c-first">Prénom de l'enfant <span class="req">*</span></label>
-              <input id="c-first" name="childFirst" type="text" placeholder="Ex. : Léa" required>
+              <input id="c-first" name="childFirst" type="text" required>
               <span class="err-msg" id="e-c-first">Entrez le prénom de l'enfant.</span>
             </div>
             <div class="field">
               <label for="c-last">Nom de famille de l'enfant <span class="req">*</span></label>
-              <input id="c-last" name="childLast" type="text" placeholder="Ex. : Tremblay" required>
+              <input id="c-last" name="childLast" type="text" required>
               <span class="err-msg" id="e-c-last">Entrez le nom de famille de l'enfant.</span>
             </div>
             <div class="field" id="field-group">
               <label for="c-group">Groupe / classe <span class="req">*</span></label>
-              <input id="c-group" name="childGroup" type="text" placeholder="Ex. : 302" required>
+              <input id="c-group" name="childGroup" type="text" required>
               <span class="hint">Le numéro de groupe de la classe, demandé pour la liste de présence.</span>
               <span class="err-msg" id="e-c-group">Entrez le groupe de l'enfant.</span>
             </div>
@@ -505,7 +505,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
             </div>
             <div class="field" id="field-need" style="grid-column:1/-1">
               <label for="c-need">Votre enfant a-t-il un besoin particulier ou quelque chose à nous signaler pour bien l'accueillir ? <span class="req">*</span></label>
-              <textarea id="c-need" name="childNeed" rows="3" maxlength="1000" placeholder="Ex. : allergie, mobilité, anxiété, aide particulière… Si aucun besoin particulier, écrivez « Aucun »." required></textarea>
+              <textarea id="c-need" name="childNeed" rows="3" maxlength="1000" placeholder="Si aucun besoin particulier, écrivez « Aucun »." required></textarea>
               <span class="hint">Cette note reste confidentielle et sert seulement à l'équipe d'animation.</span>
               <span class="err-msg" id="e-c-need">Répondez à cette question, ou écrivez « Aucun ».</span>
             </div>
@@ -526,23 +526,23 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
           <div class="grid2">
             <div class="field full">
               <label for="p-name">Nom complet du parent <span class="req">*</span></label>
-              <input id="p-name" name="parentName" type="text" autocomplete="name" placeholder="Ex. : Marie Tremblay" required>
+              <input id="p-name" name="parentName" type="text" autocomplete="name" required>
               <span class="err-msg" id="e-p-name">Entrez le nom du parent.</span>
             </div>
             <div class="field">
               <label for="p-email">Courriel <span class="req">*</span></label>
-              <input id="p-email" name="parentEmail" type="email" autocomplete="email" inputmode="email" placeholder="parent@exemple.ca" required>
+              <input id="p-email" name="parentEmail" type="email" autocomplete="email" inputmode="email" required>
               <span class="hint">Utilisez le même courriel que celui du paiement, pour recevoir votre confirmation automatiquement.</span>
               <span class="err-msg" id="e-p-email">Entrez un courriel valide.</span>
             </div>
             <div class="field" id="field-phone">
               <label for="p-phone">Téléphone du parent <span class="req">*</span></label>
-              <input id="p-phone" name="parentPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="514 555-1234" required>
+              <input id="p-phone" name="parentPhone" type="tel" autocomplete="tel" inputmode="tel" required>
               <span class="err-msg" id="e-p-phone">Entrez un numéro de téléphone.</span>
             </div>
             <div class="field full" id="field-emergency">
               <label for="p-emergency">Numéro d'urgence <span class="req">*</span></label>
-              <input id="p-emergency" name="emergencyPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="514 555-1234" required>
+              <input id="p-emergency" name="emergencyPhone" type="tel" autocomplete="tel" inputmode="tel" required>
               <span class="hint">Numéro à joindre rapidement en cas d'urgence.</span>
               <span class="err-msg" id="e-p-emergency">Entrez un numéro d'urgence.</span>
             </div>
@@ -590,7 +590,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
     <form id="account-login-form" novalidate>
       <div class="field">
         <label for="login-username">Nom d'utilisateur (nom complet de l'enfant)</label>
-        <input id="login-username" type="text" autocomplete="username" placeholder="Ex. : Léa Tremblay">
+        <input id="login-username" type="text" autocomplete="username">
       </div>
       <div class="field">
         <label for="login-password">Mot de passe</label>
