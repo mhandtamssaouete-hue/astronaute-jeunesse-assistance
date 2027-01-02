@@ -515,12 +515,8 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
         <div class="panel">
           <h2><span class="step-n">2</span> <span id="form-school-title">Choisissez votre école</span></h2>
           <p class="sub" id="form-school-sub">Choisissez l'école de votre enfant. Le paiement PayPal correspondra à l'école choisie.</p>
-          <div class="school-search" id="field-school-search">
-            <label for="school-search" class="hint" style="display:block;margin-bottom:7px;font-weight:600">Rechercher une école <span>(optionnel)</span></label>
-            <input id="school-search" type="search" placeholder="Tapez le nom de l'école…">
-          </div>
           <div class="schools" id="school-grid" role="radiogroup" aria-label="Choix de l'école"></div>
-          <p class="no-result" id="school-none">Aucune école ne correspond à cette recherche.</p>
+          <p class="no-result" id="school-none">Aucune école disponible pour le moment.</p>
           <span class="err-msg" id="e-school" style="margin-top:12px">Choisissez une école pour continuer.</span>
         </div>
 
@@ -829,7 +825,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
-  <span class="version-tag">v17</span>
+  <span class="version-tag">v18</span>
 </footer>
 </main>
 
@@ -1125,7 +1121,6 @@ function applySettings(){
   $("form-summary-title").textContent = st.summaryTitle;
   $("form-continue-label").textContent = st.continueLabel;
   /* Téléphone, groupe, niveau, besoin particulier et urgence : toujours visibles et obligatoires. */
-  $("field-school-search").classList.toggle("hidden", !st.showSearch);
   $("form-summary").classList.toggle("hidden", !st.showSummary);
 }
 
@@ -1595,7 +1590,7 @@ function chargerEcolesSupabase(){
 }
 
 function renderSchoolGrid(){
-  var q = ($("school-search").value || "").trim().toLowerCase();
+  var q = "";
   var grid = $("school-grid");
   var visible = db.schools.filter(function(s){ return s.name.toLowerCase().indexOf(q) !== -1; });
   if(selectedSchoolId){
@@ -1634,7 +1629,7 @@ function updateSummary(){
   else { amt.textContent = "Paiement PayPal"; amt.className = "amount"; }
 }
 ["c-first","c-last"].forEach(function(id){ $(id).addEventListener("input", updateSummary); });
-$("school-search").addEventListener("input", renderSchoolGrid);
+
 
 function fieldOk(id, errId, test){
   var el = $(id), ok = test(el.value.trim());
