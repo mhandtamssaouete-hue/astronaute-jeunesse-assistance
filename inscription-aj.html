@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Inscription — Astronaute Jeunesse (prototype)</title>
+<title>Inscription — Astronaute Jeunesse</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -434,7 +434,6 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
         <svg viewBox="0 0 24 24" fill="none" stroke="#ffc94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c2.8 2 4.5 5.6 4.5 10l-4.5 3-4.5-3c0-4.4 1.7-8 4.5-10z"/><circle cx="12" cy="9" r="2.1"/><path d="M7.5 12.5 4.5 17l3.4-.6M16.5 12.5l3 4.5-3.4-.6M10 18.5c.4 1.2 1.1 2.2 2 3 .9-.8 1.6-1.8 2-3"/></svg>
       </div>
       <div><b>Astronaute Jeunesse</b><span>Inscriptions hiver 2027</span></div>
-      <span class="proto-tag">Prototype</span>
     </div>
     <nav class="tabs" role="tablist" aria-label="Vues">
       <button id="tab-parent" role="tab" aria-selected="true" type="button">
@@ -578,7 +577,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
       </button>
       <div class="secure-note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        <span>Paiement par PayPal, simulé dans ce prototype. Aucune information de carte n'est demandée sur cette page.</span>
+        <span>Paiement sécurisé. Aucune information de carte n'est demandée sur cette page.</span>
       </div>
     </aside>
   </div>
@@ -830,8 +829,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
-  Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v16</span>
+  <span class="version-tag">v17</span>
 </footer>
 </main>
 
@@ -1723,66 +1721,42 @@ $("btn-continue").addEventListener("click", function(){
 function showPayment(sc, reg){
   setSteps(3, 2);
   var box = $("pay-box");
-  var html = "";
-  if(sc.price == null){
-    html =
-      "<h3>Dernière étape — " + esc(sc.name) + "</h3>" +
-      "<p>Le prix de la session pour cette école est <b>à confirmer</b>. Aucun paiement n'est demandé maintenant : " +
-      "votre inscription est enregistrée en attente et nous vous écrirons à <b>" + esc(reg.email) + "</b> dès que le prix et le lien de paiement seront prêts.</p>" +
-      '<div class="pay-actions">' +
-        '<button class="btn btn-primary" id="btn-confirm-waiting" type="button">Confirmer l\'inscription</button>' +
-      "</div>";
-  } else {
-    var hasLink = sc.paypal && /^https?:\/\//i.test(sc.paypal.trim());
+  var hasLink = sc.paypal && /^https?:\/\//i.test(sc.paypal.trim());
+  var html;
+  if(hasLink){
+    /* École gérée par Astronaute Jeunesse : paiement PayPal réel.
+       Aucun bouton « J'ai payé » : le statut passe à payé seulement
+       après vérification du paiement dans la gestion. */
     html =
       "<h3>Paiement — " + esc(sc.name) + "</h3>" +
-      "<p>Payez avec PayPal pour confirmer la place de <b>" + esc(reg.childFirst) + " " + esc(reg.childLast) + "</b>. " +
-      "Dès le paiement reçu, l'élève entre dans la liste de présence de l'école.</p>" +
+      "<p>Payez pour confirmer la place de <b>" + esc(reg.childFirst) + " " + esc(reg.childLast) + "</b>. " +
+      "Après votre paiement, vous recevrez un courriel de confirmation à <b>" + esc(reg.email) + "</b> " +
+      "avec les étapes pour créer votre compte parent et télécharger le portail.</p>" +
       '<div class="pay-actions">' +
-        (hasLink
-          ? '<a class="btn btn-paypal" href="' + esc(sc.paypal.trim()) + '" target="_blank" rel="noopener">Payer</a>'
-          : '<button class="btn btn-paypal" id="btn-paypal-placeholder" type="button">Payer</button>') +
-        '<div class="sim-note">Prototype : ' + (hasLink
-            ? "le bouton ouvre le vrai lien PayPal de cette école. Revenez ensuite ici et cliquez « J'ai payé » pour simuler la confirmation automatique que PayPal enverra dans la vraie version."
-            : "aucun lien PayPal n'est encore branché pour cette école dans ce prototype. Cliquez « J'ai payé » pour simuler le paiement et voir la suite du parcours.") +
-        "</div>" +
-        '<button class="btn btn-blue" id="btn-paid" type="button">' + CHECK_SVG.replace('stroke-width="3.2"','stroke-width="2.6"') + " J'ai payé — confirmer mon inscription</button>" +
-        '<button class="btn btn-ghost" id="btn-later" type="button">Payer plus tard (inscription en attente)</button>' +
+        '<a class="btn btn-paypal" href="' + esc(sc.paypal.trim()) + '" target="_blank" rel="noopener">Payer</a>' +
+        '<button class="btn btn-ghost" id="btn-later" type="button">Terminer</button>' +
+      "</div>";
+  } else {
+    /* École sans lien de paiement : gestion à l'interne par l'école. */
+    html =
+      "<h3>Dernière étape — " + esc(sc.name) + "</h3>" +
+      "<p>Votre inscription est enregistrée. Pour cette école, la suite se fait " +
+      "<b>directement avec l'école</b>, qui s'occupe de la gestion à l'interne. " +
+      "Nous vous écrirons à <b>" + esc(reg.email) + "</b> pour la suite.</p>" +
+      '<div class="pay-actions">' +
+        '<button class="btn btn-primary" id="btn-confirm-waiting" type="button">Confirmer l\'inscription</button>' +
       "</div>";
   }
   box.innerHTML = html;
   box.classList.remove("hidden");
   box.scrollIntoView({behavior:"smooth", block:"center"});
-
-  var ph = $("btn-paypal-placeholder");
-  if(ph) ph.addEventListener("click", function(){
-    toast("Prototype : le lien PayPal de cette école n'est pas encore branché. Utilisez « J'ai payé » pour simuler.");
-  });
-  var paid = $("btn-paid");
-  if(paid) paid.addEventListener("click", async function(){
-    paid.disabled = true;
-    reg.status = "paid"; save();
-    /* Le compte parent exige statut=paye dans Supabase : on l'écrit avant la confirmation.
-       Dans la vraie version, ce sera le webhook PayPal qui écrira ce statut. */
-    try{
-      if(window.AJ_BACKEND && AJ_BACKEND.actif()){
-        reg.supabaseId = await AJ_BACKEND.marquerPayee(reg.childFirst+" "+reg.childLast, reg.email, reg.supabaseId);
-        save();
-      }
-    }catch(e){
-      toast("Paiement noté ici, mais pas encore confirmé dans le système. Le compte parent s'ouvrira une fois le paiement confirmé.");
-    }
-    track("payments", reg.schoolId);
-    notifyAdmin("Inscription payée", reg.childFirst + " " + reg.childLast + " — " + reg.schoolName);
-    showConfirmation(reg, true);
-  });
   var later = $("btn-later");
-  if(later) later.addEventListener("click", function(){ showConfirmation(reg, false); });
+  if(later) later.addEventListener("click", function(){ showConfirmation(reg, false, true); });
   var cw = $("btn-confirm-waiting");
-  if(cw) cw.addEventListener("click", function(){ showConfirmation(reg, false); });
+  if(cw) cw.addEventListener("click", function(){ showConfirmation(reg, false, false); });
 }
 
-function showConfirmation(reg, paid){
+function showConfirmation(reg, paid, paiementEcole){
   setSteps(4, 3);
   $("parent-flow").classList.add("hidden");
   var box = $("confirm-box");
@@ -1792,8 +1766,12 @@ function showConfirmation(reg, paid){
     "<p>" + (paid
       ? "<b>" + esc(reg.childFirst) + "</b> est inscrit à Astronaute Jeunesse à l'école <b>" + esc(reg.schoolName) + "</b>. " +
         "Son nom est maintenant dans la liste de présence. Un courriel de confirmation avec les étapes à suivre (créer votre compte parent et télécharger le portail) vous est envoyé à <b>" + esc(reg.email) + "</b>."
-      : "L'inscription de <b>" + esc(reg.childFirst) + "</b> à l'école <b>" + esc(reg.schoolName) + "</b> est enregistrée, " +
-        "en attente de paiement. Une fois le paiement fait, vous pourrez créer votre compte parent.") + "</p>" +
+      : paiementEcole
+        ? "L'inscription de <b>" + esc(reg.childFirst) + "</b> à l'école <b>" + esc(reg.schoolName) + "</b> est enregistrée. " +
+          "Dès que votre paiement sera vérifié, vous recevrez un courriel de confirmation à <b>" + esc(reg.email) + "</b> " +
+          "pour créer votre compte parent et télécharger le portail."
+        : "L'inscription de <b>" + esc(reg.childFirst) + "</b> à l'école <b>" + esc(reg.schoolName) + "</b> est enregistrée. " +
+          "La suite se fait directement avec l'école, qui s'occupe de la gestion à l'interne.") + "</p>" +
     '<div class="recap">' +
       '<div class="sum-row"><span>Élève</span><b>' + esc(reg.childFirst) + " " + esc(reg.childLast) + "</b></div>" +
       '<div class="sum-row"><span>Groupe / niveau</span><b>' + esc(reg.group) + " — " + esc(reg.level) + "</b></div>" +
