@@ -1709,7 +1709,6 @@ $("btn-continue").addEventListener("click", function(){
     }).catch(function(){ /* repli simulation locale, parcours inchangé */ });
   }
   track("registrations", sc.id);
-  notifyAdmin("Nouvelle inscription", reg.childFirst + " " + reg.childLast + " — " + reg.schoolName + " (groupe " + reg.group + ")");
   pendingRegId = reg.id;
   showPayment(sc, reg);
 });
