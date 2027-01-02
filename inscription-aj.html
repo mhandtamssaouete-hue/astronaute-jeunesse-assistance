@@ -831,7 +831,7 @@ input[readonly]{opacity:.85;color:var(--gold);font-weight:700}
 <footer>
   <b>Astronaute Jeunesse</b> — Rêve grand, vise les étoiles.<br>
   Prototype non publié, pour évaluation seulement. Le paiement est simulé et les données restent dans ce navigateur.<br>
-  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v15</span>
+  <a href="#" id="link-admin-secret" class="admin-secret">Administration</a><span class="version-tag">v16</span>
 </footer>
 </main>
 
@@ -1740,8 +1740,8 @@ function showPayment(sc, reg){
       "Dès le paiement reçu, l'élève entre dans la liste de présence de l'école.</p>" +
       '<div class="pay-actions">' +
         (hasLink
-          ? '<a class="btn btn-paypal" href="' + esc(sc.paypal.trim()) + '" target="_blank" rel="noopener">Payer avec <span class="pp">Pay<i>Pal</i></span></a>'
-          : '<button class="btn btn-paypal" id="btn-paypal-placeholder" type="button">Payer avec <span class="pp">Pay<i>Pal</i></span></button>') +
+          ? '<a class="btn btn-paypal" href="' + esc(sc.paypal.trim()) + '" target="_blank" rel="noopener">Payer</a>'
+          : '<button class="btn btn-paypal" id="btn-paypal-placeholder" type="button">Payer</button>') +
         '<div class="sim-note">Prototype : ' + (hasLink
             ? "le bouton ouvre le vrai lien PayPal de cette école. Revenez ensuite ici et cliquez « J'ai payé » pour simuler la confirmation automatique que PayPal enverra dans la vraie version."
             : "aucun lien PayPal n'est encore branché pour cette école dans ce prototype. Cliquez « J'ai payé » pour simuler le paiement et voir la suite du parcours.") +
